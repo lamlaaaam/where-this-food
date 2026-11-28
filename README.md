@@ -8,7 +8,7 @@ A daily browser game: guess Singapore food places from their Google reviews, the
 
 - **One shared puzzle per day** — everyone gets the same 5 places, resets at 12:00 AM SGT.
 - **5 rounds**, max 100 points each, 500 total.
-- **Distance scoring** — the closer your pin, the more points (up to 88 points).
+- **Distance scoring** — the closer your pin, the more points (up to 90 points).
 - **5 hints available** — 3 photos, nearby MRT, name hint. Unused hints give **+2 points each**.
 - **Skip round** — reveals the answer, scores 0, forfeits hint bonus.
 - **Share & stats** — copy Wordle-style results and track local streak/score stats.
@@ -16,7 +16,7 @@ A daily browser game: guess Singapore food places from their Google reviews, the
 ## Scoring
 
 ```
-distanceScore = 88 × exp(-distance / 2000)    // ~88 at 50 m, 53 at 1 km, 7 at 5 km
+distanceScore = 90 × exp(-distance / 2000)    // ~90 at 50 m, 55 at 1 km, 7 at 5 km
 hintBonus     = unusedHints × 2               // forfeited if the pin scores 0
 roundScore    = min(100, distanceScore + hintBonus)
 ```

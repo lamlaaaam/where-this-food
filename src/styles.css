@@ -582,12 +582,6 @@ input {
   border-top: 1px solid var(--border);
 }
 
-.hint-note {
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 700;
-}
-
 .reviews {
   display: grid;
   align-content: start;

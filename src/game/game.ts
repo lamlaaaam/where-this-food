@@ -326,11 +326,11 @@ export class Game {
             </li>
             <li>
               <span class="rule-icon">🎯</span>
-              <div><strong>Distance</strong><p>Closer pins score more. Up to 88 points.</p></div>
+              <div><strong>Distance</strong><p>Closer pins score more. Up to 90 points.</p></div>
             </li>
             <li>
               <span class="rule-icon">💡</span>
-              <div><strong>Hints are free · unused hints earn points</strong><p>Every unused hint adds +${CONFIG.unusedHintBonus}, as long as your pin scores.</p></div>
+              <div><strong>Hints are free · unused hints earn a bonus</strong><p>Leave hints unused to earn extra points, as long as your pin scores.</p></div>
             </li>
           </ul>
           <div class="menu-actions">
@@ -393,7 +393,6 @@ export class Game {
           </div>
           <div class="panel-head hints-head">
             <h2>Hints</h2>
-            <span class="hint-note">+${CONFIG.unusedHintBonus} per unused hint</span>
           </div>
           <div class="hints" id="hints"></div>
         </div>

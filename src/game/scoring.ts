@@ -19,7 +19,7 @@ export interface RoundBreakdown {
 
 /**
  * Distance uses a smooth exponential decay, similar to GeoGuessr. A pin within
- * ~100 m is worth almost the full 88 points; 1 km is about 53; 5 km is about 7.
+ * ~100 m is worth almost the full 90 points; 1 km is about 55; 5 km is about 7.
  */
 export function scoreAttempt(input: AttemptInput): AttemptScore {
   const distanceMeters = Math.max(0, input.distanceMeters)

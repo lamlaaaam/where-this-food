@@ -1,7 +1,7 @@
 export const CONFIG = {
   totalRounds: 5,
   maxRoundScore: 100,
-  maxDistanceScore: 88,
+  maxDistanceScore: 90,
   distanceDecayMeters: 2000,
   unusedHintBonus: 2,
   perfectDistanceMeters: 50,

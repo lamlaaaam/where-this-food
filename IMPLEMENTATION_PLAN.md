@@ -88,7 +88,7 @@ public/
 - Formula:
 
 ```
-distanceScore = 88 × exp(-distance / 2000)    // ~88 at 50 m, 53 at 1 km, 7 at 5 km
+distanceScore = 90 × exp(-distance / 2000)    // ~90 at 50 m, 55 at 1 km, 7 at 5 km
 hintBonus     = unusedHints × 2               // forfeited when distanceScore is 0
 roundScore    = min(100, distanceScore + hintBonus)
 ```
