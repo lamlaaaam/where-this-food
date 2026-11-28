@@ -36,9 +36,7 @@ export class Game {
 
   private currentPlace: PlaceData | null = null
   private hints: Hint[] = []
-  private attempts = 1
   private attemptScores: AttemptScore[] = []
-  private attemptScoreTimerId: number | null = null
   private roundOver = false
   private loading = false
 
@@ -276,7 +274,7 @@ export class Game {
             <div class="hud-item"><span class="hud-label">Puzzle</span><span class="hud-value" id="hud-puzzle">#${puzzleNumber(singaporeDate())}</span></div>
             <div class="hud-item"><span class="hud-label">Round</span><span class="hud-value" id="hud-round">—</span></div>
             <div class="hud-item"><span class="hud-label">Total</span><span class="hud-value" id="hud-total">0</span></div>
-            <div class="hud-item accent"><span class="hud-label"><span class="hud-label-wide">This attempt</span><span class="hud-label-mobile">Score</span></span><span class="hud-value" id="hud-potential">—</span></div>
+            <div class="hud-item accent"><span class="hud-label">Score</span><span class="hud-value" id="hud-potential">—</span></div>
             <button class="hud-stats-btn" id="open-stats" type="button" aria-label="Open stats" title="Stats">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20v-11"/></svg>
             </button>
@@ -327,16 +325,12 @@ export class Game {
               <div><strong>5 rounds</strong><p>Each round hides a Singapore food place behind its Google reviews.</p></div>
             </li>
             <li>
-              <span class="rule-icon">📍</span>
-              <div><strong>1 attempt</strong><p>Drop your pin carefully — you only get one shot per round.</p></div>
-            </li>
-            <li>
               <span class="rule-icon">🎯</span>
-              <div><strong>Distance</strong><p>Closer pins score more. Up to 88 points per attempt.</p></div>
+              <div><strong>Distance</strong><p>Closer pins score more. Up to 88 points.</p></div>
             </li>
             <li>
               <span class="rule-icon">💡</span>
-              <div><strong>Hints are free · unused hints earn points</strong><p>Every hint you leave unused adds +${CONFIG.unusedHintBonus} to your round score.</p></div>
+              <div><strong>Hints are free · unused hints earn points</strong><p>Every unused hint adds +${CONFIG.unusedHintBonus}, as long as your pin scores.</p></div>
             </li>
           </ul>
           <div class="menu-actions">
@@ -382,7 +376,6 @@ export class Game {
   private async startRound(): Promise<void> {
     this.roundOver = false
     this.loading = true
-    this.attempts = 1
     this.attemptScores = []
     this.currentPlace = null
     this.hints = []
@@ -407,15 +400,8 @@ export class Game {
         <div class="panel map-panel">
           <div class="map-wrap">
             <div class="map" id="map"></div>
-            <div class="attempts" id="attempts"></div>
-            <div class="attempt-scores" id="attempt-scores"></div>
-            <div class="attempt-popup" id="attempt-popup" hidden></div>
           </div>
           <div class="map-footer">
-            <div class="guess-info" id="guess-info">
-              <span class="guess-kicker">Drop a pin</span>
-              <span>Tap anywhere on the map to guess.</span>
-            </div>
             <div class="map-actions">
               <button class="btn ghost" id="skip-round" type="button" disabled>Skip Round</button>
               <button class="btn primary" id="confirm-guess" type="button" disabled>Confirm Guess</button>
@@ -425,7 +411,6 @@ export class Game {
       </section>
     `
 
-    this.updateAttempts()
     this.updateHud()
     document
       .getElementById('confirm-guess')
@@ -477,9 +462,7 @@ export class Game {
   private applyPlace(place: PlaceData): void {
     this.currentPlace = place
     this.hints = buildHints(place)
-    this.attempts = 1
     this.attemptScores = []
-    this.hideAttemptScore()
     this.loading = false
 
     const skip = document.getElementById('skip-round') as HTMLButtonElement | null
@@ -662,67 +645,12 @@ export class Game {
     }
 
     const attempt = scoreAttempt({
-      attempt: this.attempts,
       distanceMeters: haversineMeters(guess.location, this.currentPlace.location),
     })
     this.attemptScores.push(attempt)
-    this.interaction.commitAttempt(this.attempts)
-    this.showAttemptScore(attempt)
-    this.updateAttempts()
+    this.interaction.commitGuess()
     this.updateHud()
-
-    if (this.attempts < CONFIG.maxAttempts) {
-      this.attempts += 1
-      return
-    }
-
     this.finishRound()
-  }
-
-  private attemptScoreMarkup(attempt: AttemptScore): string {
-    return (
-      `<span class="attempt-score-kicker">Attempt ${attempt.attempt}</span>` +
-      `<strong>${attempt.score} pts</strong>` +
-      `<span>${formatDistance(attempt.distanceMeters)} · ${attempt.distanceScore} distance</span>`
-    )
-  }
-
-  private showAttemptScore(attempt: AttemptScore): void {
-    const popup = document.getElementById('attempt-popup')
-    if (!popup) return
-
-    if (this.attemptScoreTimerId !== null) {
-      window.clearTimeout(this.attemptScoreTimerId)
-      this.attemptScoreTimerId = null
-    }
-
-    popup.innerHTML = this.attemptScoreMarkup(attempt)
-    popup.hidden = false
-    this.announce(`Attempt scored ${attempt.score} points, ${formatDistance(attempt.distanceMeters)} away.`)
-
-    // Pop up in the middle of the map, then add it to the list in the corner.
-    this.attemptScoreTimerId = window.setTimeout(() => {
-      const list = document.getElementById('attempt-scores')
-      if (list) {
-        const card = document.createElement('div')
-        card.className = 'attempt-score'
-        card.innerHTML = this.attemptScoreMarkup(attempt)
-        list.appendChild(card)
-      }
-      popup.hidden = true
-      this.attemptScoreTimerId = null
-    }, 900)
-  }
-
-  private hideAttemptScore(): void {
-    if (this.attemptScoreTimerId !== null) {
-      window.clearTimeout(this.attemptScoreTimerId)
-      this.attemptScoreTimerId = null
-    }
-    const popup = document.getElementById('attempt-popup')
-    if (popup) popup.hidden = true
-    const list = document.getElementById('attempt-scores')
-    if (list) list.replaceChildren()
   }
 
   private finishRound(skipped = false): void {
@@ -755,14 +683,13 @@ export class Game {
 
     this.totalScore += score
     this.setText('hud-total', String(this.totalScore))
-    this.setText('hud-potential', String(breakdown?.best.score ?? 0))
+    this.setText('hud-potential', String(score))
 
     this.roundScores.push({
       round: this.roundIndex + 1,
       score,
       placeName: place.name,
       skipped,
-      attempts: skipped ? 0 : this.attemptScores.length,
       hintsUsed,
       unusedHints,
       bestDistanceMeters: breakdown?.best.distanceMeters ?? null,
@@ -792,7 +719,7 @@ export class Game {
     const lead = skipped ? 'You skipped. The answer was' : 'The answer was'
     const note = skipped
       ? 'Skipping scores 0 and forfeits the unused-hint bonus. The green pin shows the answer.'
-      : 'No attempts were recorded. The green pin shows the answer.'
+      : 'The green pin shows the answer.'
     const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.name)}&query_place_id=${encodeURIComponent(place.placeId)}`
 
     document.body.insertAdjacentHTML(
@@ -812,9 +739,14 @@ export class Game {
             breakdown
               ? `
                 <div class="breakdown">
-                  <div><span>Best attempt</span><span>${breakdown.best.attempt} of ${this.attemptScores.length}</span></div>
                   <div><span>Distance</span><span>${formatDistance(breakdown.best.distanceMeters)} · ${breakdown.best.distanceScore} pts</span></div>
-                  <div><span>Unused hints</span><span>${breakdown.unusedHints} × ${CONFIG.unusedHintBonus} = +${breakdown.hintBonus}</span></div>
+                  <div><span>Unused hints</span><span>${
+                    breakdown.unusedHints === 0
+                      ? 'None unused'
+                      : breakdown.hintBonus > 0
+                        ? `${breakdown.unusedHints} × ${CONFIG.unusedHintBonus} = +${breakdown.hintBonus}`
+                        : 'No bonus — pin scored 0'
+                  }</span></div>
                   <div class="total"><span>Round score</span><span>${breakdown.score} / ${CONFIG.maxRoundScore}</span></div>
                 </div>
               `
@@ -903,35 +835,17 @@ export class Game {
     document.getElementById('summary-stats')?.addEventListener('click', () => this.showStatsModal())
   }
 
-  private updateAttempts(): void {
-    const element = document.getElementById('attempts')
-    if (!element) return
-
-    element.innerHTML = `<span>1 attempt</span>`
-  }
-
   private updateGuessUi(guess: Guess | null): void {
-    const info = document.getElementById('guess-info')
     const button = document.getElementById('confirm-guess') as HTMLButtonElement | null
     const skip = document.getElementById('skip-round') as HTMLButtonElement | null
-    if (!info || !button) return
+    if (!button) return
 
     if (skip?.dataset.mode === 'confirm') {
       skip.dataset.mode = ''
       skip.textContent = 'Skip Round'
     }
 
-    if (guess) {
-      const label = guess.name && guess.name !== 'Dropped pin' ? guess.name : 'Dropped pin'
-      info.innerHTML =
-        `<span class="guess-kicker">Your pin</span><strong>${escapeHtml(label)}</strong><span class="guess-hint">Move pin to adjust before confirming.</span>`
-      button.disabled = this.roundOver
-    } else {
-      info.innerHTML =
-        '<span class="guess-kicker">Drop a pin</span>' +
-        '<span>Tap anywhere on the map to guess.</span>'
-      button.disabled = true
-    }
+    button.disabled = !guess || this.roundOver
   }
 
   private updateHud(): void {

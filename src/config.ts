@@ -1,6 +1,5 @@
 export const CONFIG = {
   totalRounds: 5,
-  maxAttempts: 1,
   maxRoundScore: 100,
   maxDistanceScore: 88,
   distanceDecayMeters: 2000,
@@ -18,7 +17,6 @@ export const HINT_LABELS = {
   photo2: 'Photo 2',
   photo3: 'Photo 3',
   mrt: 'Nearby MRT',
-  cost: 'Expected cost',
   maskedAnswer: 'Name hint',
 } as const
 
@@ -29,6 +27,5 @@ export const HINT_ORDER: HintId[] = [
   'photo2',
   'photo3',
   'mrt',
-  'cost',
   'maskedAnswer',
 ]

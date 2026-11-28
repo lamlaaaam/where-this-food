@@ -9,39 +9,6 @@ interface NearbyMrt {
   distanceMeters: number
 }
 
-const CHEAP_TYPES = new Set([
-  'bakery',
-  'cafe',
-  'coffee_shop',
-  'food',
-  'food_court',
-  'hawker_center',
-  'meal_delivery',
-  'meal_takeaway',
-  'snack_bar',
-])
-
-const MID_TYPES = new Set([
-  'bistro',
-  'deli',
-  'diner',
-  'noodle_shop',
-  'restaurant',
-  'steak_house',
-])
-
-const PRICEY_TYPES = new Set([
-  'bar',
-  'brewery',
-  'brewpub',
-  'cocktail_bar',
-  'gastropub',
-  'lounge_bar',
-  'night_club',
-  'pub',
-  'wine_bar',
-])
-
 function shuffle<T>(items: readonly T[]): T[] {
   const result = [...items]
   for (let index = result.length - 1; index > 0; index -= 1) {
@@ -49,10 +16,6 @@ function shuffle<T>(items: readonly T[]): T[] {
     ;[result[index], result[swapIndex]] = [result[swapIndex], result[index]]
   }
   return result
-}
-
-function randomInt(min: number, max: number): number {
-  return min + Math.floor(Math.random() * (max - min + 1))
 }
 
 function pickNearbyMrt(location: { lat: number; lng: number }): NearbyMrt | null {
@@ -66,25 +29,6 @@ function pickNearbyMrt(location: { lat: number; lng: number }): NearbyMrt | null
   }
 
   return closest
-}
-
-function expectedCost(place: PlaceData): { low: number; high: number } {
-  let baseLow = 12
-  let baseHigh = 25
-
-  if (place.types.some((type) => PRICEY_TYPES.has(type))) {
-    baseLow = 25
-    baseHigh = 45
-  } else if (place.types.some((type) => CHEAP_TYPES.has(type))) {
-    baseLow = 5
-    baseHigh = 12
-  } else if (place.types.some((type) => MID_TYPES.has(type))) {
-    baseLow = 10
-    baseHigh = 22
-  }
-
-  const low = baseLow + randomInt(0, 3)
-  return { low, high: low + randomInt(5, Math.max(6, baseHigh - low)) }
 }
 
 function maskedAnswer(name: string): string {
@@ -146,12 +90,6 @@ function buildHint(
             )} away</p>`,
           }
         : { content: '' }
-    case 'cost': {
-      const { low, high } = expectedCost(place)
-      return {
-        content: `<p class="hint-big">$${low}–$${high}</p><p class="hint-sub">Expected cost per person</p>`,
-      }
-    }
     case 'maskedAnswer':
       return {
         content: `<p class="hint-big masked-answer">${escapeHtml(

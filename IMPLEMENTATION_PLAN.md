@@ -41,7 +41,7 @@ src/
   config.ts              constants, hint labels/order
   types.ts               shared types (including DailyPuzzle)
   game/
-    game.ts              screen flow, rounds, attempts, hints, HUD, fallback warning
+    game.ts              screen flow, rounds, hints, HUD, fallback warning
     scoring.ts           score formula + breakdown
     hints.ts             hint content from place data + bundled geo data
     date.ts              SGT date and puzzle-number helpers
@@ -77,30 +77,29 @@ public/
 3. **Round**: read the answer for this round from the loaded puzzle, render reviews, enable
    the map.
 4. **Guessing**: click the food place POI itself; empty-map clicks are rejected. Confirm a
-   guess; 1 attempt. Wrong guesses flash the screen red with no distance text.
-5. **Result**: correct/incorrect, distance score breakdown, map reveal.
+   guess; one pin per round. Wrong guesses flash the screen red with no distance text.
+5. **Result**: correct/incorrect, distance score breakdown, map reveal with a dotted line
+   between the pin and the answer.
 6. **Summary** after 5 rounds: total /500, per-round rows, “Come back tomorrow”.
 
 ## Scoring
-- Each attempt is scored only by distance; there is no timer or speed component.
-- One attempt per round.
+- The guess is scored only by distance; there is no timer or speed component.
+- One pin per round.
 - Formula:
 
 ```
 distanceScore = 88 × exp(-distance / 2000)    // ~88 at 50 m, 53 at 1 km, 7 at 5 km
-attemptScore  = distanceScore                 // max 88
-hintBonus     = unusedHints × 2
-roundScore    = min(100, attemptScore + hintBonus)
+hintBonus     = unusedHints × 2               // forfeited when distanceScore is 0
+roundScore    = min(100, distanceScore + hintBonus)
 ```
 
-The HUD shows the live potential score and updates on each attempt and hint use.
+The HUD shows the live potential score and updates on each hint use.
 
 ## Hints
 | Hint | Source |
 | --- | --- |
 | Photo 1 / 2 / 3 | three random photos from `place.photos` |
 | Nearby MRT | closest station by straight-line distance in `data/mrt.ts` |
-| Expected cost | type-based SGD range with random jitter per round |
 | Name hint | ~40% of the place name's letters revealed at random |
 
 Google does not label photos as menus or food, so the photo hints use neutral numbers.

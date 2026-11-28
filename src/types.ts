@@ -47,7 +47,6 @@ export interface RoundScore {
   score: number
   placeName: string
   skipped?: boolean
-  attempts: number
   hintsUsed: number
   unusedHints: number
   bestDistanceMeters: number | null

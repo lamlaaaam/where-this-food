@@ -1,12 +1,10 @@
 import { CONFIG } from '../config'
 
 export interface AttemptInput {
-  attempt: number
   distanceMeters: number
 }
 
 export interface AttemptScore {
-  attempt: number
   distanceMeters: number
   distanceScore: number
   score: number
@@ -30,7 +28,6 @@ export function scoreAttempt(input: AttemptInput): AttemptScore {
   )
 
   return {
-    attempt: input.attempt,
     distanceMeters,
     distanceScore,
     score: Math.min(CONFIG.maxRoundScore, distanceScore),
@@ -51,7 +48,10 @@ export function computeRoundBreakdown(
   const best = bestAttempt(attempts)
   if (!best) return null
 
-  const hintBonus = Math.max(0, unusedHints) * CONFIG.unusedHintBonus
+  // A pin that is too far away scores 0. In that case the unused-hint bonus is
+  // forfeited too, so a wild guess cannot earn points just by ignoring hints.
+  const hintBonus =
+    best.score > 0 ? Math.max(0, unusedHints) * CONFIG.unusedHintBonus : 0
   return {
     best,
     unusedHints: Math.max(0, unusedHints),
