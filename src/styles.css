@@ -320,10 +320,11 @@ input {
 
 .menu-card h1 {
   margin: 0 0 14px;
-  font-size: clamp(44px, 9vw, 84px);
+  font-size: clamp(24px, 8.2vw, 76px);
   font-weight: 900;
-  line-height: 0.92;
+  line-height: 1;
   letter-spacing: -0.05em;
+  white-space: nowrap;
 }
 
 .menu-card h1 em {
@@ -532,10 +533,19 @@ input {
 
 .menu-actions {
   display: flex;
-  gap: 10px;
+  align-items: stretch;
   justify-content: center;
-  flex-wrap: wrap;
+  gap: 10px;
   margin-top: 16px;
+}
+
+.menu-actions .btn.large {
+  flex: 1 1 auto;
+  width: auto;
+}
+
+.menu-actions .btn.ghost {
+  flex: 0 0 auto;
 }
 .played-note { margin-top: 10px; }
 
@@ -1425,10 +1435,6 @@ input {
     letter-spacing: 0.08em;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-
-  .menu-card h1 {
-    font-size: clamp(40px, 13vw, 60px);
   }
 
   .map-footer {

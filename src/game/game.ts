@@ -310,12 +310,7 @@ export class Game {
                 </div>`
               : ''
           }
-          <p class="eyebrow">Puzzle #${puzzleNumber(
-            this.puzzleDate,
-          )} · ${
-            this.usingDefaultPuzzle ? 'Default puzzle' : 'Daily puzzle'
-          } · ${escapeHtml(this.puzzleDate)} SGT</p>
-          <h1>Where <em>This</em><br />Food?</h1>
+          <h1>Where <em>This</em> Food?</h1>
           <p class="lede">
             Five places. Five reviews each. Drop a pin and prove you know your island.
           </p>
