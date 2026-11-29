@@ -2,16 +2,15 @@
 
 [▶ Play the live game](https://lamlaaaam.github.io/where-this-food/)
 
-A daily browser game: guess Singapore food places from their Google reviews, then drop a pin on the map.
+A daily browser game: guess Singapore food places from their Google reviews.
 
 ## How to play
 
-- **One shared puzzle per day** — everyone gets the same 5 places, resets at 12:00 AM SGT.
-- **5 rounds**, max 100 points each, 500 total.
-- **Distance scoring** — the closer your pin, the more points (up to 90).
-- **5 hints available** — 3 photos, nearby MRT, name hint. Unused hints give **+2 each**.
-- **Skip round** — reveals the answer, scores 0, forfeits hint bonus.
-- **Share & stats** — copy Wordle-style results and track local streak/score stats.
+- **One puzzle per day** — everyone gets the same puzzle, resets at 12:00 AM SGT.
+- **5 rounds** — 100 points each, 500 total.
+- **Make your guess** — Drop a pin to make a guess, you get points for proximity.
+- **5 hints available** — 3 photos, nearby MRT station, and a name hint. Using each hint penalises you.
+- **Skip round** — Give up? You can skip the round entirely, getting no points.
 
 ## Scoring
 
@@ -20,8 +19,6 @@ distanceScore = 90 × exp(-distance / 2000)    // ~90 at 50 m, 55 at 1 km, 7 at 
 hintBonus     = unusedHints × 2               // forfeited if the pin scores 0
 roundScore    = min(100, distanceScore + hintBonus)
 ```
-
-The top bar shows your current score live as you move the pin.
 
 ## Local development
 
@@ -40,12 +37,6 @@ npm run dev
 | Browser | `wtf-browser` | Maps JavaScript API only | `http://localhost:5173/*`, `https://*.github.io/*` | `VITE_GOOGLE_MAPS_API_KEY` |
 | Generator | `wtf-generator` | Maps JavaScript + Places API (New) | `http://localhost:5173/*` (or none) | `PLACES_API_KEY` |
 
-Set daily quotas to stay under free caps:
-- Dynamic Maps: **300/day** (≈9,300/month < 10,000 free)
-- Places API: **30/day** (generator only)
-
-Add billing alerts at $5 and $20.
-
 ## Deploy to GitHub Pages
 
 1. Push to GitHub.
@@ -53,17 +44,10 @@ Add billing alerts at $5 and $20.
 3. Settings → Pages → Source: **GitHub Actions**.
 4. Push to `main`; the deploy workflow builds and publishes `dist/`.
 
-## Daily generation
-
-The generator runs daily at 00:07 SGT (GitHub Actions) and maintains a sliding window of puzzles (default 3 days, configurable via `PUZZLE_WINDOW_DAYS`): today plus the next days. Each puzzle is stored as `public/puzzles/YYYY-MM-DD.json` with date-labelled photos under `public/photos/`. Days that already have a puzzle are skipped, and files outside the window are pruned. It also writes `public/puzzles/index.json` and a `public/puzzles/history.json` used to avoid repeating recent places.
-
-The browser reads the current date at runtime (using the player's clock converted to SGT) and fetches that day's puzzle, so the site does not need a rebuild each day. Puzzle JSON is validated on load. If a puzzle is missing, players see the bundled default puzzle with a warning. Re-run the workflow manually if needed.
-
 ## Stack
 
 - Vite + TypeScript
-- Google Maps JavaScript API (no game engine)
-- Static site on GitHub Pages
+- Google Maps JavaScript & Places API
 
 ## Project structure
 
