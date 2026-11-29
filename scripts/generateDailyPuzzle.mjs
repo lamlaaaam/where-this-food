@@ -405,17 +405,30 @@ async function generateInBrowser(page, apiKey, seed, excludedPlaceIds = []) {
 
       function addressLeakPhrases(address) {
         if (!address) return []
-        const normalized = normalize(address)
-        if (!normalized) return []
-        const parts = normalized.split(' ').filter(
-          (word) => word.length >= 4 && !/^\d+$/.test(word) && !GENERIC_NAME_WORDS.has(word) && !GENERIC_LOCATION_WORDS.has(word),
-        )
         const phrases = new Set()
-        for (const part of parts) if (part.length >= 5) phrases.add(part)
-        for (let i = 0; i < parts.length - 1; i += 1) {
-          const phrase = `${parts[i]} ${parts[i + 1]}`
-          if (phrase.length >= 6) phrases.add(phrase)
+
+        // Build phrases per address component so only multi-word names such as
+        // "Seletar Aerospace View" are masked. Single descriptive words like
+        // "aviation" stay visible so they can still act as clues.
+        for (const component of address.split(',')) {
+          const tokens = normalize(component)
+            .split(' ')
+            .filter((word) => word.length >= 2 && !/^\d+$/.test(word))
+
+          for (let size = 2; size <= Math.min(4, tokens.length); size += 1) {
+            for (let i = 0; i <= tokens.length - size; i += 1) {
+              const words = tokens.slice(i, i + size)
+              const hasDistinctiveWord = words.some(
+                (word) => !GENERIC_NAME_WORDS.has(word) && !GENERIC_LOCATION_WORDS.has(word),
+              )
+              if (!hasDistinctiveWord) continue
+
+              const phrase = words.join(' ')
+              if (phrase.length >= 6) phrases.add(phrase)
+            }
+          }
         }
+
         return [...phrases]
       }
 

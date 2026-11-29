@@ -62,23 +62,30 @@ function namePhrases(placeName: string): string[] {
 
 function addressLeakPhrases(address?: string): string[] {
   if (!address) return []
-  const normalized = normalize(address)
-  if (!normalized) return []
-  const parts = normalized.split(' ').filter(
-    (word) =>
-      word.length >= 4 &&
-      !/^\d+$/.test(word) &&
-      !GENERIC_NAME_WORDS.has(word) &&
-      !GENERIC_LOCATION_WORDS.has(word),
-  )
   const phrases = new Set<string>()
-  for (const part of parts) {
-    if (part.length >= 5) phrases.add(part)
+
+  // Build phrases per address component so we only mask multi-word names like
+  // "Seletar Aerospace View" or "Aviation Hangar". Single descriptive words
+  // such as "aviation" are left visible so they can still work as clues.
+  for (const component of address.split(',')) {
+    const tokens = normalize(component)
+      .split(' ')
+      .filter((word) => word.length >= 2 && !/^\d+$/.test(word))
+
+    for (let size = 2; size <= Math.min(4, tokens.length); size += 1) {
+      for (let i = 0; i <= tokens.length - size; i += 1) {
+        const words = tokens.slice(i, i + size)
+        const hasDistinctiveWord = words.some(
+          (word) => !GENERIC_NAME_WORDS.has(word) && !GENERIC_LOCATION_WORDS.has(word),
+        )
+        if (!hasDistinctiveWord) continue
+
+        const phrase = words.join(' ')
+        if (phrase.length >= 6) phrases.add(phrase)
+      }
+    }
   }
-  for (let i = 0; i < parts.length - 1; i += 1) {
-    const phrase = `${parts[i]} ${parts[i + 1]}`
-    if (phrase.length >= 6) phrases.add(phrase)
-  }
+
   return [...phrases]
 }
 
