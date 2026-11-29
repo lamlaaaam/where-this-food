@@ -51,7 +51,7 @@ src/
     style.ts             dark map style
   places/
     service.ts           Google Maps loader
-    reviews.ts           review filtering and random five-review selection
+    reviews.ts           review redaction and random five-review selection
   data/
     mrt.ts               MRT station coordinates
     geo.ts               haversine + Singapore bounds
@@ -114,9 +114,11 @@ Missing photos disable those hints (no penalty).
   no per-candidate detail calls.
 - Keep only places whose Google country component is `SG`, then sort by review count and take
   the highest-ranked playable place.
-- Require 5 usable reviews that do not name the place. Google Places returns at most 5 review
-  texts per place, so a 50-review pool is not available from this API.
-- Shuffle the usable reviews before showing them; stars are informational only.
+- The generator requires 5 usable reviews. Google Places returns at most 5 review texts per
+  place, so a 50-review pool is not available from this API.
+- Reviews that name the place or its address are kept, with the leaking phrase replaced by a
+  fixed-width `***`, so the round still shows five clues without revealing word length.
+- Shuffle the reviews before showing them; stars are informational only.
 - The generator persists 5 distinct places for the whole shared daily puzzle.
 
 ## Map interaction

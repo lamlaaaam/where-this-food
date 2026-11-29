@@ -86,10 +86,6 @@ function leakPhrases(place: { name: string; address?: string }): string[] {
   return [...new Set([...namePhrases(place.name), ...addressLeakPhrases(place.address)])]
 }
 
-function containsPhrase(text: string, phrases: string[]): boolean {
-  return phrases.some((phrase) => text.includes(phrase))
-}
-
 function isLowSignalReview(text: string): boolean {
   const trimmed = text.trim()
   if (trimmed.length < 24) return true
@@ -99,6 +95,10 @@ function isLowSignalReview(text: string): boolean {
   return words.length < 4
 }
 
+/**
+ * Masks phrases that would give the answer away. The replacement is always the
+ * same width (`***`) so the redaction does not leak the original word length.
+ */
 export function redactReviewText(text: string, place: { name: string; address?: string }): string {
   const phrases = leakPhrases(place).sort((a, b) => b.length - a.length)
   let redacted = text
@@ -108,46 +108,27 @@ export function redactReviewText(text: string, place: { name: string; address?: 
     const pattern = words
       .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
       .join("[\\s'’\"“”.,!?()\\-]+")
-    redacted = redacted.replace(new RegExp(`\\b(${pattern})\\b`, 'gi'), '•••')
+    redacted = redacted.replace(new RegExp(`\\b(${pattern})\\b`, 'gi'), '***')
   }
   return redacted
 }
 
-/** Reviews that reveal the answer by naming the place are not usable clues. */
-export function isReviewUsable(review: ReviewData, place: { name: string; address?: string }): boolean {
-  const text = normalize(review.text)
-  if (text.length === 0) return false
-  const phrases = leakPhrases(place)
-  if (phrases.length === 0) return true
-  return !containsPhrase(text, phrases)
-}
-
-export function usableReviews(reviews: ReviewData[], place: { name: string; address?: string }): ReviewData[] {
-  return reviews.filter((review) => isReviewUsable(review, place))
-}
-
-export function hasEnoughUsableReviews(
-  reviews: ReviewData[],
-  place: { name: string; address?: string },
-  needed = 5,
-): boolean {
-  const strict = usableReviews(reviews, place).filter((r) => !isLowSignalReview(r.text))
-  if (strict.length >= needed) return true
-  // fallback: allow low-signal if they don't leak name
-  return usableReviews(reviews, place).length >= needed
-}
-
 /**
- * Pick up to five random, usable reviews. Star ratings are informational only —
- * the round does not require one review per star. Redacts missed leaks as safety net.
+ * Keep every review so a round can always show five clues. Leaking phrases are
+ * masked instead of dropping the review; non-low-signal reviews are preferred,
+ * but the rest are used to fill the set when needed.
  */
 export function reviewsForDisplay(reviews: ReviewData[], place: { name: string; address?: string }): StarReview[] {
-  const strict = usableReviews(reviews, place).filter((r) => !isLowSignalReview(r.text))
-  const pool = strict.length >= 5 ? strict : usableReviews(reviews, place)
+  const prepared = reviews.map((review) => ({
+    star: Math.round(review.rating),
+    review: { ...review, text: redactReviewText(review.text, place) },
+    lowSignal: isLowSignalReview(review.text),
+  }))
+
+  const preferred = prepared.filter((item) => !item.lowSignal)
+  const pool = preferred.length >= 5 ? preferred : prepared
+
   return shuffle(pool)
     .slice(0, 5)
-    .map((review) => ({
-      star: Math.round(review.rating),
-      review: { ...review, text: redactReviewText(review.text, place) },
-    }))
+    .map(({ star, review }) => ({ star, review }))
 }

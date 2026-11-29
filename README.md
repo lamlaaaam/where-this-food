@@ -82,7 +82,7 @@ src/
     style.ts             dark map style
   places/
     service.ts           Maps JS loader
-    reviews.ts           review filtering & random pick
+    reviews.ts           review redaction & random pick
   data/
     mrt.ts               MRT station coords
     geo.ts               haversine helpers
