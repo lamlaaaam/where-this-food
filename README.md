@@ -8,8 +8,8 @@ A daily browser game: guess Singapore food places from their Google reviews, the
 
 - **One shared puzzle per day** — everyone gets the same 5 places, resets at 12:00 AM SGT.
 - **5 rounds**, max 100 points each, 500 total.
-- **Distance scoring** — the closer your pin, the more points (up to 90 points).
-- **5 hints available** — 3 photos, nearby MRT, name hint. Unused hints give **+2 points each**.
+- **Distance scoring** — the closer your pin, the more points (up to 90).
+- **5 hints available** — 3 photos, nearby MRT, name hint. Unused hints give **+2 each**.
 - **Skip round** — reveals the answer, scores 0, forfeits hint bonus.
 - **Share & stats** — copy Wordle-style results and track local streak/score stats.
 
@@ -85,7 +85,7 @@ src/
     reviews.ts           review redaction & random pick
   data/
     mrt.ts               MRT station coords
-    geo.ts               haversine helpers
+    geo.ts               haversine + Singapore bounds
   ui/
     utils.ts             escape/toast helpers
   styles.css             responsive dark UI
