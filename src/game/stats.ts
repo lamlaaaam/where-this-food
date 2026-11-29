@@ -1,5 +1,4 @@
 import { CONFIG } from '../config'
-import type { RoundScore } from '../types'
 
 export interface GameStats {
   gamesPlayed: number
@@ -7,8 +6,7 @@ export interface GameStats {
   maxStreak: number
   bestScore: number
   totalScore: number
-  roundScores: number[]
-  lastPlayedDate: string | null
+  gameTotals: number[]
   lastCompletedDate: string | null
 }
 
@@ -22,10 +20,17 @@ function emptyStats(): GameStats {
     maxStreak: 0,
     bestScore: 0,
     totalScore: 0,
-    roundScores: [],
-    lastPlayedDate: null,
+    gameTotals: [],
     lastCompletedDate: null,
   }
+}
+
+function numberOr(value: unknown, fallback: number): number {
+  return typeof value === 'number' && Number.isFinite(value) ? value : fallback
+}
+
+function numericArray(value: unknown): number[] {
+  return Array.isArray(value) ? value.filter((n): n is number => typeof n === 'number') : []
 }
 
 function dayDiff(a: string, b: string): number {
@@ -40,13 +45,22 @@ export function loadStats(): GameStats {
     const raw = localStorage.getItem(STATS_KEY)
     if (!raw) return emptyStats()
     const parsed = JSON.parse(raw) as Partial<GameStats>
-    return { ...emptyStats(), ...parsed, roundScores: Array.isArray(parsed.roundScores) ? parsed.roundScores.filter((n): n is number => typeof n === 'number') : [] }
+    return {
+      gamesPlayed: numberOr(parsed.gamesPlayed, 0),
+      currentStreak: numberOr(parsed.currentStreak, 0),
+      maxStreak: numberOr(parsed.maxStreak, 0),
+      bestScore: numberOr(parsed.bestScore, 0),
+      totalScore: numberOr(parsed.totalScore, 0),
+      gameTotals: numericArray(parsed.gameTotals),
+      lastCompletedDate:
+        typeof parsed.lastCompletedDate === 'string' ? parsed.lastCompletedDate : null,
+    }
   } catch {
     return emptyStats()
   }
 }
 
-export function saveStats(stats: GameStats): void {
+function saveStats(stats: GameStats): void {
   try {
     localStorage.setItem(STATS_KEY, JSON.stringify(stats))
   } catch {
@@ -69,35 +83,35 @@ function markPlayedDate(date: string): void {
   try {
     const raw = localStorage.getItem(PLAYED_KEY)
     const parsed = raw ? (JSON.parse(raw) as unknown) : []
-    const dates = Array.isArray(parsed) ? parsed.filter((d): d is string => typeof d === 'string') : []
+    const dates = Array.isArray(parsed)
+      ? parsed.filter((d): d is string => typeof d === 'string')
+      : []
     if (!dates.includes(date)) dates.push(date)
     dates.sort()
     while (dates.length > 120) dates.shift()
     localStorage.setItem(PLAYED_KEY, JSON.stringify(dates))
   } catch {
-    // ignore
+    // ignore storage failures
   }
 }
 
-export function recordGame(date: string, totalScore: number, rounds: RoundScore[]): GameStats {
+export function recordGame(date: string, totalScore: number): GameStats {
   const stats = loadStats()
   if (hasPlayedDate(date)) return stats
 
   stats.gamesPlayed += 1
   stats.totalScore += totalScore
   stats.bestScore = Math.max(stats.bestScore, totalScore)
-  stats.roundScores.push(...rounds.map((r) => r.score))
+  stats.gameTotals.push(totalScore)
 
   if (stats.lastCompletedDate) {
     const diff = dayDiff(stats.lastCompletedDate, date)
-    if (diff === 1) stats.currentStreak += 1
-    else if (diff === 0) { /* no-op */ }
-    else stats.currentStreak = 1
+    stats.currentStreak =
+      diff === 1 ? stats.currentStreak + 1 : diff === 0 ? stats.currentStreak : 1
   } else {
     stats.currentStreak = 1
   }
   stats.maxStreak = Math.max(stats.maxStreak, stats.currentStreak)
-  stats.lastPlayedDate = date
   stats.lastCompletedDate = date
 
   markPlayedDate(date)
@@ -110,56 +124,7 @@ export function averageScore(stats: GameStats): number {
   return Math.round(stats.totalScore / stats.gamesPlayed)
 }
 
-export function scoreDistribution(): { label: string; count: number }[] {
-  return []
-}
-
-export interface StatsWithTotals extends GameStats {
-  gameTotals: number[]
-}
-
-export function loadStatsWithTotals(): StatsWithTotals {
-  try {
-    const raw = localStorage.getItem(STATS_KEY)
-    if (!raw) return { ...emptyStats(), gameTotals: [] }
-    const parsed = JSON.parse(raw) as Partial<StatsWithTotals>
-    return {
-      ...emptyStats(),
-      ...parsed,
-      roundScores: Array.isArray(parsed.roundScores) ? parsed.roundScores.filter((n): n is number => typeof n === 'number') : [],
-      gameTotals: Array.isArray(parsed.gameTotals) ? parsed.gameTotals.filter((n): n is number => typeof n === 'number') : [],
-    }
-  } catch {
-    return { ...emptyStats(), gameTotals: [] }
-  }
-}
-
-export function recordGameWithTotals(date: string, totalScore: number, rounds: RoundScore[]): StatsWithTotals {
-  const stats = loadStatsWithTotals()
-  if (hasPlayedDate(date)) return stats
-
-  stats.gamesPlayed += 1
-  stats.totalScore += totalScore
-  stats.bestScore = Math.max(stats.bestScore, totalScore)
-  stats.roundScores.push(...rounds.map((r) => r.score))
-  stats.gameTotals.push(totalScore)
-
-  if (stats.lastCompletedDate) {
-    const diff = dayDiff(stats.lastCompletedDate, date)
-    stats.currentStreak = diff === 1 ? stats.currentStreak + 1 : diff === 0 ? stats.currentStreak : 1
-  } else {
-    stats.currentStreak = 1
-  }
-  stats.maxStreak = Math.max(stats.maxStreak, stats.currentStreak)
-  stats.lastPlayedDate = date
-  stats.lastCompletedDate = date
-
-  markPlayedDate(date)
-  saveStats(stats)
-  return stats
-}
-
-export function gameTotalDistribution(stats: StatsWithTotals): { label: string; count: number }[] {
+export function gameTotalDistribution(stats: GameStats): { label: string; count: number }[] {
   const max = CONFIG.totalRounds * CONFIG.maxRoundScore
   const buckets = [
     { label: '0-99', min: 0, max: 99 },

@@ -1,6 +1,5 @@
 import { CONFIG, type HintId } from '../config'
 import {
-  bestAttempt,
   computeRoundBreakdown,
   scoreAttempt,
   type AttemptScore,
@@ -13,10 +12,10 @@ import { MapInteraction } from '../map/pois'
 import { reviewsForDisplay } from '../places/reviews'
 import { formatDistance, haversineMeters } from '../data/geo'
 import type { DailyPuzzle, Guess, Hint, PlaceData, RoundScore } from '../types'
-import { escapeHtml, toast } from '../ui/utils'
+import { escapeHtml, starString, toast } from '../ui/utils'
 import { puzzleNumber, singaporeDate } from './date'
 import { buildShareText, copyShareText } from './share'
-import { averageScore, gameTotalDistribution, hasPlayedDate, loadStatsWithTotals, recordGameWithTotals } from './stats'
+import { averageScore, gameTotalDistribution, hasPlayedDate, loadStats, recordGame } from './stats'
 
 export class Game {
   private readonly root: HTMLElement
@@ -36,7 +35,6 @@ export class Game {
 
   private currentPlace: PlaceData | null = null
   private hints: Hint[] = []
-  private attemptScores: AttemptScore[] = []
   private roundOver = false
   private loading = false
 
@@ -371,7 +369,6 @@ export class Game {
   private async startRound(): Promise<void> {
     this.roundOver = false
     this.loading = true
-    this.attemptScores = []
     this.currentPlace = null
     this.hints = []
 
@@ -418,7 +415,10 @@ export class Game {
 
     const placeholder = document.getElementById('map')
     const mapWrap = screen.querySelector('.map-wrap')
-    if (!placeholder || !mapWrap) return
+    if (!placeholder || !mapWrap) {
+      this.loading = false
+      return
+    }
 
     // Reuse the same Map object across rounds so a full game only triggers one
     // billable map load. Moving its container is enough; just trigger a resize.
@@ -456,7 +456,6 @@ export class Game {
   private applyPlace(place: PlaceData): void {
     this.currentPlace = place
     this.hints = buildHints(place)
-    this.attemptScores = []
     this.loading = false
 
     const skip = document.getElementById('skip-round') as HTMLButtonElement | null
@@ -484,8 +483,7 @@ export class Game {
     // Show the place's overall average rating from Google.
     const ratingEl = document.getElementById('place-rating')
     if (ratingEl && place.rating !== undefined) {
-      const rounded = Math.max(0, Math.min(5, Math.round(place.rating)))
-      const stars = '★'.repeat(rounded) + '☆'.repeat(5 - rounded)
+      const stars = starString(place.rating)
       ratingEl.hidden = false
       ratingEl.innerHTML =
         `<span class="rating-score">${place.rating.toFixed(1)}</span>` +
@@ -641,21 +639,17 @@ export class Game {
     const attempt = scoreAttempt({
       distanceMeters: haversineMeters(guess.location, this.currentPlace.location),
     })
-    this.attemptScores.push(attempt)
     this.interaction.commitGuess()
-    this.updateHud()
-    this.finishRound()
+    this.finishRound(false, attempt)
   }
 
-  private finishRound(skipped = false): void {
+  private finishRound(skipped = false, attempt: AttemptScore | null = null): void {
     const place = this.currentPlace
     if (!place) return
 
     const hintsUsed = this.hintsUsed()
     const unusedHints = this.unusedHints()
-    const breakdown = skipped
-      ? null
-      : computeRoundBreakdown(this.attemptScores, unusedHints)
+    const breakdown = skipped ? null : computeRoundBreakdown(attempt, unusedHints)
     const score = breakdown?.score ?? 0
 
     this.roundOver = true
@@ -685,10 +679,7 @@ export class Game {
       placeName: place.name,
       skipped,
       hintsUsed,
-      unusedHints,
       bestDistanceMeters: breakdown?.best.distanceMeters ?? null,
-      distanceScore: breakdown?.best.distanceScore ?? 0,
-      hintBonus: breakdown?.hintBonus ?? 0,
     })
 
     this.announce(skipped ? `Round skipped. Answer was ${place.name}.` : `Round complete. ${score} points. Answer was ${place.name}.`)
@@ -771,7 +762,7 @@ export class Game {
     this.setPlayingLayout(false)
     const screen = this.screen()
     const maxTotal = CONFIG.totalRounds * CONFIG.maxRoundScore
-    const stats = recordGameWithTotals(this.puzzleDate, this.totalScore, this.roundScores)
+    const stats = recordGame(this.puzzleDate, this.totalScore)
     const message =
       this.totalScore >= 450
         ? 'Hawker legend. You know this island by heart.'
@@ -840,6 +831,7 @@ export class Game {
     }
 
     button.disabled = !guess || this.roundOver
+    if (this.currentPlace && !this.roundOver) this.updateHud()
   }
 
   private updateHud(): void {
@@ -848,11 +840,23 @@ export class Game {
 
     if (this.roundOver) return
 
-    if (this.currentPlace) {
-      this.setText('hud-potential', String(bestAttempt(this.attemptScores)?.score ?? 0))
-    } else {
+    if (!this.currentPlace) {
       this.setText('hud-potential', '—')
+      return
     }
+    this.setText('hud-potential', String(this.potentialScore()))
+  }
+
+  private potentialScore(): number {
+    const guess = this.interaction?.getGuess()
+    if (!guess || !this.currentPlace) return 0
+
+    const distanceScore = scoreAttempt({
+      distanceMeters: haversineMeters(guess.location, this.currentPlace.location),
+    }).score
+    const bonus =
+      distanceScore > 0 ? this.unusedHints() * CONFIG.unusedHintBonus : 0
+    return Math.min(CONFIG.maxRoundScore, distanceScore + bonus)
   }
 
   private hintsUsed(): number {
@@ -884,7 +888,7 @@ export class Game {
   }
 
   private showStatsModal(): void {
-    const stats = loadStatsWithTotals()
+    const stats = loadStats()
     const dist = gameTotalDistribution(stats)
     const maxCount = Math.max(1, ...dist.map((d) => d.count))
     const avg = averageScore(stats)

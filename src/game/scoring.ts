@@ -30,22 +30,14 @@ export function scoreAttempt(input: AttemptInput): AttemptScore {
   return {
     distanceMeters,
     distanceScore,
-    score: Math.min(CONFIG.maxRoundScore, distanceScore),
+    score: distanceScore,
   }
 }
 
-export function bestAttempt(attempts: readonly AttemptScore[]): AttemptScore | null {
-  return attempts.reduce<AttemptScore | null>(
-    (best, attempt) => (!best || attempt.score > best.score ? attempt : best),
-    null,
-  )
-}
-
 export function computeRoundBreakdown(
-  attempts: readonly AttemptScore[],
+  best: AttemptScore | null,
   unusedHints: number,
 ): RoundBreakdown | null {
-  const best = bestAttempt(attempts)
   if (!best) return null
 
   // A pin that is too far away scores 0. In that case the unused-hint bonus is

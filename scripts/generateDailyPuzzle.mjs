@@ -366,94 +366,9 @@ async function generateInBrowser(page, apiKey, seed, excludedPlaceIds = []) {
         return { lat: 1.3521, lng: 103.8198 }
       }
 
-      const GENERIC_NAME_WORDS = new Set([
-        'a','an','and','at','bistro','cafe','cafeteria','canteen','center','centre','co','company','cuisine','deli','diner','dining','eatery','food','for','in','ltd','of','on','place','pte','restaurant','resto','sg','shop','singapore','stall','store','the','to','by',
-      ])
-      const GENERIC_LOCATION_WORDS = new Set([
-        'avenue','ave','blk','block','building','central','close','crescent','drive','dr','east','floor','jalan','lane','level','lorong','mall','north','plaza','rd','road','south','square','st','street','unit','west',
-      ])
-
-      function normalize(value) {
-        return value
-          .toLowerCase()
-          .replace(/['’]/g, '')
-          .replace(/[^a-z0-9\s]/g, ' ')
-          .replace(/\s+/g, ' ')
-          .trim()
-      }
-
-      function namePhrases(placeName) {
-        const normalized = normalize(placeName)
-        if (!normalized) return []
-        const tokens = normalized.split(' ').filter(Boolean)
-        const phrases = new Set([normalized])
-        const distinctive = tokens.filter((token) => !GENERIC_NAME_WORDS.has(token))
-        if (distinctive.length >= 2) {
-          const joined = distinctive.join(' ')
-          if (joined.length >= 5) phrases.add(joined)
-          for (let size = 2; size <= Math.min(3, distinctive.length); size += 1) {
-            for (let i = 0; i <= distinctive.length - size; i += 1) {
-              const phrase = distinctive.slice(i, i + size).join(' ')
-              if (phrase.length >= 5) phrases.add(phrase)
-            }
-          }
-        } else if (distinctive.length === 1 && distinctive[0].length >= 5) {
-          phrases.add(distinctive[0])
-        }
-        return [...phrases]
-      }
-
-      function addressLeakPhrases(address) {
-        if (!address) return []
-        const phrases = new Set()
-
-        // Build phrases per address component so only multi-word names such as
-        // "Seletar Aerospace View" are masked. Single descriptive words like
-        // "aviation" stay visible so they can still act as clues.
-        for (const component of address.split(',')) {
-          const tokens = normalize(component)
-            .split(' ')
-            .filter((word) => word.length >= 2 && !/^\d+$/.test(word))
-
-          for (let size = 2; size <= Math.min(4, tokens.length); size += 1) {
-            for (let i = 0; i <= tokens.length - size; i += 1) {
-              const words = tokens.slice(i, i + size)
-              const hasDistinctiveWord = words.some(
-                (word) => !GENERIC_NAME_WORDS.has(word) && !GENERIC_LOCATION_WORDS.has(word),
-              )
-              if (!hasDistinctiveWord) continue
-
-              const phrase = words.join(' ')
-              if (phrase.length >= 6) phrases.add(phrase)
-            }
-          }
-        }
-
-        return [...phrases]
-      }
-
-      function isLowSignalReview(text) {
-        const trimmed = String(text ?? '').trim()
-        if (trimmed.length < 24) return true
-        const letters = (trimmed.match(/[a-zA-Z]/g) ?? []).length
-        if (letters < 12) return true
-        const words = normalize(trimmed).split(' ').filter(Boolean)
-        return words.length < 4
-      }
-
-      function usableReviews(reviews, place) {
-        const name = typeof place === 'string' ? place : place?.name ?? ''
-        const address = typeof place === 'string' ? '' : place?.address ?? ''
-        const leak = [...new Set([...namePhrases(name), ...addressLeakPhrases(address)])]
-        return (reviews ?? []).filter((review) => {
-          const raw = String(review.text ?? '')
-          const text = normalize(raw)
-          if (text.length === 0) return false
-          if (isLowSignalReview(raw)) return false
-          if (leak.length === 0) return true
-          return !leak.some((phrase) => text.includes(phrase))
-        })
-      }
+      // The runtime redacts place-name/address leaks and prefers higher-signal
+      // reviews, so the generator only needs to guarantee five review texts.
+      // Places are no longer rejected just because a review names the place.
 
       function isFoodPlace(types) {
         if (!types.length) return false
@@ -496,7 +411,6 @@ async function generateInBrowser(page, apiKey, seed, excludedPlaceIds = []) {
             rating: review.rating ?? 0,
             text: review.text || '',
             relativeTime: review.relativePublishTimeDescription || '',
-            profilePhoto: review.authorAttribution?.photoURI || undefined,
           }))
           .filter((review) => review.text.length > 0)
 
@@ -553,7 +467,7 @@ async function generateInBrowser(page, apiKey, seed, excludedPlaceIds = []) {
             .sort((a, b) => (b.userRatingsTotal ?? 0) - (a.userRatingsTotal ?? 0))
 
           for (const candidate of results.slice(0, config.maxResultCount)) {
-            if (usableReviews(candidate.reviews, candidate).length >= 5) {
+            if (candidate.reviews.length >= 5) {
               selected = candidate
               break
             }

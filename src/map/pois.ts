@@ -194,7 +194,7 @@ export class MapInteraction {
     bounds.extend(answerPosition)
     if (lockedPosition) bounds.extend(lockedPosition)
 
-    const narrow = window.matchMedia('(max-width: 720px)').matches
+    const narrow = window.matchMedia('(max-width: 640px)').matches
     const mapHeight = this.map.getDiv().clientHeight || 0
     this.map.fitBounds(
       bounds,
@@ -235,8 +235,6 @@ export class MapInteraction {
     if (iconEvent.placeId) iconEvent.stop()
 
     this.setGuess({
-      placeId: iconEvent.placeId ?? '',
-      name: 'Dropped pin',
       location: { lat: latLng.lat(), lng: latLng.lng() },
     })
   }
@@ -258,20 +256,13 @@ export class MapInteraction {
 
   /** Keeps the current pin on the map as the permanent, locked-in guess. */
   commitGuess(): void {
-    if (!this.currentGuess) return
+    if (!this.currentGuess || !this.guessMarker) return
 
-    const marker =
-      this.guessMarker ??
-      new google.maps.Marker({
-        map: this.map,
-        zIndex: 10,
-        icon: lockedIcon(),
-      })
-    marker.setMap(this.map)
-    marker.setTitle('Your pin')
-    marker.setIcon(lockedIcon())
-    marker.setZIndex(10)
-    this.lockedMarker = marker
+    this.guessMarker.setMap(this.map)
+    this.guessMarker.setTitle('Your pin')
+    this.guessMarker.setIcon(lockedIcon())
+    this.guessMarker.setZIndex(10)
+    this.lockedMarker = this.guessMarker
 
     this.guessMarker = null
     this.currentGuess = null

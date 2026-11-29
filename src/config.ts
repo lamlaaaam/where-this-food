@@ -6,10 +6,6 @@ export const CONFIG = {
   unusedHintBonus: 2,
   perfectDistanceMeters: 50,
   singaporeCenter: { lat: 1.3521, lng: 103.8198 },
-  answerSearchRadiusMeters: 25_000,
-  // Random Singapore points to try before falling back to demo mode.
-  answerCoordinateAttempts: 3,
-  maxCandidatesToInspect: 10,
 } as const
 
 export const HINT_LABELS = {

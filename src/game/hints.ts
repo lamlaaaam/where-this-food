@@ -15,10 +15,11 @@ function maskedAnswer(name: string): string {
     .map((char, index) => (/[a-z]/i.test(char) ? index : -1))
     .filter((index) => index >= 0)
 
-  if (letterIndices.length === 0) return name
+  if (letterIndices.length <= 1) return name
 
+  // Reveal up to 40% of letters, but always keep at least one letter hidden.
   const revealCount = Math.min(
-    letterIndices.length,
+    letterIndices.length - 1,
     Math.max(3, Math.round(letterIndices.length * 0.4)),
   )
 

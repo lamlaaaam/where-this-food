@@ -1,7 +1,7 @@
 name: Generate daily puzzle
 
 on:
-  # 16:07 UTC = 00:07 SGT. Generates a five-day window (today + next four days).
+  # 16:07 UTC = 00:07 SGT. Generates a three-day window (today + next two days).
   # GitHub Actions can delay scheduled runs, but previous runs already generated
   # the next few days, so players always have a puzzle to load.
   schedule:

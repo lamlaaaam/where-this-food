@@ -5,7 +5,6 @@ export interface ReviewData {
   rating: number
   text: string
   relativeTime: string
-  profilePhoto?: string
 }
 
 export interface PlaceData {
@@ -29,8 +28,6 @@ export interface DailyPuzzle {
 }
 
 export interface Guess {
-  placeId: string
-  name: string
   location: google.maps.LatLngLiteral
 }
 
@@ -48,8 +45,5 @@ export interface RoundScore {
   placeName: string
   skipped?: boolean
   hintsUsed: number
-  unusedHints: number
   bestDistanceMeters: number | null
-  distanceScore: number
-  hintBonus: number
 }

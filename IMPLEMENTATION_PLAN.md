@@ -59,12 +59,12 @@ src/
     utils.ts             escape and toast helpers
   styles.css             responsive dark UI
 scripts/
-  generateDailyPuzzle.mjs  headless-Chrome Places generator (five-day window + default)
+  generateDailyPuzzle.mjs  headless-Chrome Places generator (three-day window + default)
 public/
   puzzles/                 generated dated puzzles
   daily-puzzle-default.json committed fallback puzzle
 .github/workflows/
-  daily-puzzle.yml       commits the generated five-day puzzle window
+  daily-puzzle.yml       commits the generated three-day puzzle window
   deploy.yml             builds and deploys the static site
 ```
 
@@ -76,11 +76,10 @@ public/
    Google Maps is loaded only when Start is pressed.
 3. **Round**: read the answer for this round from the loaded puzzle, render reviews, enable
    the map.
-4. **Guessing**: click the food place POI itself; empty-map clicks are rejected. Confirm a
-   guess; one pin per round. Wrong guesses flash the screen red with no distance text.
-5. **Result**: correct/incorrect, distance score breakdown, map reveal with a dotted line
-   between the pin and the answer.
-6. **Summary** after 5 rounds: total /500, per-round rows, “Come back tomorrow”.
+4. **Guessing**: click anywhere on the map to drop a pin; one pin per round. Confirm a guess.
+5. **Result**: distance score breakdown, map reveal with a dotted line between the pin and the
+   answer.
+6. **Summary** after 5 rounds: total /500, per-round rows, "Come back tomorrow".
 
 ## Scoring
 - The guess is scored only by distance; there is no timer or speed component.
@@ -114,7 +113,7 @@ Missing photos disable those hints (no penalty).
   no per-candidate detail calls.
 - Keep only places whose Google country component is `SG`, then sort by review count and take
   the highest-ranked playable place.
-- The generator requires 5 usable reviews. Google Places returns at most 5 review texts per
+- The generator requires 5 review texts. Google Places returns at most 5 review texts per
   place, so a 50-review pool is not available from this API.
 - Reviews that name the place or its address are kept, with the leaking phrase replaced by a
   fixed-width `***`, so the round still shows five clues without revealing word length.
@@ -122,19 +121,19 @@ Missing photos disable those hints (no penalty).
 - The generator persists 5 distinct places for the whole shared daily puzzle.
 
 ## Map interaction
-- `clickableIcons: true`; the `click` event's `placeId` is used directly as the guess.
-- Empty-map clicks show a prompt instead of causing a billable nearby search.
+- `clickableIcons: true`; the `click` event's `placeId` is ignored — a pin can be dropped
+  anywhere on the map.
 - No extra Places calls are made while guessing; only answer selection uses the API.
 - Initial view uses the Singapore bounding box; no snapping of misplaced pins.
 - Correct/incorrect/skipped finish reveals the answer with a green marker and info window.
-- Wrong guesses flash the screen red; no distance, toast or result-modal popup is shown.
-- After both guesses **or a skip**, the result card moves to the corner with a transparent
-  overlay so the green answer pin and its info window remain visible.
+- The result card appears as a bottom sheet on mobile and a corner modal on desktop so the
+  green answer pin and its info window remain visible.
 - Skipping a round records a 0-point result and is labelled as skipped in the summary.
 
 ## Static puzzle data
 - `public/puzzles/YYYY-MM-DD.json` files are committed by the workflow and served as static
-  assets. The workflow keeps today plus the next four days and prunes older files.
+  assets. The workflow keeps today plus the next days (default 3 days total) and prunes older
+  files.
 - `public/daily-puzzle-default.json` is a committed fallback generated once with the same
   script (`npm run puzzle:default`).
 - Review text is copied from Google Places into these JSON files. Verify Google's current
@@ -146,7 +145,7 @@ Missing photos disable those hints (no penalty).
 
 ## Deployment
 - `.github/workflows/deploy.yml` builds on push to `main`.
-- `.github/workflows/daily-puzzle.yml` generates and commits the five-day SGT puzzle window.
+- `.github/workflows/daily-puzzle.yml` generates and commits the three-day SGT puzzle window.
 - Secrets: `VITE_GOOGLE_MAPS_API_KEY` (browser key, Maps JavaScript only) and `PLACES_API_KEY`
   (generator key, Maps JavaScript + Places API (New)).
 - `VITE_BASE_PATH=/<repo-name>/` for project pages.

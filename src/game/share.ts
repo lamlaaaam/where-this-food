@@ -1,4 +1,5 @@
 import { CONFIG } from '../config'
+import { formatDistance } from '../data/geo'
 import { puzzleNumber } from './date'
 import type { RoundScore } from '../types'
 
@@ -17,7 +18,7 @@ export function buildShareText(date: string, totalScore: number, rounds: RoundSc
   const details = rounds
     .map((r) => {
       if (r.skipped) return `R${r.round}: skip`
-      const dist = r.bestDistanceMeters == null ? '?' : r.bestDistanceMeters < 1000 ? `${Math.round(r.bestDistanceMeters)}m` : `${(r.bestDistanceMeters / 1000).toFixed(1)}km`
+      const dist = r.bestDistanceMeters == null ? '?' : formatDistance(r.bestDistanceMeters)
       return `R${r.round}: ${r.score} (${dist})`
     })
     .join(' | ')

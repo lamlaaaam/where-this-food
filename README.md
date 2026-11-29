@@ -21,7 +21,7 @@ hintBonus     = unusedHints × 2               // forfeited if the pin scores 0
 roundScore    = min(100, distanceScore + hintBonus)
 ```
 
-The top bar shows your current score live.
+The top bar shows your current score live as you move the pin.
 
 ## Local development
 
@@ -90,7 +90,7 @@ src/
     utils.ts             escape/toast helpers
   styles.css             responsive dark UI
 scripts/
-  generateDailyPuzzle.mjs  five-day puzzle window + photo downloader
+  generateDailyPuzzle.mjs  three-day puzzle window + photo downloader
 public/
   puzzles/               generated puzzles, named YYYY-MM-DD.json
   photos/                downloaded place photos
