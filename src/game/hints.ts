@@ -1,5 +1,5 @@
 import { HINT_LABELS, HINT_ORDER, type HintId } from '../config'
-import { formatDistance, haversineMeters, type GeoPoint } from '../data/geo'
+import { formatDistance, nearestPoint, type GeoPoint } from '../data/geo'
 import { MRT_STATIONS } from '../data/mrt'
 import type { Hint, PlaceData } from '../types'
 import { escapeHtml } from '../ui/utils'
@@ -7,28 +7,6 @@ import { escapeHtml } from '../ui/utils'
 interface NearbyMrt {
   point: GeoPoint
   distanceMeters: number
-}
-
-function shuffle<T>(items: readonly T[]): T[] {
-  const result = [...items]
-  for (let index = result.length - 1; index > 0; index -= 1) {
-    const swapIndex = Math.floor(Math.random() * (index + 1))
-    ;[result[index], result[swapIndex]] = [result[swapIndex], result[index]]
-  }
-  return result
-}
-
-function pickNearbyMrt(location: { lat: number; lng: number }): NearbyMrt | null {
-  let closest: NearbyMrt | null = null
-
-  for (const point of MRT_STATIONS) {
-    const distanceMeters = haversineMeters(location, point)
-    if (!closest || distanceMeters < closest.distanceMeters) {
-      closest = { point, distanceMeters }
-    }
-  }
-
-  return closest
 }
 
 function maskedAnswer(name: string): string {
@@ -43,7 +21,13 @@ function maskedAnswer(name: string): string {
     letterIndices.length,
     Math.max(3, Math.round(letterIndices.length * 0.4)),
   )
-  const revealed = new Set(shuffle(letterIndices).slice(0, revealCount))
+
+  // Reveal the same evenly spaced letters for everyone, always including the
+  // first letter, so the hint is identical no matter who opens the puzzle.
+  const revealed = new Set<number>()
+  for (let index = 0; index < revealCount; index += 1) {
+    revealed.add(letterIndices[Math.floor((index * letterIndices.length) / revealCount)])
+  }
 
   return chars
     .map((char, index) => {
@@ -54,8 +38,8 @@ function maskedAnswer(name: string): string {
 }
 
 export function buildHints(place: PlaceData): Hint[] {
-  const photos = shuffle(place.photos)
-  const mrt = pickNearbyMrt(place.location)
+  const photos = place.photos
+  const mrt = nearestPoint(place.location, MRT_STATIONS)
 
   return HINT_ORDER.map((id) => {
     const { content } = buildHint(id, place, photos, mrt)
@@ -94,7 +78,7 @@ function buildHint(
       return {
         content: `<p class="hint-big masked-answer">${escapeHtml(
           maskedAnswer(place.name),
-        )}</p><p class="hint-sub">Letters revealed at random</p>`,
+        )}</p><p class="hint-sub">Some letters revealed</p>`,
       }
   }
 }

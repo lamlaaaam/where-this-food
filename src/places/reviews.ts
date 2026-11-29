@@ -27,13 +27,37 @@ function normalize(value: string): string {
     .trim()
 }
 
-function shuffle<T>(items: readonly T[]): T[] {
-  const result = [...items]
-  for (let index = result.length - 1; index > 0; index -= 1) {
-    const swapIndex = Math.floor(Math.random() * (index + 1))
-    ;[result[index], result[swapIndex]] = [result[swapIndex], result[index]]
-  }
-  return result
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
+/**
+ * Matches the characters that commonly sit between words or between a word and
+ * a number in a review, so formatting differences do not defeat redaction.
+ */
+const SEPARATOR = "[\\s'’\"“”.,!?()\\-]*"
+
+/**
+ * Builds a pattern for a leak phrase that tolerates formatting differences. A
+ * place called "Hangar66" must also match a review that writes "Hangar 66".
+ */
+function phrasePattern(phrase: string): string {
+  return phrase
+    .split(' ')
+    .filter(Boolean)
+    .map((token) => {
+      let pattern = ''
+      let previous = ''
+      for (const char of token) {
+        if (previous && /[0-9]/.test(previous) !== /[0-9]/.test(char)) {
+          pattern += SEPARATOR
+        }
+        pattern += escapeRegExp(char)
+        previous = char
+      }
+      return pattern
+    })
+    .join(SEPARATOR)
 }
 
 function namePhrases(placeName: string): string[] {
@@ -110,11 +134,8 @@ export function redactReviewText(text: string, place: { name: string; address?: 
   const phrases = leakPhrases(place).sort((a, b) => b.length - a.length)
   let redacted = text
   for (const phrase of phrases) {
-    const words = phrase.split(' ').filter(Boolean)
-    if (words.length === 0) continue
-    const pattern = words
-      .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
-      .join("[\\s'’\"“”.,!?()\\-]+")
+    const pattern = phrasePattern(phrase)
+    if (!pattern) continue
     redacted = redacted.replace(new RegExp(`\\b(${pattern})\\b`, 'gi'), '***')
   }
   return redacted
@@ -123,7 +144,8 @@ export function redactReviewText(text: string, place: { name: string; address?: 
 /**
  * Keep every review so a round can always show five clues. Leaking phrases are
  * masked instead of dropping the review; non-low-signal reviews are preferred,
- * but the rest are used to fill the set when needed.
+ * but the rest are used to fill the set when needed. The original order from
+ * the puzzle file is kept so every player sees the same reviews.
  */
 export function reviewsForDisplay(reviews: ReviewData[], place: { name: string; address?: string }): StarReview[] {
   const prepared = reviews.map((review) => ({
@@ -135,7 +157,5 @@ export function reviewsForDisplay(reviews: ReviewData[], place: { name: string; 
   const preferred = prepared.filter((item) => !item.lowSignal)
   const pool = preferred.length >= 5 ? preferred : prepared
 
-  return shuffle(pool)
-    .slice(0, 5)
-    .map(({ star, review }) => ({ star, review }))
+  return pool.slice(0, 5).map(({ star, review }) => ({ star, review }))
 }
