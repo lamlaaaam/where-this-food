@@ -182,12 +182,6 @@ input {
   background: var(--panel);
 }
 
-.hud-item.accent {
-  min-width: 132px;
-  border-color: rgba(255, 122, 26, 0.35);
-  background: var(--accent-soft);
-}
-
 .hud-label {
   color: var(--muted);
   font-size: 9px;

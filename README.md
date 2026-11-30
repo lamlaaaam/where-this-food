@@ -8,7 +8,7 @@ A daily browser game: guess Singapore food places from their Google reviews.
 
 - **One puzzle per day** — everyone gets the same puzzle, resets at 12:00 AM SGT.
 - **5 rounds** — 100 points each, 500 total.
-- **Make your guess** — Drop a pin to make a guess, you get points for proximity.
+- **Make your guess** — Drop one pin to make a guess, then confirm to see how close you were and how many points you scored.
 - **5 hints available** — 3 photos, nearby MRT station, and a name hint. Using each hint penalises you.
 - **Skip round** — Give up? You can skip the round entirely, getting no points.
 

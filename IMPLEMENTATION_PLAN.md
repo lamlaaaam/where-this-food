@@ -92,7 +92,7 @@ hintBonus     = unusedHints × 2               // forfeited when distanceScore i
 roundScore    = min(100, distanceScore + hintBonus)
 ```
 
-The HUD shows the live potential score and updates on each hint use.
+The HUD shows the puzzle number, current round, and running total only. The score for a round is revealed after the guess is confirmed, so moving the pin never previews points.
 
 ## Hints
 | Hint | Source |

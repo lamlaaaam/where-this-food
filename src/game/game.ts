@@ -272,7 +272,6 @@ export class Game {
             <div class="hud-item"><span class="hud-label">Puzzle</span><span class="hud-value" id="hud-puzzle">#${puzzleNumber(singaporeDate())}</span></div>
             <div class="hud-item"><span class="hud-label">Round</span><span class="hud-value" id="hud-round">—</span></div>
             <div class="hud-item"><span class="hud-label">Total</span><span class="hud-value" id="hud-total">0</span></div>
-            <div class="hud-item accent"><span class="hud-label">Score</span><span class="hud-value" id="hud-potential">—</span></div>
             <button class="hud-stats-btn" id="open-stats" type="button" aria-label="Open stats" title="Stats">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20v-11"/></svg>
             </button>
@@ -337,7 +336,6 @@ export class Game {
 
     this.setText('hud-round', '—')
     this.setText('hud-total', '0')
-    this.setText('hud-potential', '—')
 
     document.getElementById('start-game')?.addEventListener('click', () => this.startGame())
     document.getElementById('menu-stats')?.addEventListener('click', () => this.showStatsModal())
@@ -470,7 +468,6 @@ export class Game {
     this.renderReviews()
     this.renderHints()
     this.interaction?.setEnabled(true)
-    this.updateHud()
   }
 
   private renderReviews(): void {
@@ -604,7 +601,6 @@ export class Game {
 
     hint.unlocked = true
     this.renderHints()
-    this.updateHud()
   }
 
   private skipRound(): void {
@@ -671,7 +667,6 @@ export class Game {
 
     this.totalScore += score
     this.setText('hud-total', String(this.totalScore))
-    this.setText('hud-potential', String(score))
 
     this.roundScores.push({
       round: this.roundIndex + 1,
@@ -808,7 +803,6 @@ export class Game {
 
     this.setText('hud-round', `${CONFIG.totalRounds} / ${CONFIG.totalRounds}`)
     this.setText('hud-total', String(this.totalScore))
-    this.setText('hud-potential', '—')
     this.announce(`Game complete. Final score ${this.totalScore} out of ${maxTotal}.`)
 
     document.getElementById('share-results')?.addEventListener('click', async () => {
@@ -831,32 +825,11 @@ export class Game {
     }
 
     button.disabled = !guess || this.roundOver
-    if (this.currentPlace && !this.roundOver) this.updateHud()
   }
 
   private updateHud(): void {
     this.setText('hud-round', `${Math.min(this.roundIndex + 1, CONFIG.totalRounds)} / ${CONFIG.totalRounds}`)
     this.setText('hud-total', String(this.totalScore))
-
-    if (this.roundOver) return
-
-    if (!this.currentPlace) {
-      this.setText('hud-potential', '—')
-      return
-    }
-    this.setText('hud-potential', String(this.potentialScore()))
-  }
-
-  private potentialScore(): number {
-    const guess = this.interaction?.getGuess()
-    if (!guess || !this.currentPlace) return 0
-
-    const distanceScore = scoreAttempt({
-      distanceMeters: haversineMeters(guess.location, this.currentPlace.location),
-    }).score
-    const bonus =
-      distanceScore > 0 ? this.unusedHints() * CONFIG.unusedHintBonus : 0
-    return Math.min(CONFIG.maxRoundScore, distanceScore + bonus)
   }
 
   private hintsUsed(): number {
