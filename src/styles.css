@@ -865,7 +865,7 @@ input {
 .modal-backdrop.map-visible .modal {
   width: min(360px, 100%);
   padding: 18px;
-  text-align: left;
+  text-align: center;
   pointer-events: auto;
 }
 
