@@ -12,3 +12,10 @@ export function puzzleNumber(date: string): number {
   if (Number.isNaN(current)) return 1
   return Math.max(1, Math.floor((current - start) / 86_400_000) + 1)
 }
+
+/** Milliseconds remaining until the next puzzle unlocks at midnight SGT. */
+export function msUntilNextPuzzle(now = Date.now()): number {
+  const sgtNow = now + SGT_OFFSET_MS
+  const nextMidnight = (Math.floor(sgtNow / 86_400_000) + 1) * 86_400_000
+  return nextMidnight - sgtNow
+}

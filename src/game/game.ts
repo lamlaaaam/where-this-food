@@ -31,26 +31,10 @@ import {
   wipe,
 } from '../ui/effects'
 import { isMuted, playSound, toggleMuted } from '../ui/sound'
-import { puzzleNumber, singaporeDate } from './date'
+import { msUntilNextPuzzle, puzzleNumber, singaporeDate } from './date'
 import { buildShareText, copyShareText } from './share'
 import { averageScore, gameTotalDistribution, hasPlayedDate, loadStats, recordGame } from './stats'
 import { ACHIEVEMENTS, announceAchievements, loadUnlocked } from './achievements'
-
-const SG_FLAG_SVG = `
-  <svg class="sg-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
-    <rect width="24" height="8" fill="#e8272e" />
-    <rect y="8" width="24" height="8" fill="#f6f0e7" />
-    <circle cx="5.2" cy="4" r="2.7" fill="#f6f0e7" />
-    <circle cx="6.55" cy="4" r="2.7" fill="#e8272e" />
-    <g fill="#f6f0e7">
-      <circle cx="8.5" cy="1.9" r="0.62" />
-      <circle cx="9.9" cy="2.9" r="0.62" />
-      <circle cx="9.4" cy="4.55" r="0.62" />
-      <circle cx="7.6" cy="4.55" r="0.62" />
-      <circle cx="7.1" cy="2.9" r="0.62" />
-    </g>
-  </svg>
-`
 
 export class Game {
   private readonly root: HTMLElement
@@ -76,6 +60,9 @@ export class Game {
   private maxCombo = 0
   private previousCombo = 0
   private lastRoundScore: number | null = null
+  private achievementsEligible = false
+  private countdownTimer: number | null = null
+  private reloading = false
   private readonly photosRevealed = new Set<string>()
 
   constructor(root: HTMLElement) {
@@ -307,9 +294,10 @@ export class Game {
             <span class="brand-text">Where This Food<small>Singapore edition</small></span>
           </div>
           <div class="hud">
+            <div class="hud-item hud-item-countdown"><span class="hud-label">Next puzzle</span><span class="hud-value" id="hud-countdown">--:--:--</span></div>
             <div class="hud-item"><span class="hud-label">Puzzle</span><span class="hud-value" id="hud-puzzle">#${puzzleNumber(singaporeDate())}</span></div>
             <div class="hud-item"><span class="hud-label">Round</span><span class="hud-value" id="hud-round">—</span></div>
-            <div class="hud-item"><span class="hud-label">Total</span><span class="hud-value" id="hud-total">0</span></div>
+            <div class="hud-item"><span class="hud-label">Total</span><span class="hud-value" id="hud-total">—</span></div>
             <div class="hud-actions">
               <button class="hud-stats-btn" id="open-achievements" type="button" aria-label="Open achievements" title="Achievements">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 6h2a2 2 0 0 1 0 4h-2"/><path d="M7 6H5a2 2 0 0 0 0 4h2"/></svg>
@@ -363,6 +351,49 @@ export class Game {
         this.triggerEasterEgg()
       }
     })
+
+    this.startCountdown()
+  }
+
+  private startCountdown(): void {
+    if (this.countdownTimer !== null) window.clearInterval(this.countdownTimer)
+
+    // Background tabs throttle timers, so re-sync as soon as the tab is visible again.
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) this.syncCountdown()
+    })
+
+    this.syncCountdown()
+    this.countdownTimer = window.setInterval(() => this.syncCountdown(), 1000)
+  }
+
+  private syncCountdown(): void {
+    // Midnight in Singapore means a new puzzle: reload so the whole app starts fresh.
+    if (this.puzzleDate && singaporeDate() > this.puzzleDate) {
+      this.reloadForNewPuzzle()
+      return
+    }
+
+    const element = document.getElementById('hud-countdown')
+    if (!element) return
+    const totalSeconds = Math.max(0, Math.ceil(msUntilNextPuzzle() / 1000))
+    const hours = Math.floor(totalSeconds / 3600)
+    const minutes = Math.floor((totalSeconds % 3600) / 60)
+    const seconds = totalSeconds % 60
+    element.textContent = [hours, minutes, seconds]
+      .map((part) => String(part).padStart(2, '0'))
+      .join(':')
+  }
+
+  private reloadForNewPuzzle(): void {
+    if (this.reloading) return
+    this.reloading = true
+    if (this.countdownTimer !== null) {
+      window.clearInterval(this.countdownTimer)
+      this.countdownTimer = null
+    }
+    toast("🌅 New puzzle! Loading today's game…")
+    window.setTimeout(() => window.location.reload(), 1200)
   }
 
   private triggerEasterEgg(): void {
@@ -383,7 +414,6 @@ export class Game {
     this.setPlayingLayout(false)
     const screen = this.screen()
     const played = hasPlayedDate(this.puzzleDate)
-    const today = puzzleNumber(singaporeDate())
     screen.innerHTML = `
       <section class="menu">
         <div class="menu-glow"></div>
@@ -427,9 +457,6 @@ export class Game {
                 </div>`
         : ''
       }
-          <p class="menu-kicker">
-            ${SG_FLAG_SVG} Singapore · Daily puzzle <strong>#${today}</strong>
-          </p>
           <h1>Where <em>This</em> Food?</h1>
           <p class="menu-tagline">One island. Five mystery food spots.</p>
           <p class="lede">
@@ -455,13 +482,13 @@ export class Game {
             <button class="btn ghost" id="menu-stats" type="button">Stats</button>
           </div>
           <p class="menu-footer">🕛 New puzzle at midnight SGT · Same five spots for everyone</p>
-          ${played ? '<p class="fineprint played-note">You already played today. Replay is fine, but only your first finish counts for stats.</p>' : ''}
+          ${played ? '<p class="fineprint played-note">You already played today. Replay is fine, but only your first finish counts for stats and achievements.</p>' : ''}
         </div>
       </section>
     `
 
     this.setText('hud-round', '—')
-    this.setText('hud-total', '0')
+    this.setText('hud-total', '—')
 
     document.getElementById('start-game')?.addEventListener('click', () => this.startGame())
     document.getElementById('menu-achievements')?.addEventListener('click', () => this.showAchievementsModal())
@@ -476,6 +503,9 @@ export class Game {
     }
 
     await this.ensurePuzzleForToday()
+
+    // Achievements only count on the first completed run of each daily puzzle.
+    this.achievementsEligible = !hasPlayedDate(this.puzzleDate)
 
     try {
       await loadGoogleMaps(this.apiKey)
@@ -761,7 +791,7 @@ export class Game {
     if (this.hints.every((item) => !item.available || item.unlocked)) {
       earned.push('full-picture')
     }
-    if (earned.length > 0) {
+    if (earned.length > 0 && this.achievementsEligible) {
       window.setTimeout(() => announceAchievements(earned), 450)
     }
   }
@@ -865,7 +895,7 @@ export class Game {
     }
     if (this.combo >= 3) earned.push('hat-trick')
     if (this.combo >= 5) earned.push('combo-5')
-    if (earned.length > 0) {
+    if (earned.length > 0 && this.achievementsEligible) {
       window.setTimeout(() => announceAchievements(earned), 700)
     }
 
@@ -1246,7 +1276,9 @@ export class Game {
     if (stats.currentStreak >= 7) earned.push('streak-7')
     if (stats.currentStreak >= 14) earned.push('streak-14')
     if (stats.currentStreak >= 30) earned.push('streak-30')
-    window.setTimeout(() => announceAchievements(earned), 900)
+    if (this.achievementsEligible) {
+      window.setTimeout(() => announceAchievements(earned), 900)
+    }
 
     document.getElementById('share-results')?.addEventListener('click', async () => {
       const text = buildShareText(this.puzzleDate, this.totalScore, this.roundScores)

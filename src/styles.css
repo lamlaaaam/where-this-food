@@ -210,6 +210,15 @@ input {
   background: var(--panel);
 }
 
+.hud-item-countdown {
+  min-width: 96px;
+}
+
+.hud-item-countdown .hud-value {
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
 .hud-label {
   color: var(--muted);
   font-size: 9px;
@@ -370,34 +379,6 @@ input {
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
-}
-
-.menu-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 16px;
-  padding: 6px 12px;
-  border: 1px solid rgba(243, 183, 66, 0.3);
-  border-radius: 999px;
-  background: var(--gold-soft);
-  color: #ffd889;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.menu-kicker strong {
-  color: #fff0c9;
-}
-
-.sg-flag {
-  width: 20px;
-  height: 13px;
-  flex: 0 0 auto;
-  border-radius: 2px;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
 }
 
 .eyebrow {
@@ -641,7 +622,6 @@ input {
 .menu-actions .btn.ghost {
   flex: 0 0 auto;
 }
-.played-note { margin-top: 10px; }
 
 .place-rating {
   display: flex;
@@ -1435,7 +1415,7 @@ input {
   background: #000;
 }
 .hint-photo img { cursor: zoom-in; }
-.played-note { margin-top: 10px; color: var(--muted-strong); }
+.played-note { margin-top: 10px; color: var(--muted-strong); text-align: center; }
 
 /* ---------- Combo meter ---------- */
 
@@ -1628,10 +1608,6 @@ input {
 }
 
 /* ---------- Achievements ---------- */
-
-.achievements {
-  margin-top: 18px;
-}
 
 .achievement-progress {
   margin: 0 0 12px;
@@ -2341,16 +2317,21 @@ input {
 
   .hud-item:nth-child(1) {
     grid-column: 1;
-    grid-row: 1;
+    grid-row: 2;
   }
 
   .hud-item:nth-child(2) {
-    grid-column: 2;
+    grid-column: 1;
     grid-row: 1;
   }
 
   .hud-item:nth-child(3) {
-    grid-column: 1 / span 2;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .hud-item:nth-child(4) {
+    grid-column: 2;
     grid-row: 2;
   }
 
@@ -2510,19 +2491,21 @@ input {
   }
 
   .hud {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
     gap: 3px;
   }
 
   .hud-item:nth-child(1),
   .hud-item:nth-child(2),
   .hud-item:nth-child(3),
+  .hud-item:nth-child(4),
   .hud-actions {
     grid-column: auto;
     grid-row: auto;
   }
 
   .hud-actions {
+    display: flex;
     flex-direction: row;
     gap: 3px;
   }
