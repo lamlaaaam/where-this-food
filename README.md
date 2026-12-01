@@ -13,7 +13,7 @@ A daily browser game: guess Singapore food places from their Google reviews.
 - **Skip round** — Give up? You can skip the round entirely, getting no points.
 - **Sound & celebrations** — Every guess gets feedback: a red flash, a "BOO!" stamp and boos for a bad pin, yellow applause for a decent one, and green confetti plus cheering for a great one. Synthesised sound effects and confetti keep the dopamine flowing; use the speaker button in the header to mute.
 - **Combo meter** — Rounds scoring 70+ in a row build a combo. The pin pitch climbs with every link in the chain, and a rough round breaks it.
-- **Achievements** — Nine badges to collect, from a sub-50 m "Pin-Point" to a 30-day streak. Unlocks pop up as toasts and are saved locally.
+- **Achievements** — Twenty badges to collect, from a sub-50 m "Pin-Point" and a 500-point perfect game to 25 games played and a 30-day streak. Unlocks pop up as toasts and are saved locally.
 - **Journey map** — Your answers are traced on the live map as a dotted trail, then stamped into a postcard-style route on the summary screen.
 - **Daily streak & finale** — The menu shows your current streak, and a strong final score rolls the odometer up into fireworks, letterbox bars and a gold shower.
 

@@ -28,10 +28,40 @@ export const ACHIEVEMENTS: Achievement[] = [
     icon: '📍',
   },
   {
+    id: 'bullseye',
+    name: 'Bullseye',
+    description: 'Score a perfect 100 in a single round.',
+    icon: '💯',
+  },
+  {
+    id: 'combo-5',
+    name: 'Unstoppable',
+    description: 'Hold a ×5 combo in a single game.',
+    icon: '⚡',
+  },
+  {
     id: 'hat-trick',
     name: 'Hat-Trick',
     description: 'Chain three strong rounds in a row.',
     icon: '🔥',
+  },
+  {
+    id: 'comeback',
+    name: 'Comeback Kid',
+    description: 'Score 70+ right after a round under 25.',
+    icon: '💪',
+  },
+  {
+    id: 'consistent',
+    name: 'Consistent Eater',
+    description: 'Finish a game with 80+ in every round.',
+    icon: '📈',
+  },
+  {
+    id: 'flawless',
+    name: 'Flawless Feast',
+    description: 'Finish with a perfect 500/500.',
+    icon: '👑',
   },
   {
     id: 'no-hints',
@@ -40,10 +70,40 @@ export const ACHIEVEMENTS: Achievement[] = [
     icon: '🧠',
   },
   {
+    id: 'pure-instinct',
+    name: 'Pure Instinct',
+    description: 'Finish with 450+ without using any hints.',
+    icon: '🧿',
+  },
+  {
+    id: 'full-picture',
+    name: 'Full Picture',
+    description: 'Reveal every hint in a single round.',
+    icon: '🧩',
+  },
+  {
+    id: 'photo-finish',
+    name: 'Photo Finish',
+    description: 'Reveal all three photos in a single game.',
+    icon: '📸',
+  },
+  {
     id: 'hawker-legend',
     name: 'Hawker Legend',
     description: 'Finish a game with 450 points or more.',
     icon: '🏆',
+  },
+  {
+    id: 'regular',
+    name: 'Regular',
+    description: 'Play five daily puzzles.',
+    icon: '🗓️',
+  },
+  {
+    id: 'local-legend',
+    name: 'Local Legend',
+    description: 'Play twenty-five daily puzzles.',
+    icon: '🏙️',
   },
   {
     id: 'streak-3',
@@ -56,6 +116,12 @@ export const ACHIEVEMENTS: Achievement[] = [
     name: 'Weekly Regular',
     description: 'Play seven days in a row.',
     icon: '📅',
+  },
+  {
+    id: 'streak-14',
+    name: 'Fortnight Foodie',
+    description: 'Play fourteen days in a row.',
+    icon: '🌶️',
   },
   {
     id: 'streak-30',
@@ -110,12 +176,39 @@ function unlock(ids: string[]): Achievement[] {
   return newly
 }
 
-let queue: Achievement[] = []
+let queue: Achievement[][] = []
 let showing = false
 
+function toastMarkup(group: Achievement[]): string {
+  const primary = group[0]
+  if (group.length === 1) {
+    return `
+      <span class="achievement-icon" aria-hidden="true">${primary.icon}</span>
+      <span class="achievement-copy">
+        <span class="achievement-eyebrow">Achievement unlocked</span>
+        <strong>${primary.name}</strong>
+        <span>${primary.description}</span>
+      </span>
+    `
+  }
+
+  const extras = group.slice(1, 4).map((achievement) => achievement.name)
+  const extraText = extras.join(' · ')
+  const remainder = group.length > 4 ? ` +${group.length - 4} more` : ''
+
+  return `
+    <span class="achievement-icon" aria-hidden="true">${primary.icon}</span>
+    <span class="achievement-copy">
+      <span class="achievement-eyebrow">${group.length} achievements unlocked</span>
+      <strong>${primary.name}</strong>
+      <span>Also: ${extraText}${remainder}</span>
+    </span>
+  `
+}
+
 function showNext(): void {
-  const achievement = queue.shift()
-  if (!achievement) {
+  const group = queue.shift()
+  if (!group || group.length === 0) {
     showing = false
     return
   }
@@ -124,14 +217,7 @@ function showNext(): void {
   const element = document.createElement('div')
   element.className = 'achievement-toast'
   element.setAttribute('role', 'status')
-  element.innerHTML = `
-    <span class="achievement-icon" aria-hidden="true">${achievement.icon}</span>
-    <span class="achievement-copy">
-      <span class="achievement-eyebrow">Achievement unlocked</span>
-      <strong>${achievement.name}</strong>
-      <span>${achievement.description}</span>
-    </span>
-  `
+  element.innerHTML = toastMarkup(group)
   document.body.appendChild(element)
   playSound('achievement')
   haptic([12, 40, 18])
@@ -148,7 +234,7 @@ function showNext(): void {
   }
 
   element.addEventListener('click', close)
-  window.setTimeout(close, 3200)
+  window.setTimeout(close, group.length > 1 ? 3800 : 3200)
 }
 
 /**
@@ -158,6 +244,6 @@ function showNext(): void {
 export function announceAchievements(ids: string[]): void {
   const newly = unlock(ids)
   if (newly.length === 0) return
-  queue.push(...newly)
+  queue.push(newly)
   if (!showing) showNext()
 }

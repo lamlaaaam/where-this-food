@@ -1202,7 +1202,21 @@ input {
   background: var(--panel); color: var(--text); font-size: 22px; line-height: 1; cursor: pointer;
 }
 .modal-close:hover { background: var(--panel-strong); }
-.info-modal { width: min(560px, 100%); text-align: left; }
+.info-modal {
+  display: flex;
+  width: min(560px, 100%);
+  max-height: min(calc(100vh - 40px), 860px);
+  max-height: min(calc(100dvh - 40px), 860px);
+  flex-direction: column;
+  text-align: left;
+}
+.info-modal .modal-head { flex: 0 0 auto; }
+.info-modal .modal-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 4px;
+}
 .modal-body { color: var(--muted-strong); font-size: 14px; line-height: 1.6; }
 .modal-body h3 { margin: 16px 0 10px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 

@@ -59,6 +59,8 @@ export class Game {
   private combo = 0
   private maxCombo = 0
   private previousCombo = 0
+  private lastRoundScore: number | null = null
+  private readonly photosRevealed = new Set<string>()
 
   constructor(root: HTMLElement) {
     this.root = root
@@ -451,6 +453,8 @@ export class Game {
     this.combo = 0
     this.maxCombo = 0
     this.previousCombo = 0
+    this.lastRoundScore = null
+    this.photosRevealed.clear()
     this.interaction?.clearJourney()
     void this.startRound()
   }
@@ -710,6 +714,18 @@ export class Game {
     if (rect) {
       bloom(rect.left + rect.width / 2, rect.top + rect.height / 2, 'rgba(255, 122, 26, 0.65)', 220)
     }
+
+    const earned: string[] = []
+    if (isPhoto) {
+      this.photosRevealed.add(id)
+      if (this.photosRevealed.size >= 3) earned.push('photo-finish')
+    }
+    if (this.hints.every((item) => !item.available || item.unlocked)) {
+      earned.push('full-picture')
+    }
+    if (earned.length > 0) {
+      window.setTimeout(() => announceAchievements(earned), 450)
+    }
   }
 
   private skipRound(): void {
@@ -758,6 +774,7 @@ export class Game {
     const unusedHints = this.unusedHints()
     const breakdown = skipped ? null : computeRoundBreakdown(attempt, unusedHints)
     const score = breakdown?.score ?? 0
+    const previousScore = this.lastRoundScore
 
     this.roundOver = true
     this.loading = false
@@ -797,13 +814,19 @@ export class Game {
       location: { ...place.location },
     })
     this.interaction?.addJourneyPoint(place.location)
+    this.lastRoundScore = skipped ? null : score
 
     const earned: string[] = []
     if (breakdown) {
       if (breakdown.best.distanceMeters <= 100) earned.push('sharp-eye')
       if (breakdown.best.distanceMeters <= CONFIG.perfectDistanceMeters) earned.push('pin-point')
+      if (score === CONFIG.maxRoundScore) earned.push('bullseye')
+    }
+    if (previousScore !== null && previousScore < 25 && !skipped && score >= 70) {
+      earned.push('comeback')
     }
     if (this.combo >= 3) earned.push('hat-trick')
+    if (this.combo >= 5) earned.push('combo-5')
     if (earned.length > 0) {
       window.setTimeout(() => announceAchievements(earned), 700)
     }
@@ -1169,9 +1192,25 @@ export class Game {
     ) {
       earned.push('no-hints')
     }
+    if (this.totalScore >= maxTotal) earned.push('flawless')
+    if (
+      this.roundScores.length === CONFIG.totalRounds &&
+      this.roundScores.every((round) => !round.skipped && round.score >= 80)
+    ) {
+      earned.push('consistent')
+    }
+    if (
+      this.totalScore >= 450 &&
+      this.roundScores.every((round) => round.hintsUsed === 0)
+    ) {
+      earned.push('pure-instinct')
+    }
     if (this.totalScore >= 450) earned.push('hawker-legend')
+    if (stats.gamesPlayed >= 5) earned.push('regular')
+    if (stats.gamesPlayed >= 25) earned.push('local-legend')
     if (stats.currentStreak >= 3) earned.push('streak-3')
     if (stats.currentStreak >= 7) earned.push('streak-7')
+    if (stats.currentStreak >= 14) earned.push('streak-14')
     if (stats.currentStreak >= 30) earned.push('streak-30')
     window.setTimeout(() => announceAchievements(earned), 900)
 
