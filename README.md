@@ -4,20 +4,14 @@
 
 A daily browser game: guess Singapore food places from their Google reviews.
 
-The interface is dressed like a Singapore kopitiam at night — flag red, hawker-sign gold and Peranakan teal, a skyline of Marina Bay Sands, the Singapore Flyer and Supertree Grove, and Singlish result copy from "Shiok!" to "Wah lau, so far!".
-
 ## How to play
 
 - **One puzzle per day** — everyone gets the same puzzle, resets at 12:00 AM SGT.
 - **5 rounds** — 100 points each, 500 total.
-- **Make your guess** — Drop one pin to make a guess, then confirm to see how close you were and how many points you scored.
-- **5 hints available** — 3 photos, nearby MRT station, and a name hint. Using each hint penalises you.
+- **Make your guess** — Drop a pin to make your guess.
+- **5 hints available** — 3 photos, nearby MRT station, and a name hint. Using a hint penalises you.
 - **Skip round** — Give up? You can skip the round entirely, getting no points.
-- **Sound & celebrations** — Every guess gets feedback: a red flash, a "BOO!" stamp and boos for a bad pin, yellow applause for a decent one, and green confetti plus cheering for a great one. Synthesised sound effects and confetti keep the dopamine flowing; use the speaker button in the header to mute.
-- **Combo meter** — Rounds scoring 70+ in a row build a combo. The pin pitch climbs with every link in the chain, and a rough round breaks it.
-- **Achievements** — Twenty badges to collect, from a sub-50 m "Pin-Point" and a 500-point perfect game to 25 games played and a 30-day streak. Unlocks pop up as toasts and are saved locally.
-- **Journey map** — Your answers are traced on the live map as a dotted trail, then stamped into a postcard-style route on the summary screen.
-- **Daily streak & finale** — The menu shows your current streak, and a strong final score rolls the odometer up into fireworks, letterbox bars and a gold shower.
+- **Achievements** — Twenty badges to collect!
 
 ## Scoring
 
