@@ -13,6 +13,18 @@ import { reviewsForDisplay } from '../places/reviews'
 import { formatDistance, haversineMeters } from '../data/geo'
 import type { DailyPuzzle, Guess, Hint, PlaceData, RoundScore } from '../types'
 import { escapeHtml, starString, toast } from '../ui/utils'
+import {
+  animateNumber,
+  bloom,
+  burst,
+  flash,
+  floatScore,
+  PALETTE,
+  pulse,
+  rain,
+  shake,
+} from '../ui/effects'
+import { isMuted, playSound, toggleMuted } from '../ui/sound'
 import { puzzleNumber, singaporeDate } from './date'
 import { buildShareText, copyShareText } from './share'
 import { averageScore, gameTotalDistribution, hasPlayedDate, loadStats, recordGame } from './stats'
@@ -272,9 +284,14 @@ export class Game {
             <div class="hud-item"><span class="hud-label">Puzzle</span><span class="hud-value" id="hud-puzzle">#${puzzleNumber(singaporeDate())}</span></div>
             <div class="hud-item"><span class="hud-label">Round</span><span class="hud-value" id="hud-round">—</span></div>
             <div class="hud-item"><span class="hud-label">Total</span><span class="hud-value" id="hud-total">0</span></div>
-            <button class="hud-stats-btn" id="open-stats" type="button" aria-label="Open stats" title="Stats">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20v-11"/></svg>
-            </button>
+            <div class="hud-actions">
+              <button class="hud-stats-btn" id="sound-toggle" type="button" aria-label="Mute sound" title="Sound on">
+                ${soundIcon(isMuted())}
+              </button>
+              <button class="hud-stats-btn" id="open-stats" type="button" aria-label="Open stats" title="Stats">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20v-11"/></svg>
+              </button>
+            </div>
           </div>
         </header>
         <div class="puzzle-warning" id="puzzle-warning" hidden>
@@ -289,6 +306,20 @@ export class Game {
       </div>
     `
     document.getElementById('open-stats')?.addEventListener('click', () => this.showStatsModal())
+
+    const soundButton = document.getElementById('sound-toggle') as HTMLButtonElement | null
+    const syncSoundButton = (): void => {
+      if (!soundButton) return
+      const muted = isMuted()
+      soundButton.innerHTML = soundIcon(muted)
+      soundButton.setAttribute('aria-label', muted ? 'Unmute sound' : 'Mute sound')
+      soundButton.title = muted ? 'Sound off' : 'Sound on'
+    }
+    soundButton?.addEventListener('click', () => {
+      toggleMuted()
+      syncSoundButton()
+    })
+    syncSoundButton()
   }
 
   private renderMenu(): void {
@@ -342,6 +373,7 @@ export class Game {
   }
 
   private async startGame(): Promise<void> {
+    playSound('start')
     if (!this.apiKey) {
       this.renderKeyProblem()
       return
@@ -433,7 +465,7 @@ export class Game {
 
     if (!this.interaction) {
       this.interaction = new MapInteraction(map, {
-        onGuessChange: (guess) => this.updateGuessUi(guess),
+        onGuessChange: (guess, point) => this.updateGuessUi(guess, point),
       })
     }
     this.interaction.resetForRound()
@@ -468,6 +500,7 @@ export class Game {
     this.renderReviews()
     this.renderHints()
     this.interaction?.setEnabled(true)
+    playSound('round')
   }
 
   private renderReviews(): void {
@@ -513,6 +546,7 @@ export class Game {
 
     container.querySelectorAll<HTMLButtonElement>('[data-review-toggle]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        playSound('click')
         const idx = btn.dataset.reviewToggle
         const textEl = idx ? document.getElementById(`review-text-${idx}`) : null
         if (!textEl) return
@@ -599,8 +633,15 @@ export class Game {
     const hint = this.hints.find((item) => item.id === id)
     if (!hint || hint.unlocked || !hint.available) return
 
+    const button = document.querySelector<HTMLElement>(`[data-hint="${id}"]`)
+    const rect = button?.getBoundingClientRect()
+
     hint.unlocked = true
     this.renderHints()
+    playSound('hint')
+    if (rect) {
+      bloom(rect.left + rect.width / 2, rect.top + rect.height / 2, 'rgba(255, 122, 26, 0.65)', 220)
+    }
   }
 
   private skipRound(): void {
@@ -612,6 +653,7 @@ export class Game {
         skip.dataset.mode = 'confirm'
         skip.textContent = 'Confirm skip?'
       }
+      playSound('click')
       toast('Tap Confirm skip? to skip this round for 0 points.')
       this.announce('Skip selected. Confirm to skip this round.')
       return
@@ -628,6 +670,7 @@ export class Game {
 
     const guess = this.interaction.getGuess()
     if (!guess) {
+      playSound('error')
       toast('Drop a pin on the map first.')
       return
     }
@@ -666,7 +709,9 @@ export class Game {
     }
 
     this.totalScore += score
-    this.setText('hud-total', String(this.totalScore))
+    const totalEl = document.getElementById('hud-total')
+    animateNumber(totalEl, this.totalScore)
+    pulse(totalEl, 'score-pop')
 
     this.roundScores.push({
       round: this.roundIndex + 1,
@@ -685,17 +730,47 @@ export class Game {
     document.getElementById('result-modal')?.remove()
 
     const isLast = this.roundIndex === CONFIG.totalRounds - 1
+    const score = breakdown?.score ?? 0
     const perfect =
       breakdown !== null && breakdown.best.distanceMeters <= CONFIG.perfectDistanceMeters
-    const good = breakdown !== null && breakdown.score >= 50
-    const title = skipped
-      ? 'Round skipped'
-      : perfect
-        ? 'Pin-perfect!'
-        : good
-          ? 'Strong round'
-          : 'Round complete'
-    const badge = skipped ? '→' : perfect ? '✓' : '📍'
+    const tier: 'skip' | 'perfect' | 'good' | 'ok' | 'terrible' =
+      skipped || !breakdown
+        ? 'skip'
+        : perfect
+          ? 'perfect'
+          : score >= 70
+            ? 'good'
+            : score >= 25
+              ? 'ok'
+              : 'terrible'
+    const title =
+      tier === 'skip'
+        ? 'Round skipped'
+        : tier === 'perfect'
+          ? 'Pin-perfect!'
+          : tier === 'good'
+            ? 'You know this place!'
+            : tier === 'ok'
+              ? 'Not bad at all'
+              : 'Oof, not close'
+    const badge =
+      tier === 'skip'
+        ? '→'
+        : tier === 'perfect'
+          ? '✓'
+          : tier === 'good'
+            ? '★'
+            : tier === 'ok'
+              ? '👍'
+              : '👎'
+    const cardClass =
+      tier === 'perfect'
+        ? 'good perfect'
+        : tier === 'good'
+          ? 'good'
+          : tier === 'ok'
+            ? 'ok'
+            : 'bad'
     const lead = skipped ? 'You skipped. The answer was' : 'The answer was'
     const note = skipped
       ? 'Skipping scores 0 and forfeits the unused-hint bonus. The green pin shows the answer.'
@@ -706,7 +781,7 @@ export class Game {
       'beforeend',
       `
       <div class="modal-backdrop map-visible" id="result-modal" role="dialog" aria-modal="true" aria-label="Round result">
-        <div class="modal ${good || perfect ? 'good' : 'bad'}">
+        <div class="modal ${cardClass}">
           <div class="result-badge">${badge}</div>
           <h2>${title}</h2>
           <p class="result-place">
@@ -727,7 +802,7 @@ export class Game {
                         ? `${breakdown.unusedHints} × ${CONFIG.unusedHintBonus} = +${breakdown.hintBonus}`
                         : 'No bonus — pin scored 0'
                   }</span></div>
-                  <div class="total"><span>Round score</span><span>${breakdown.score} / ${CONFIG.maxRoundScore}</span></div>
+                  <div class="total"><span>Round score</span><span><span class="score-count" data-value="0">0</span> / ${CONFIG.maxRoundScore}</span></div>
                 </div>
               `
               : `<p class="result-note">${note}</p>`
@@ -740,9 +815,95 @@ export class Game {
     `,
     )
 
+    const card = document.querySelector<HTMLElement>('#result-modal .modal')
+    const badgeElement = card?.querySelector<HTMLElement>('.result-badge')
+    if (card && badgeElement) {
+      const rect = badgeElement.getBoundingClientRect()
+      const x = rect.left + rect.width / 2
+      const y = rect.top + rect.height / 2
+      const centreX = window.innerWidth / 2
+
+      pulse(badgeElement, 'badge-pop')
+
+      if (tier === 'perfect') {
+        pulse(card, 'celebrate')
+        bloom(x, y, 'rgba(250, 204, 21, 0.8)', 480)
+        flash('rgba(74, 222, 128, 0.4)')
+        rain({ count: 230, colors: PALETTE.perfect, speed: 3.6 })
+        burst({ x, y, count: 170, colors: PALETTE.perfect, power: 13, gravity: 0.14 })
+        burst({
+          x: centreX,
+          y: window.innerHeight * 0.16,
+          count: 110,
+          colors: PALETTE.perfect,
+          power: 12,
+        })
+      } else if (tier === 'good') {
+        pulse(card, 'celebrate')
+        bloom(x, y, 'rgba(34, 197, 94, 0.72)', 430)
+        flash('rgba(34, 197, 94, 0.45)', 700)
+        rain({ count: 170, colors: PALETTE.good, speed: 3.3 })
+        burst({ x, y, count: 120, colors: PALETTE.good, power: 11 })
+        burst({
+          x: 0,
+          y: window.innerHeight * 0.55,
+          count: 55,
+          colors: PALETTE.good,
+          power: 12,
+          angle: -Math.PI / 3,
+        })
+        burst({
+          x: window.innerWidth,
+          y: window.innerHeight * 0.55,
+          count: 55,
+          colors: PALETTE.good,
+          power: 12,
+          angle: (-Math.PI * 2) / 3,
+        })
+      } else if (tier === 'ok') {
+        bloom(x, y, 'rgba(250, 204, 21, 0.62)', 350)
+        flash('rgba(253, 224, 71, 0.36)')
+        burst({ x, y, count: 80, colors: PALETTE.ok, power: 9 })
+        burst({ x: centreX, y: window.innerHeight * 0.2, count: 40, colors: PALETTE.ok, power: 8 })
+      } else if (tier === 'terrible') {
+        shake(card)
+        bloom(x, y, 'rgba(239, 68, 68, 0.6)', 340)
+        flash('rgba(220, 38, 38, 0.58)', 850)
+        burst({
+          x,
+          y,
+          count: 48,
+          colors: PALETTE.bad,
+          power: 8,
+          gravity: 0.24,
+          shapes: ['cross'],
+        })
+        rain({ count: 70, colors: PALETTE.bad, speed: 1.8, stagger: 0.35 })
+      } else {
+        bloom(x, y, 'rgba(148, 163, 184, 0.55)', 220)
+      }
+    }
+
+    if (breakdown) {
+      const scoreElement = document.querySelector<HTMLElement>('#result-modal .score-count')
+      animateNumber(scoreElement, breakdown.score, 750)
+      const totalRow = scoreElement?.closest<HTMLElement>('.total')
+      if (totalRow && breakdown.score > 0) {
+        const totalRect = totalRow.getBoundingClientRect()
+        floatScore(`+${breakdown.score}`, totalRect.left + totalRect.width / 2, totalRect.top)
+      }
+    }
+
+    if (tier === 'skip') playSound('skip')
+    else if (tier === 'perfect') playSound('perfect')
+    else if (tier === 'good') playSound('cheer')
+    else if (tier === 'ok') playSound('applause')
+    else playSound('boo')
+
     const nextBtn = document.getElementById('next-round') as HTMLButtonElement | null
     nextBtn?.focus()
     document.getElementById('next-round')?.addEventListener('click', () => {
+      playSound('click')
       document.getElementById('result-modal')?.remove()
       if (isLast) {
         this.renderSummary()
@@ -771,7 +932,7 @@ export class Game {
       <section class="summary">
         <div class="summary-card">
           <p class="eyebrow">Final score</p>
-          <div class="final-score">${this.totalScore}<span>/${maxTotal}</span></div>
+          <div class="final-score"><span class="final-score-value" data-value="0">0</span><span class="final-score-total">/${maxTotal}</span></div>
           <p class="summary-message">${escapeHtml(message)}</p>
           <div class="round-list">
             ${this.roundScores
@@ -805,16 +966,42 @@ export class Game {
     this.setText('hud-total', String(this.totalScore))
     this.announce(`Game complete. Final score ${this.totalScore} out of ${maxTotal}.`)
 
+    animateNumber(document.querySelector<HTMLElement>('.final-score-value'), this.totalScore, 950)
+    pulse(document.querySelector<HTMLElement>('.summary-card'), 'celebrate')
+
+    if (this.totalScore >= 200) {
+      const legendary = this.totalScore >= 450
+      playSound(legendary ? 'fanfare' : 'success')
+      bloom(
+        window.innerWidth / 2,
+        window.innerHeight * 0.24,
+        legendary ? 'rgba(250, 204, 21, 0.6)' : 'rgba(34, 197, 94, 0.5)',
+        legendary ? 520 : 380,
+      )
+      burst({
+        x: window.innerWidth / 2,
+        y: window.innerHeight * 0.22,
+        count: legendary ? 180 : 110,
+        colors: legendary ? PALETTE.perfect : PALETTE.good,
+        power: 12,
+        gravity: 0.14,
+      })
+      if (legendary) flash('rgba(255, 210, 120, 0.26)')
+    } else {
+      playSound('result')
+    }
+
     document.getElementById('share-results')?.addEventListener('click', async () => {
       const text = buildShareText(this.puzzleDate, this.totalScore, this.roundScores)
       const ok = await copyShareText(text)
+      playSound(ok ? 'success' : 'error')
       toast(ok ? 'Results copied to clipboard.' : 'Could not copy results.')
       this.announce(ok ? 'Results copied to clipboard.' : 'Could not copy results.')
     })
     document.getElementById('summary-stats')?.addEventListener('click', () => this.showStatsModal())
   }
 
-  private updateGuessUi(guess: Guess | null): void {
+  private updateGuessUi(guess: Guess | null, point?: { x: number; y: number }): void {
     const button = document.getElementById('confirm-guess') as HTMLButtonElement | null
     const skip = document.getElementById('skip-round') as HTMLButtonElement | null
     if (!button) return
@@ -824,6 +1011,20 @@ export class Game {
       skip.textContent = 'Skip Round'
     }
 
+    if (guess) {
+      playSound('pin')
+      if (point) {
+        bloom(point.x, point.y, 'rgba(255, 122, 26, 0.55)', 150)
+        burst({
+          x: point.x,
+          y: point.y,
+          count: 12,
+          colors: PALETTE.accent,
+          power: 5,
+          gravity: 0.18,
+        })
+      }
+    }
     button.disabled = !guess || this.roundOver
   }
 
@@ -861,6 +1062,7 @@ export class Game {
   }
 
   private showStatsModal(): void {
+    playSound('click')
     const stats = loadStats()
     const dist = gameTotalDistribution(stats)
     const maxCount = Math.max(1, ...dist.map((d) => d.count))
@@ -891,6 +1093,7 @@ export class Game {
   }
 
   private openLightbox(src: string, alt: string): void {
+    playSound('click')
     document.getElementById('lightbox-modal')?.remove()
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null
     document.body.insertAdjacentHTML(
@@ -981,4 +1184,11 @@ function nextFrame(): Promise<void> {
   return new Promise((resolve) => {
     window.requestAnimationFrame(() => resolve())
   })
+}
+
+function soundIcon(muted: boolean): string {
+  if (muted) {
+    return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/></svg>`
+  }
+  return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>`
 }

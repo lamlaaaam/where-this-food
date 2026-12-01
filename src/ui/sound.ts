@@ -1,0 +1,368 @@
+/**
+ * Tiny synthesised sound engine. No audio assets are downloaded: every effect is
+ * built from oscillators so the whole thing stays a few kilobytes.
+ */
+
+export type SoundName =
+  | 'click'
+  | 'start'
+  | 'round'
+  | 'pin'
+  | 'hint'
+  | 'success'
+  | 'perfect'
+  | 'result'
+  | 'skip'
+  | 'fanfare'
+  | 'error'
+  | 'boo'
+  | 'applause'
+  | 'cheer'
+
+const MUTE_KEY = 'wtf-sound-muted'
+
+let context: AudioContext | null = null
+let master: GainNode | null = null
+let muted = readMuted()
+
+function readMuted(): boolean {
+  try {
+    return localStorage.getItem(MUTE_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+export function isMuted(): boolean {
+  return muted
+}
+
+export function setMuted(value: boolean): void {
+  muted = value
+  try {
+    localStorage.setItem(MUTE_KEY, value ? '1' : '0')
+  } catch {
+    // Storage can be unavailable (private mode); muting still works per session.
+  }
+  if (master) master.gain.value = value ? 0 : 0.9
+}
+
+export function toggleMuted(): boolean {
+  const next = !muted
+  setMuted(next)
+  if (!next) playSound('click')
+  return next
+}
+
+function ensureAudio(): AudioContext | null {
+  if (!context) {
+    const Ctor = window.AudioContext
+    if (!Ctor) return null
+    context = new Ctor()
+    master = context.createGain()
+    master.gain.value = 0.9
+    master.connect(context.destination)
+  }
+  if (context.state === 'suspended') void context.resume()
+  return context
+}
+
+interface ToneOptions {
+  freq: number
+  duration?: number
+  type?: OscillatorType
+  gain?: number
+  delay?: number
+  slideTo?: number
+  attack?: number
+}
+
+function tone(options: ToneOptions, now: number): void {
+  const audio = context
+  const output = master
+  if (!audio || !output) return
+
+  const duration = options.duration ?? 0.16
+  const start = now + (options.delay ?? 0)
+  const attack = options.attack ?? 0.008
+  const peak = Math.max(0.0002, options.gain ?? 0.1)
+
+  const oscillator = audio.createOscillator()
+  const envelope = audio.createGain()
+  oscillator.type = options.type ?? 'sine'
+  oscillator.frequency.setValueAtTime(Math.max(20, options.freq), start)
+  if (options.slideTo) {
+    oscillator.frequency.exponentialRampToValueAtTime(
+      Math.max(20, options.slideTo),
+      start + duration,
+    )
+  }
+
+  envelope.gain.setValueAtTime(0.0001, start)
+  envelope.gain.exponentialRampToValueAtTime(peak, start + attack)
+  envelope.gain.exponentialRampToValueAtTime(0.0001, start + duration)
+
+  oscillator.connect(envelope)
+  envelope.connect(output)
+  oscillator.start(start)
+  oscillator.stop(start + duration + 0.05)
+}
+
+/** Plays a short arpeggio: the delay between notes is in seconds. */
+function notes(
+  freqs: number[],
+  now: number,
+  step: number,
+  options: Omit<ToneOptions, 'freq' | 'delay'> = {},
+): void {
+  freqs.forEach((freq, index) => {
+    tone({ ...options, freq, delay: index * step }, now)
+  })
+}
+
+let noiseBuffer: AudioBuffer | null = null
+
+function whiteNoise(audio: AudioContext): AudioBuffer {
+  if (noiseBuffer) return noiseBuffer
+  const length = Math.floor(audio.sampleRate * 1.2)
+  noiseBuffer = audio.createBuffer(1, length, audio.sampleRate)
+  const data = noiseBuffer.getChannelData(0)
+  for (let i = 0; i < length; i += 1) data[i] = Math.random() * 2 - 1
+  return noiseBuffer
+}
+
+/** Soft crowd murmur used underneath claps or boos. */
+function crowdBed(now: number, duration: number, level: number, frequency: number): void {
+  const audio = context
+  const output = master
+  if (!audio || !output) return
+
+  const source = audio.createBufferSource()
+  source.buffer = whiteNoise(audio)
+  source.loop = true
+
+  const filter = audio.createBiquadFilter()
+  filter.type = 'bandpass'
+  filter.frequency.value = frequency
+  filter.Q.value = 0.55
+
+  const envelope = audio.createGain()
+  envelope.gain.setValueAtTime(0.0001, now)
+  envelope.gain.exponentialRampToValueAtTime(level, now + Math.min(0.16, duration * 0.3))
+  envelope.gain.setValueAtTime(level, now + duration * 0.7)
+  envelope.gain.exponentialRampToValueAtTime(0.0001, now + duration)
+
+  source.connect(filter)
+  filter.connect(envelope)
+  envelope.connect(output)
+  source.start(now)
+  source.stop(now + duration + 0.05)
+}
+
+function clap(now: number, level: number): void {
+  const audio = context
+  const output = master
+  if (!audio || !output) return
+
+  const source = audio.createBufferSource()
+  source.buffer = whiteNoise(audio)
+
+  const filter = audio.createBiquadFilter()
+  filter.type = 'bandpass'
+  filter.frequency.value = 1300 + Math.random() * 2200
+  filter.Q.value = 0.9
+
+  const envelope = audio.createGain()
+  envelope.gain.setValueAtTime(0.0001, now)
+  envelope.gain.exponentialRampToValueAtTime(level * (0.55 + Math.random() * 0.45), now + 0.004)
+  envelope.gain.exponentialRampToValueAtTime(0.0001, now + 0.055 + Math.random() * 0.035)
+
+  source.connect(filter)
+  filter.connect(envelope)
+  envelope.connect(output)
+  source.start(now, Math.random() * 0.9, 0.12)
+}
+
+function applause(now: number, spread: number, count: number, level: number): void {
+  for (let i = 0; i < count; i += 1) {
+    clap(now + Math.random() * spread, level)
+  }
+}
+
+/** A low, detuned "booo" with a slow downward slide. */
+function booVoice(now: number, duration: number): void {
+  const audio = context
+  const output = master
+  if (!audio || !output) return
+
+  const filter = audio.createBiquadFilter()
+  filter.type = 'lowpass'
+  filter.frequency.value = 620
+  filter.Q.value = 3
+
+  const envelope = audio.createGain()
+  envelope.gain.setValueAtTime(0.0001, now)
+  envelope.gain.exponentialRampToValueAtTime(0.055, now + 0.14)
+  envelope.gain.setValueAtTime(0.055, now + duration * 0.62)
+  envelope.gain.exponentialRampToValueAtTime(0.0001, now + duration)
+
+  filter.connect(envelope)
+  envelope.connect(output)
+
+  for (const detune of [-14, 0, 12]) {
+    const oscillator = audio.createOscillator()
+    oscillator.type = 'sawtooth'
+    oscillator.detune.value = detune
+    oscillator.frequency.setValueAtTime(152, now)
+    oscillator.frequency.exponentialRampToValueAtTime(92, now + duration)
+    oscillator.connect(filter)
+    oscillator.start(now)
+    oscillator.stop(now + duration + 0.05)
+  }
+}
+
+export function playSound(name: SoundName): void {
+  if (muted) return
+  const audio = ensureAudio()
+  if (!audio) return
+
+  const now = audio.currentTime + 0.01
+
+  switch (name) {
+    case 'click':
+      tone({ freq: 520, slideTo: 720, duration: 0.07, type: 'square', gain: 0.035 }, now)
+      break
+    case 'start':
+      notes([392, 523, 659, 784], now, 0.075, { type: 'triangle', gain: 0.075, duration: 0.2 })
+      tone({ freq: 196, duration: 0.4, type: 'sine', gain: 0.05 }, now)
+      break
+    case 'round':
+      notes([523, 784], now, 0.08, { type: 'triangle', gain: 0.055, duration: 0.18 })
+      break
+    case 'pin':
+      tone({ freq: 880, slideTo: 1320, duration: 0.07, type: 'triangle', gain: 0.07 }, now)
+      tone({ freq: 1760, duration: 0.05, type: 'sine', gain: 0.03, delay: 0.03 }, now)
+      break
+    case 'hint':
+      notes([659, 880, 1319], now, 0.065, { type: 'triangle', gain: 0.055, duration: 0.22 })
+      break
+    case 'success':
+      notes([523, 659, 784, 1047], now, 0.085, {
+        type: 'triangle',
+        gain: 0.085,
+        duration: 0.34,
+      })
+      notes([392, 523, 659], now + 0.2, 0.001, {
+        type: 'sine',
+        gain: 0.04,
+        duration: 0.6,
+      })
+      break
+    case 'perfect':
+      notes([523, 659, 784, 1047, 1319, 1568], now, 0.07, {
+        type: 'triangle',
+        gain: 0.09,
+        duration: 0.38,
+      })
+      notes([523, 659, 784, 1047], now + 0.28, 0.001, {
+        type: 'sine',
+        gain: 0.05,
+        duration: 0.7,
+      })
+      tone({ freq: 2093, duration: 0.5, type: 'sine', gain: 0.025, delay: 0.35 }, now)
+      break
+    case 'result':
+      notes([523, 440], now, 0.1, { type: 'triangle', gain: 0.06, duration: 0.24 })
+      break
+    case 'skip':
+      tone({ freq: 330, slideTo: 150, duration: 0.3, type: 'square', gain: 0.045 }, now)
+      tone({ freq: 220, slideTo: 110, duration: 0.4, type: 'sine', gain: 0.05, delay: 0.05 }, now)
+      break
+    case 'fanfare':
+      notes([392, 523, 659, 784, 1047, 1319, 1568], now, 0.09, {
+        type: 'triangle',
+        gain: 0.085,
+        duration: 0.45,
+      })
+      notes([392, 494, 587, 784], now + 0.35, 0.001, {
+        type: 'sine',
+        gain: 0.05,
+        duration: 1,
+      })
+      tone({ freq: 2093, duration: 0.7, type: 'sine', gain: 0.02, delay: 0.5 }, now)
+      break
+    case 'boo':
+      crowdBed(now, 1.2, 0.05, 340)
+      booVoice(now, 1.05)
+      booVoice(now + 0.18, 0.9)
+      // Sad trombone slide on top of the crowd.
+      tone({ freq: 233, slideTo: 175, duration: 0.28, type: 'sawtooth', gain: 0.05 }, now + 0.05)
+      tone({ freq: 196, slideTo: 147, duration: 0.34, type: 'sawtooth', gain: 0.05 }, now + 0.34)
+      tone({ freq: 175, slideTo: 110, duration: 0.6, type: 'sawtooth', gain: 0.05 }, now + 0.68)
+      tone({ freq: 70, duration: 0.4, type: 'sine', gain: 0.06 }, now)
+      break
+    case 'applause':
+      crowdBed(now, 1.5, 0.045, 950)
+      applause(now, 1.15, 30, 0.05)
+      notes([784, 988, 1175], now + 0.15, 0.085, {
+        type: 'sine',
+        gain: 0.02,
+        duration: 0.5,
+      })
+      break
+    case 'cheer':
+      crowdBed(now, 2.1, 0.085, 1150)
+      applause(now, 1.7, 60, 0.06)
+      // Rising whistle and a couple of "woo" glides over the clapping.
+      tone({ freq: 1350, slideTo: 2300, duration: 0.5, type: 'sine', gain: 0.022 }, now + 0.1)
+      tone({ freq: 1500, slideTo: 2500, duration: 0.45, type: 'sine', gain: 0.018 }, now + 0.42)
+      tone({ freq: 420, slideTo: 780, duration: 0.6, type: 'triangle', gain: 0.03 }, now + 0.05)
+      tone({ freq: 520, slideTo: 900, duration: 0.55, type: 'triangle', gain: 0.025 }, now + 0.3)
+      notes([523, 659, 784, 1047], now + 0.05, 0.09, {
+        type: 'triangle',
+        gain: 0.05,
+        duration: 0.9,
+      })
+      break
+    case 'error':
+      tone({ freq: 220, slideTo: 150, duration: 0.16, type: 'square', gain: 0.04 }, now)
+      break
+  }
+}
+
+/**
+ * A continuous rising sweep used while the answer line stretches from the
+ * player's pin to the real location. The duration is synced to the line
+ * animation so the pitch peaks exactly when the line lands.
+ */
+export function playRisingTone(durationMs = 750): void {
+  if (muted) return
+  const audio = ensureAudio()
+  const output = master
+  if (!audio || !output) return
+
+  const duration = Math.max(0.2, durationMs / 1000)
+  const now = audio.currentTime + 0.01
+  const envelope = audio.createGain()
+  envelope.gain.setValueAtTime(0.0001, now)
+  envelope.gain.exponentialRampToValueAtTime(0.07, now + Math.min(0.09, duration * 0.25))
+  envelope.gain.setValueAtTime(0.07, now + duration * 0.72)
+  envelope.gain.exponentialRampToValueAtTime(0.0001, now + duration)
+  envelope.connect(output)
+
+  const sweep = (from: number, to: number, type: OscillatorType, level: number): void => {
+    const oscillator = audio.createOscillator()
+    const voice = audio.createGain()
+    oscillator.type = type
+    oscillator.frequency.setValueAtTime(from, now)
+    oscillator.frequency.exponentialRampToValueAtTime(to, now + duration)
+    voice.gain.value = level
+    oscillator.connect(voice)
+    voice.connect(envelope)
+    oscillator.start(now)
+    oscillator.stop(now + duration + 0.05)
+  }
+
+  sweep(240, 720, 'triangle', 1)
+  sweep(360, 1080, 'sine', 0.35)
+}

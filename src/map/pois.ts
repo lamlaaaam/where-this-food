@@ -2,9 +2,13 @@ import { CONFIG } from '../config'
 import { formatDistance, haversineMeters } from '../data/geo'
 import type { Guess, PlaceData } from '../types'
 import { escapeHtml } from '../ui/utils'
+import { playRisingTone } from '../ui/sound'
 
 interface MapInteractionCallbacks {
-  onGuessChange: (guess: Guess | null) => void
+  onGuessChange: (
+    guess: Guess | null,
+    point?: { x: number; y: number },
+  ) => void
 }
 
 // Built on demand: google.maps is only available after the API has loaded.
@@ -86,6 +90,7 @@ export class MapInteraction {
   private answerInfo: google.maps.InfoWindow | null = null
   private answerLine: google.maps.Polyline | null = null
   private distanceLabel: google.maps.OverlayView | null = null
+  private revealFrame = 0
   private enabled = false
 
   constructor(map: google.maps.Map, callbacks: MapInteractionCallbacks) {
@@ -127,7 +132,7 @@ export class MapInteraction {
     const answerPosition = new google.maps.LatLng(place.location.lat, place.location.lng)
     const lockedPosition = this.lockedMarker?.getPosition() ?? null
 
-    this.answerMarker = new google.maps.Marker({
+    const answerMarker = new google.maps.Marker({
       map: this.map,
       position: answerPosition,
       title: place.name,
@@ -141,21 +146,27 @@ export class MapInteraction {
         strokeWeight: 3,
       },
     })
+    this.answerMarker = answerMarker
 
-    this.answerInfo = new google.maps.InfoWindow({
+    const info = new google.maps.InfoWindow({
       content: `<div class="map-info"><strong>${escapeHtml(place.name)}</strong><span>${escapeHtml(
         place.address,
       )}</span></div>`,
       disableAutoPan: true,
     })
-    this.answerInfo.open({ map: this.map, anchor: this.answerMarker })
+    this.answerInfo = info
+    const openInfo = (): void => {
+      if (this.answerMarker !== answerMarker) return
+      info.open({ map: this.map, anchor: answerMarker })
+    }
 
-    // GeoGuessr-style dotted line between the locked pin and the answer, with
-    // the distance shown at the midpoint so the miss is readable at a glance.
+    // GeoGuessr-style dotted line between the locked pin and the answer. The
+    // line starts at the player's pin and stretches towards the answer while a
+    // rising tone plays; the distance label pops in when it lands.
     if (lockedPosition) {
-      this.answerLine = new google.maps.Polyline({
+      const line = new google.maps.Polyline({
         map: this.map,
-        path: [lockedPosition, answerPosition],
+        path: [lockedPosition, lockedPosition],
         strokeOpacity: 0,
         strokeWeight: 2,
         zIndex: 5,
@@ -174,6 +185,8 @@ export class MapInteraction {
           },
         ],
       })
+      this.answerLine = line
+      const path = line.getPath()
 
       const midpoint = new google.maps.LatLng(
         (lockedPosition.lat() + answerPosition.lat()) / 2,
@@ -183,8 +196,45 @@ export class MapInteraction {
         { lat: lockedPosition.lat(), lng: lockedPosition.lng() },
         place.location,
       )
-      this.distanceLabel = createDistanceLabel(formatDistance(distanceMeters), midpoint)
-      this.distanceLabel.setMap(this.map)
+      const labelText = formatDistance(distanceMeters)
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      const revealMs = reducedMotion ? 0 : 760
+      playRisingTone(revealMs || 240)
+
+      const finish = (): void => {
+        if (this.answerLine !== line) return
+        this.distanceLabel = createDistanceLabel(labelText, midpoint)
+        this.distanceLabel.setMap(this.map)
+        openInfo()
+      }
+
+      if (revealMs === 0) {
+        path.setAt(1, answerPosition)
+        finish()
+      } else {
+        const start = performance.now()
+        const step = (now: number): void => {
+          const progress = Math.min(1, (now - start) / revealMs)
+          const eased = 1 - Math.pow(1 - progress, 3)
+          path.setAt(
+            1,
+            new google.maps.LatLng(
+              lockedPosition.lat() + (answerPosition.lat() - lockedPosition.lat()) * eased,
+              lockedPosition.lng() + (answerPosition.lng() - lockedPosition.lng()) * eased,
+            ),
+          )
+          if (progress < 1) {
+            this.revealFrame = requestAnimationFrame(step)
+          } else {
+            this.revealFrame = 0
+            finish()
+          }
+        }
+        this.revealFrame = requestAnimationFrame(step)
+      }
+    } else {
+      openInfo()
     }
 
     // Frame the answer together with the locked pin so nothing is hidden. On
@@ -213,6 +263,10 @@ export class MapInteraction {
   }
 
   private clearReveal(): void {
+    if (this.revealFrame) {
+      cancelAnimationFrame(this.revealFrame)
+      this.revealFrame = 0
+    }
     this.answerLine?.setMap(null)
     this.answerLine = null
     this.distanceLabel?.setMap(null)
@@ -234,12 +288,20 @@ export class MapInteraction {
     const iconEvent = event as google.maps.IconMouseEvent
     if (iconEvent.placeId) iconEvent.stop()
 
-    this.setGuess({
-      location: { lat: latLng.lat(), lng: latLng.lng() },
-    })
+    const domEvent = event.domEvent as MouseEvent | undefined
+    const point =
+      domEvent && Number.isFinite(domEvent.clientX) && Number.isFinite(domEvent.clientY)
+        ? { x: domEvent.clientX, y: domEvent.clientY }
+        : undefined
+    this.setGuess(
+      {
+        location: { lat: latLng.lat(), lng: latLng.lng() },
+      },
+      point,
+    )
   }
 
-  private setGuess(guess: Guess): void {
+  private setGuess(guess: Guess, point?: { x: number; y: number }): void {
     this.currentGuess = guess
 
     if (!this.guessMarker) {
@@ -251,7 +313,7 @@ export class MapInteraction {
       })
     }
     this.guessMarker.setPosition(guess.location)
-    this.callbacks.onGuessChange(guess)
+    this.callbacks.onGuessChange(guess, point)
   }
 
   /** Keeps the current pin on the map as the permanent, locked-in guess. */

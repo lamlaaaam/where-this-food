@@ -11,6 +11,7 @@ A daily browser game: guess Singapore food places from their Google reviews.
 - **Make your guess** — Drop one pin to make a guess, then confirm to see how close you were and how many points you scored.
 - **5 hints available** — 3 photos, nearby MRT station, and a name hint. Using each hint penalises you.
 - **Skip round** — Give up? You can skip the round entirely, getting no points.
+- **Sound & celebrations** — Every guess gets feedback: a red flash and boos for a bad pin, yellow applause for a decent one, and green confetti plus cheering for a great one. Synthesised sound effects and confetti keep the dopamine flowing; use the speaker button in the header to mute.
 
 ## Scoring
 
