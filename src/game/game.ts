@@ -36,6 +36,22 @@ import { buildShareText, copyShareText } from './share'
 import { averageScore, gameTotalDistribution, hasPlayedDate, loadStats, recordGame } from './stats'
 import { ACHIEVEMENTS, announceAchievements, loadUnlocked } from './achievements'
 
+const SG_FLAG_SVG = `
+  <svg class="sg-flag" viewBox="0 0 24 16" aria-hidden="true" focusable="false">
+    <rect width="24" height="8" fill="#e8272e" />
+    <rect y="8" width="24" height="8" fill="#f6f0e7" />
+    <circle cx="5.2" cy="4" r="2.7" fill="#f6f0e7" />
+    <circle cx="6.55" cy="4" r="2.7" fill="#e8272e" />
+    <g fill="#f6f0e7">
+      <circle cx="8.5" cy="1.9" r="0.62" />
+      <circle cx="9.9" cy="2.9" r="0.62" />
+      <circle cx="9.4" cy="4.55" r="0.62" />
+      <circle cx="7.6" cy="4.55" r="0.62" />
+      <circle cx="7.1" cy="2.9" r="0.62" />
+    </g>
+  </svg>
+`
+
 export class Game {
   private readonly root: HTMLElement
   private apiKey = ''
@@ -288,7 +304,7 @@ export class Game {
         <header class="topbar">
           <div class="brand">
             <span class="brand-mark">WTF</span>
-            <span class="brand-text">Where This Food<small>Singapore edition</small></span>
+            <span class="brand-text">Where This Food<small>Kopitiam edition</small></span>
           </div>
           <div class="hud">
             <div class="hud-item"><span class="hud-label">Puzzle</span><span class="hud-value" id="hud-puzzle">#${puzzleNumber(singaporeDate())}</span></div>
@@ -365,10 +381,44 @@ export class Game {
     const played = hasPlayedDate(this.puzzleDate)
     const stats = loadStats()
     const badges = loadUnlocked().size
+    const today = puzzleNumber(singaporeDate())
     screen.innerHTML = `
       <section class="menu">
         <div class="menu-glow"></div>
+        <div class="menu-skyline" aria-hidden="true">
+          <svg viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" focusable="false">
+            <g fill="currentColor">
+              <rect x="20" y="120" width="46" height="80"/>
+              <rect x="74" y="92" width="30" height="108"/>
+              <rect x="112" y="140" width="54" height="60"/>
+              <rect x="174" y="104" width="26" height="96"/>
+              <rect x="208" y="132" width="40" height="68"/>
+              <path d="M300 200v-44q0-26 26-26t26 26v44Z"/>
+              <path d="M352 200v-38q0-22 22-22t22 22v38Z"/>
+              <g fill="none" stroke="currentColor" stroke-width="6">
+                <circle cx="470" cy="96" r="52"/>
+                <path d="M470 44v104M418 96h104M433 59l74 74M507 59l-74 74"/>
+              </g>
+              <path d="M470 96l-40 104h22l30-72 30 72h22Z"/>
+              <rect x="448" y="150" width="44" height="50"/>
+              <rect x="566" y="78" width="34" height="122" rx="3"/>
+              <rect x="628" y="78" width="34" height="122" rx="3"/>
+              <rect x="690" y="78" width="34" height="122" rx="3"/>
+              <path d="M548 74q6-18 26-18h152q20 0 26 18l6 12q1 5-4 5H546q-5 0-4-5Z"/>
+              <rect x="812" y="120" width="7" height="80"/>
+              <path d="M780 124q36-40 72 0 12 4 0 12h-72q-12-8 0-12Z"/>
+              <rect x="884" y="100" width="7" height="100"/>
+              <path d="M850 104q38-42 76 0 12 4 0 12h-76q-12-8 0-12Z"/>
+              <rect x="956" y="132" width="7" height="68"/>
+              <path d="M926 136q34-36 68 0 11 4 0 11h-68q-11-7 0-11Z"/>
+              <path d="M1040 200v-52q0-14 22-22-16 22 8 34 10-24 22-34 22 8 22 22v52Z"/>
+              <rect x="1120" y="118" width="30" height="82"/>
+              <rect x="1158" y="142" width="34" height="58"/>
+            </g>
+          </svg>
+        </div>
         <div class="menu-card">
+          <span class="menu-stamp" aria-hidden="true">SHIOK!<br />DAILY</span>
           ${this.usingDefaultPuzzle
         ? `<div class="menu-warning">
                   <strong>⚠️ Daily puzzle generation failed</strong>
@@ -376,41 +426,46 @@ export class Game {
                 </div>`
         : ''
       }
-          <h1>Where <em>This</em> Food?</h1>
-          <p class="lede">
-            Guess the food place from Google reviews.
+          <p class="menu-kicker">
+            ${SG_FLAG_SVG} Singapore · Daily puzzle <strong>#${today}</strong>
           </p>
-          ${stats.currentStreak >= 2 || badges > 0
-        ? `<div class="menu-chips">
-                  ${stats.currentStreak >= 2
-          ? `<span class="menu-chip streak-chip">🔥 <strong>${stats.currentStreak}-day streak</strong></span>`
-          : ''
-        }
-                  ${badges > 0
-          ? `<span class="menu-chip">🏅 ${badges} / ${ACHIEVEMENTS.length} achievements</span>`
-          : ''
-        }
-                </div>`
+          <h1>Where <em>This</em> Food?</h1>
+          <p class="menu-tagline">One island, five mystery makan spots. Can or not?</p>
+          <p class="lede">
+            Guess the food place from Google reviews — from hawker legends to hidden cafés, all over Singapore.
+          </p>
+          <div class="menu-chips">
+            <span class="menu-chip is-singapore">${SG_FLAG_SVG} Islandwide</span>
+            <span class="menu-chip">🍜 5 mystery spots</span>
+            <span class="menu-chip">🏆 ${ACHIEVEMENTS.length} badges</span>
+            ${stats.currentStreak >= 2
+        ? `<span class="menu-chip streak-chip">🔥 <strong>${stats.currentStreak}-day streak</strong></span>`
         : ''
       }
+            ${badges > 0
+        ? `<span class="menu-chip">🏅 ${badges} earned</span>`
+        : ''
+      }
+          </div>
           <ul class="rules">
             <li>
-              <span class="rule-icon">🍽️</span>
-              <div><strong>5 rounds</strong><p>Each round hides a Singapore food place behind Google reviews.</p></div>
+              <span class="rule-icon">🍜</span>
+              <div><strong>5 mystery spots</strong><p>Each round hides a Singapore makan place behind its Google reviews.</p></div>
             </li>
             <li>
-              <span class="rule-icon">🎯</span>
-              <div><strong>Make a Guess</strong><p>Drop a pin on the map to make your guess.</p></div>
+              <span class="rule-icon">📍</span>
+              <div><strong>Make a Guess</strong><p>Drop a pin on the map. The closer you are, the more points — up to 90 a round.</p></div>
             </li>
             <li>
-              <span class="rule-icon">💡</span>
-              <div><strong>Reveal Hints</strong><p>Stuck? Reveal hints at the cost of points to help you.</p></div>
+              <span class="rule-icon">🧠</span>
+              <div><strong>Reveal Hints</strong><p>Stuck? Reveal hints, but unused hints earn bonus points.</p></div>
             </li>
           </ul>
           <div class="menu-actions">
             <button class="btn primary large" id="start-game" type="button">${played ? 'Play again' : 'Start game'} <span>→</span></button>
             <button class="btn ghost" id="menu-stats" type="button">Stats</button>
           </div>
+          <p class="menu-footer">🕛 New puzzle at midnight SGT · Same five spots for everyone</p>
           ${played ? '<p class="fineprint played-note">You already played today. Replay is fine, but only your first finish counts for stats.</p>' : ''}
         </div>
       </section>
@@ -859,12 +914,12 @@ export class Game {
       tier === 'skip'
         ? 'Round skipped'
         : tier === 'perfect'
-          ? 'Pin-perfect!'
+          ? 'Shiok! Pin-perfect'
           : tier === 'good'
-            ? 'You know this place!'
+            ? 'Wah, you know this place!'
             : tier === 'ok'
-              ? 'Not bad at all'
-              : 'Oof, not close'
+              ? 'Not bad lah'
+              : 'Wah lau, so far!'
     const badge =
       tier === 'skip'
         ? '→'
@@ -1066,16 +1121,17 @@ export class Game {
     const stats = recordGame(this.puzzleDate, this.totalScore)
     const message =
       this.totalScore >= 450
-        ? 'Hawker legend. You know this island by heart.'
+        ? 'Hawker legend. You know this island by heart, can.'
         : this.totalScore >= 350
-          ? 'Serious foodie energy. Very impressive.'
+          ? 'Shiok ah! Serious foodie energy.'
           : this.totalScore >= 200
-            ? 'Solid run — a few more laps around Singapore and you are unstoppable.'
-            : 'Every great food journey starts somewhere. Come back tomorrow!'
+            ? 'Solid lah — a few more laps around the island and you are unstoppable.'
+            : 'Alamak. Every food journey starts somewhere — come back tomorrow!'
 
     screen.innerHTML = `
       <section class="summary">
         <div class="summary-card">
+          <p class="summary-receipt">WTF · Singapore · Daily makan report</p>
           <p class="eyebrow">Final score</p>
           <div class="final-score"><span class="final-score-value" data-value="0">0</span><span class="final-score-total">/${maxTotal}</span></div>
           <p class="summary-message">${escapeHtml(message)}</p>
@@ -1258,7 +1314,7 @@ export class Game {
 
     return `
       <div class="journey-wrap">
-        <p class="journey-title">Your route</p>
+        <p class="journey-title">Your makan trail</p>
         <svg class="journey-map" viewBox="0 0 ${width} ${height}" role="img" aria-label="Map of your answers across Singapore">
           <polyline class="journey-route" points="${route}" fill="none" />
           ${pins}
@@ -1372,7 +1428,7 @@ export class Game {
         </div>
       </div>
     `
-    this.showModal('Your stats', body)
+    this.showModal('Your makan stats', body)
   }
 
   private openLightbox(src: string, alt: string): void {

@@ -1,71 +1,71 @@
-/** Dark, low-contrast map style that lets food POIs stand out. */
+/** Warm, low-contrast kopitiam-at-night map style that lets food POIs stand out. */
 export const DARK_MAP_STYLE: google.maps.MapTypeStyle[] = [
-  { elementType: 'geometry', stylers: [{ color: '#10161d' }] },
-  { elementType: 'labels.text.fill', stylers: [{ color: '#7d8b9b' }] },
-  { elementType: 'labels.text.stroke', stylers: [{ color: '#10161d' }] },
+  { elementType: 'geometry', stylers: [{ color: '#120e0b' }] },
+  { elementType: 'labels.text.fill', stylers: [{ color: '#9c8f83' }] },
+  { elementType: 'labels.text.stroke', stylers: [{ color: '#120e0b' }] },
   {
     featureType: 'administrative',
     elementType: 'geometry',
-    stylers: [{ color: '#1b2530' }],
+    stylers: [{ color: '#2a1c16' }],
   },
   {
     featureType: 'administrative.locality',
     elementType: 'labels.text.fill',
-    stylers: [{ color: '#aebccb' }],
+    stylers: [{ color: '#e4d7c8' }],
   },
   {
     featureType: 'poi',
     elementType: 'labels.text.fill',
-    stylers: [{ color: '#8b9aab' }],
+    stylers: [{ color: '#93877b' }],
   },
   {
     featureType: 'poi.park',
     elementType: 'geometry',
-    stylers: [{ color: '#14241c' }],
+    stylers: [{ color: '#152312' }],
   },
   {
     featureType: 'road',
     elementType: 'geometry',
-    stylers: [{ color: '#1c2732' }],
+    stylers: [{ color: '#2a211b' }],
   },
   {
     featureType: 'road',
     elementType: 'geometry.stroke',
-    stylers: [{ color: '#141c24' }],
+    stylers: [{ color: '#1a130f' }],
   },
   {
     featureType: 'road',
     elementType: 'labels.text.fill',
-    stylers: [{ color: '#697888' }],
+    stylers: [{ color: '#8a7d70' }],
   },
   {
     featureType: 'road.highway',
     elementType: 'geometry',
-    stylers: [{ color: '#2a3744' }],
+    stylers: [{ color: '#3a2c22' }],
   },
   {
     featureType: 'road.highway',
     elementType: 'geometry.stroke',
-    stylers: [{ color: '#1c2732' }],
+    stylers: [{ color: '#241a14' }],
   },
   {
     featureType: 'transit',
     elementType: 'geometry',
-    stylers: [{ color: '#1a2530' }],
+    stylers: [{ color: '#241c17' }],
   },
   {
     featureType: 'transit.station',
     elementType: 'labels.text.fill',
-    stylers: [{ color: '#9fb0c2' }],
+    stylers: [{ color: '#c8b9a9' }],
   },
   {
     featureType: 'water',
     elementType: 'geometry',
-    stylers: [{ color: '#0a1a26' }],
+    stylers: [{ color: '#0a1a20' }],
   },
   {
     featureType: 'water',
     elementType: 'labels.text.fill',
-    stylers: [{ color: '#4b6b80' }],
+    stylers: [{ color: '#4f7d80' }],
   },
 ]

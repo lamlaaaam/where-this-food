@@ -14,7 +14,7 @@ export function createMap(element: HTMLElement): google.maps.Map {
     fullscreenControl: false,
     rotateControl: false,
     zoomControl: true,
-    backgroundColor: '#10161d',
+    backgroundColor: '#120e0b',
     restriction: {
       latLngBounds: SINGAPORE_BOUNDS_LITERAL,
       // Keep Malaysia and other neighbouring areas completely hidden.

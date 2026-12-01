@@ -4,6 +4,8 @@
 
 A daily browser game: guess Singapore food places from their Google reviews.
 
+The interface is dressed like a Singapore kopitiam at night — flag red, hawker-sign gold and Peranakan teal, a skyline of Marina Bay Sands, the Singapore Flyer and Supertree Grove, and Singlish result copy from "Shiok!" to "Wah lau, so far!".
+
 ## How to play
 
 - **One puzzle per day** — everyone gets the same puzzle, resets at 12:00 AM SGT.
