@@ -991,7 +991,7 @@ export class Game {
                 <div class="breakdown">
                   <div><span>Distance</span><span>${formatDistance(breakdown.best.distanceMeters)} · ${breakdown.best.distanceScore} pts</span></div>
                   <div><span>Unused hints</span><span>${breakdown.unusedHints === 0
-          ? 'None unused'
+          ? '0'
           : breakdown.hintBonus > 0
             ? `${breakdown.unusedHints} × ${CONFIG.unusedHintBonus} = +${breakdown.hintBonus}`
             : 'No bonus — pin scored 0'
@@ -1459,7 +1459,7 @@ export class Game {
         .join('')}
       </div>
     `
-    this.showModal('Your makan stats', body)
+    this.showModal('Stats', body)
   }
 
   private openLightbox(src: string, alt: string): void {
