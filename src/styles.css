@@ -372,28 +372,6 @@ input {
   pointer-events: none;
 }
 
-.menu-stamp {
-  position: absolute;
-  top: clamp(16px, 3vw, 26px);
-  right: clamp(16px, 3vw, 28px);
-  display: grid;
-  place-items: center;
-  width: 66px;
-  height: 66px;
-  border: 2px solid rgba(232, 39, 46, 0.7);
-  border-radius: 50%;
-  color: rgba(232, 39, 46, 0.85);
-  font-family: var(--font-display);
-  font-size: 15px;
-  line-height: 0.95;
-  letter-spacing: 0.04em;
-  text-align: center;
-  text-transform: uppercase;
-  transform: rotate(-11deg);
-  opacity: 0.9;
-  pointer-events: none;
-}
-
 .menu-kicker {
   display: inline-flex;
   align-items: center;
@@ -1459,48 +1437,6 @@ input {
 .hint-photo img { cursor: zoom-in; }
 .played-note { margin-top: 10px; color: var(--muted-strong); }
 
-/* ---------- Menu chips ---------- */
-
-.menu-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: -2px 0 20px;
-}
-
-.menu-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--muted-strong);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.menu-chip.is-singapore {
-  border-color: rgba(243, 183, 66, 0.3);
-  background: var(--gold-soft);
-  color: #ffd889;
-}
-
-.menu-chip strong {
-  color: var(--text);
-}
-
-.streak-chip {
-  border-color: rgba(232, 39, 46, 0.4);
-  background: var(--accent-soft);
-  color: #ffadb1;
-}
-
-.streak-chip strong {
-  color: #ffd2d4;
-}
-
 /* ---------- Combo meter ---------- */
 
 .combo-chip {
@@ -1695,6 +1631,12 @@ input {
 
 .achievements {
   margin-top: 18px;
+}
+
+.achievement-progress {
+  margin: 0 0 12px;
+  color: var(--muted-strong);
+  font-size: 13px;
 }
 
 .achievement-grid {
@@ -2366,10 +2308,6 @@ input {
 }
 
 @media (max-width: 760px) {
-  .menu-stamp {
-    display: none;
-  }
-
   .menu-card h1 {
     font-size: clamp(38px, 12vw, 56px);
     white-space: normal;
@@ -2419,14 +2357,16 @@ input {
   .hud-actions {
     grid-column: 3;
     grid-row: 1 / span 2;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, 32px);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
     gap: 4px;
   }
 
   .hud-actions .hud-stats-btn {
-    width: 34px;
+    width: 32px;
+    height: 100%;
     min-height: 0;
-    flex: 1;
     border-radius: 9px;
   }
 
@@ -2447,6 +2387,19 @@ input {
     letter-spacing: 0.08em;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  .menu-actions {
+    flex-wrap: wrap;
+  }
+
+  .menu-actions .btn.large {
+    flex: 1 0 100%;
+  }
+
+  .menu-actions .btn.ghost {
+    flex: 1 1 0;
+    min-width: 0;
   }
 
   .map-footer {

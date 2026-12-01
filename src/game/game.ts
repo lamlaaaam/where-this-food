@@ -304,18 +304,21 @@ export class Game {
         <header class="topbar">
           <div class="brand">
             <span class="brand-mark">WTF</span>
-            <span class="brand-text">Where This Food<small>Kopitiam edition</small></span>
+            <span class="brand-text">Where This Food<small>Singapore edition</small></span>
           </div>
           <div class="hud">
             <div class="hud-item"><span class="hud-label">Puzzle</span><span class="hud-value" id="hud-puzzle">#${puzzleNumber(singaporeDate())}</span></div>
             <div class="hud-item"><span class="hud-label">Round</span><span class="hud-value" id="hud-round">—</span></div>
             <div class="hud-item"><span class="hud-label">Total</span><span class="hud-value" id="hud-total">0</span></div>
             <div class="hud-actions">
-              <button class="hud-stats-btn" id="sound-toggle" type="button" aria-label="Mute sound" title="Sound on">
-                ${soundIcon(isMuted())}
+              <button class="hud-stats-btn" id="open-achievements" type="button" aria-label="Open achievements" title="Achievements">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 6h2a2 2 0 0 1 0 4h-2"/><path d="M7 6H5a2 2 0 0 0 0 4h2"/></svg>
               </button>
               <button class="hud-stats-btn" id="open-stats" type="button" aria-label="Open stats" title="Stats">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20v-11"/></svg>
+              </button>
+              <button class="hud-stats-btn" id="sound-toggle" type="button" aria-label="Mute sound" title="Sound on">
+                ${soundIcon(isMuted())}
               </button>
             </div>
           </div>
@@ -331,6 +334,7 @@ export class Game {
         <div class="sr-live" id="sr-live" aria-live="polite" aria-atomic="true"></div>
       </div>
     `
+    document.getElementById('open-achievements')?.addEventListener('click', () => this.showAchievementsModal())
     document.getElementById('open-stats')?.addEventListener('click', () => this.showStatsModal())
 
     const soundButton = document.getElementById('sound-toggle') as HTMLButtonElement | null
@@ -379,8 +383,6 @@ export class Game {
     this.setPlayingLayout(false)
     const screen = this.screen()
     const played = hasPlayedDate(this.puzzleDate)
-    const stats = loadStats()
-    const badges = loadUnlocked().size
     const today = puzzleNumber(singaporeDate())
     screen.innerHTML = `
       <section class="menu">
@@ -418,7 +420,6 @@ export class Game {
           </svg>
         </div>
         <div class="menu-card">
-          <span class="menu-stamp" aria-hidden="true">SHIOK!<br />DAILY</span>
           ${this.usingDefaultPuzzle
         ? `<div class="menu-warning">
                   <strong>⚠️ Daily puzzle generation failed</strong>
@@ -430,31 +431,18 @@ export class Game {
             ${SG_FLAG_SVG} Singapore · Daily puzzle <strong>#${today}</strong>
           </p>
           <h1>Where <em>This</em> Food?</h1>
-          <p class="menu-tagline">One island, five mystery makan spots. Can or not?</p>
+          <p class="menu-tagline">One island. Five mystery food spots.</p>
           <p class="lede">
             Guess the food place from Google reviews — from hawker legends to hidden cafés, all over Singapore.
           </p>
-          <div class="menu-chips">
-            <span class="menu-chip is-singapore">${SG_FLAG_SVG} Islandwide</span>
-            <span class="menu-chip">🍜 5 mystery spots</span>
-            <span class="menu-chip">🏆 ${ACHIEVEMENTS.length} badges</span>
-            ${stats.currentStreak >= 2
-        ? `<span class="menu-chip streak-chip">🔥 <strong>${stats.currentStreak}-day streak</strong></span>`
-        : ''
-      }
-            ${badges > 0
-        ? `<span class="menu-chip">🏅 ${badges} earned</span>`
-        : ''
-      }
-          </div>
           <ul class="rules">
             <li>
               <span class="rule-icon">🍜</span>
-              <div><strong>5 mystery spots</strong><p>Each round hides a Singapore makan place behind its Google reviews.</p></div>
+              <div><strong>5 mystery spots</strong><p>Each round hides a Singapore food place behind its Google reviews.</p></div>
             </li>
             <li>
               <span class="rule-icon">📍</span>
-              <div><strong>Make a Guess</strong><p>Drop a pin on the map. The closer you are, the more points — up to 90 a round.</p></div>
+              <div><strong>Make a Guess</strong><p>Drop a pin on the map. The closer you are, the more points — up to 100 a round.</p></div>
             </li>
             <li>
               <span class="rule-icon">🧠</span>
@@ -463,6 +451,7 @@ export class Game {
           </ul>
           <div class="menu-actions">
             <button class="btn primary large" id="start-game" type="button">${played ? 'Play again' : 'Start game'} <span>→</span></button>
+            <button class="btn ghost" id="menu-achievements" type="button">Achievements</button>
             <button class="btn ghost" id="menu-stats" type="button">Stats</button>
           </div>
           <p class="menu-footer">🕛 New puzzle at midnight SGT · Same five spots for everyone</p>
@@ -475,6 +464,7 @@ export class Game {
     this.setText('hud-total', '0')
 
     document.getElementById('start-game')?.addEventListener('click', () => this.startGame())
+    document.getElementById('menu-achievements')?.addEventListener('click', () => this.showAchievementsModal())
     document.getElementById('menu-stats')?.addEventListener('click', () => this.showStatsModal())
   }
 
@@ -1160,6 +1150,7 @@ export class Game {
           </div>
           <div class="summary-actions">
             <button class="btn primary large" id="share-results" type="button">Share results</button>
+            <button class="btn ghost" id="summary-achievements" type="button">Achievements</button>
             <button class="btn ghost" id="summary-stats" type="button">Stats</button>
           </div>
           <p class="fineprint">Come back tomorrow for a new puzzle.</p>
@@ -1264,6 +1255,9 @@ export class Game {
       toast(ok ? 'Results copied to clipboard.' : 'Could not copy results.')
       this.announce(ok ? 'Results copied to clipboard.' : 'Could not copy results.')
     })
+    document
+      .getElementById('summary-achievements')
+      ?.addEventListener('click', () => this.showAchievementsModal())
     document.getElementById('summary-stats')?.addEventListener('click', () => this.showStatsModal())
   }
 
@@ -1384,10 +1378,30 @@ export class Game {
     if (el) el.textContent = message
   }
 
+  private showAchievementsModal(): void {
+    playSound('click')
+    const unlocked = loadUnlocked()
+    const body = `
+      <p class="achievement-progress">${unlocked.size} of ${ACHIEVEMENTS.length} unlocked</p>
+      <div class="achievement-grid">
+        ${ACHIEVEMENTS.map(
+      (achievement) => `
+            <div class="achievement ${unlocked.has(achievement.id) ? 'unlocked' : 'locked'}">
+              <span class="achievement-icon" aria-hidden="true">${achievement.icon}</span>
+              <span class="achievement-copy">
+                <strong>${escapeHtml(achievement.name)}</strong>
+                <span>${escapeHtml(achievement.description)}</span>
+              </span>
+            </div>`,
+    ).join('')}
+      </div>
+    `
+    this.showModal('Achievements', body)
+  }
+
   private showStatsModal(): void {
     playSound('click')
     const stats = loadStats()
-    const unlocked = loadUnlocked()
     const dist = gameTotalDistribution(stats)
     const maxCount = Math.max(1, ...dist.map((d) => d.count))
     const avg = averageScore(stats)
@@ -1411,21 +1425,6 @@ export class Game {
               </div>`,
         )
         .join('')}
-      </div>
-      <div class="achievements">
-        <h3>Achievements <span>${unlocked.size} / ${ACHIEVEMENTS.length}</span></h3>
-        <div class="achievement-grid">
-          ${ACHIEVEMENTS.map(
-          (achievement) => `
-              <div class="achievement ${unlocked.has(achievement.id) ? 'unlocked' : 'locked'}">
-                <span class="achievement-icon" aria-hidden="true">${achievement.icon}</span>
-                <span class="achievement-copy">
-                  <strong>${escapeHtml(achievement.name)}</strong>
-                  <span>${escapeHtml(achievement.description)}</span>
-                </span>
-              </div>`,
-        ).join('')}
-        </div>
       </div>
     `
     this.showModal('Your makan stats', body)
