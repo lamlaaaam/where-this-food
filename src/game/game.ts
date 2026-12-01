@@ -33,7 +33,7 @@ import {
 import { getVolume, isMuted, playSound, setVolume } from '../ui/sound'
 import { isMusicEnabled, setMusicEnabled } from '../ui/music'
 import { msUntilNextPuzzle, puzzleNumber, singaporeDate } from './date'
-import { buildShareText, copyShareText } from './share'
+import { buildShareText, shareResults } from './share'
 import { averageScore, gameTotalDistribution, hasPlayedDate, loadStats, recordGame } from './stats'
 import { ACHIEVEMENTS, announceAchievements, loadUnlocked } from './achievements'
 
@@ -62,6 +62,8 @@ export class Game {
   private previousCombo = 0
   private lastRoundScore: number | null = null
   private achievementsEligible = false
+  private inGame = false
+  private skipConfirmTimer: number | null = null
   private countdownTimer: number | null = null
   private reloading = false
   private readonly photosRevealed = new Set<string>()
@@ -321,6 +323,9 @@ export class Game {
                   </label>
                 </div>
               </div>
+              <button class="hud-stats-btn hud-home" id="open-menu" type="button" aria-label="Main menu" title="Main menu" hidden>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+              </button>
             </div>
           </div>
         </header>
@@ -337,6 +342,7 @@ export class Game {
     `
     document.getElementById('open-achievements')?.addEventListener('click', () => this.showAchievementsModal())
     document.getElementById('open-stats')?.addEventListener('click', () => this.showStatsModal())
+    document.getElementById('open-menu')?.addEventListener('click', () => this.handleHome())
 
     const audioButton = document.getElementById('audio-toggle') as HTMLButtonElement | null
     const audioIcon = audioButton?.querySelector<HTMLElement>('.audio-icon') ?? null
@@ -468,6 +474,8 @@ export class Game {
 
   private renderMenu(): void {
     this.setPlayingLayout(false)
+    this.inGame = false
+    this.setHomeVisible(false)
     const screen = this.screen()
     const played = hasPlayedDate(this.puzzleDate)
     screen.innerHTML = `
@@ -606,15 +614,19 @@ export class Game {
           <ul class="rules">
             <li>
               <span class="rule-icon">🍜</span>
-              <div><strong>5 mystery spots</strong><p>Each round hides a Singapore food place behind its Google reviews.</p></div>
+              <div><strong>5 Mystery Spots</strong><p>Each round hides a Singapore food place behind its Google reviews.</p></div>
             </li>
             <li>
               <span class="rule-icon">📍</span>
-              <div><strong>Make a Guess</strong><p>Drop a pin on the map. The closer you are, the more points — up to 100 a round.</p></div>
+              <div><strong>Make A Guess</strong><p>Drop a pin on the map. The closer you are, the more points — up to 100 a round.</p></div>
             </li>
             <li>
               <span class="rule-icon">🧠</span>
-              <div><strong>Reveal Hints</strong><p>Stuck? Reveal hints, but using hints deducts points.</p></div>
+              <div><strong>Reveal Hints</strong><p>Stuck? Reveal a hint at the cost of 2 points.</p></div>
+            </li>
+            <li>
+              <span class="rule-icon">🔥</span>
+              <div><strong>Build A Combo</strong><p>Score 70+ in back-to-back rounds to grow your combo.</p></div>
             </li>
           </ul>
           <div class="menu-actions">
@@ -638,6 +650,8 @@ export class Game {
 
   private async startGame(): Promise<void> {
     playSound('start')
+    this.inGame = true
+    this.setHomeVisible(true)
     if (!this.apiKey) {
       this.renderKeyProblem()
       return
@@ -680,20 +694,32 @@ export class Game {
     screen.innerHTML = `
       <section class="play">
         <div class="panel reviews-panel">
-          <div class="place-rating" id="place-rating" hidden></div>
-          <div class="reviews" id="reviews">
-            <div class="skeleton"></div>
-            <div class="skeleton"></div>
-            <div class="skeleton"></div>
+          <div class="panel-tabs" role="tablist" aria-label="Clues">
+            <button class="panel-tab is-active" id="tab-reviews" type="button" role="tab" aria-selected="true" aria-controls="pane-reviews" data-pane="reviews">
+              Reviews <span class="tab-count" id="tab-reviews-count">0</span>
+            </button>
+            <button class="panel-tab" id="tab-hints" type="button" role="tab" aria-selected="false" aria-controls="pane-hints" data-pane="hints" tabindex="-1">
+              Hints <span class="tab-count" id="tab-hints-count">0</span>
+            </button>
           </div>
-          <div class="panel-head hints-head">
-            <h2>Hints</h2>
+          <div class="panel-pane" id="pane-reviews" role="tabpanel" aria-labelledby="tab-reviews">
+            <div class="place-rating" id="place-rating" hidden></div>
+            <div class="reviews" id="reviews">
+              <div class="skeleton"></div>
+              <div class="skeleton"></div>
+              <div class="skeleton"></div>
+            </div>
           </div>
-          <div class="hints" id="hints"></div>
+          <div class="panel-pane" id="pane-hints" role="tabpanel" aria-labelledby="tab-hints" hidden>
+            <p class="hints-note">Revealing a hint costs <strong>2 points</strong></p>
+            <div class="hints" id="hints"></div>
+          </div>
         </div>
         <div class="panel map-panel">
           <div class="map-wrap">
             <div class="map" id="map"></div>
+            <div class="map-loading" id="map-loading"><span class="map-loading-dot" aria-hidden="true"></span>Finding the map…</div>
+            <div class="map-prompt" id="map-prompt" aria-hidden="true">Click the map to drop your pin</div>
             <div class="combo-chip" id="combo-chip" hidden aria-live="polite">
               <span class="combo-flame" aria-hidden="true">🔥</span>
               <span class="combo-label">COMBO</span>
@@ -719,6 +745,7 @@ export class Game {
     document
       .getElementById('hints')
       ?.addEventListener('click', (event) => this.handleHintClick(event))
+    this.setupPanelTabs()
 
     await nextFrame()
 
@@ -731,15 +758,20 @@ export class Game {
 
     // Reuse the same Map object across rounds so a full game only triggers one
     // billable map load. Moving its container is enough; just trigger a resize.
+    const loadingOverlay = document.getElementById('map-loading')
+    const clearLoading = (): void => loadingOverlay?.remove()
     let map = this.map
     if (map && this.mapElement) {
       placeholder.replaceWith(this.mapElement)
       const reusableMap = map
       requestAnimationFrame(() => google.maps.event.trigger(reusableMap, 'resize'))
+      clearLoading()
     } else {
       this.mapElement = placeholder
       map = createMap(placeholder)
       this.map = map
+      google.maps.event.addListenerOnce(map, 'tilesloaded', clearLoading)
+      window.setTimeout(clearLoading, 4000)
     }
 
     if (!this.interaction) {
@@ -822,6 +854,8 @@ export class Game {
       })
       .join('')
 
+    this.setText('tab-reviews-count', String(starReviews.length))
+
     container.querySelectorAll<HTMLButtonElement>('[data-review-toggle]').forEach((btn) => {
       btn.addEventListener('click', () => {
         playSound('click')
@@ -834,6 +868,38 @@ export class Game {
         textEl.textContent = expanded ? preview : full
         btn.textContent = expanded ? 'Show more' : 'Show less'
         btn.setAttribute('aria-expanded', String(!expanded))
+      })
+    })
+  }
+
+  private setupPanelTabs(): void {
+    const tabs = [...document.querySelectorAll<HTMLButtonElement>('.panel-tab')]
+    if (tabs.length === 0) return
+
+    const select = (pane: string, moveFocus = false): void => {
+      tabs.forEach((tab) => {
+        const active = tab.dataset.pane === pane
+        tab.classList.toggle('is-active', active)
+        tab.setAttribute('aria-selected', String(active))
+        tab.tabIndex = active ? 0 : -1
+        if (active && moveFocus) tab.focus()
+      })
+      document.querySelectorAll<HTMLElement>('.panel-pane').forEach((element) => {
+        element.hidden = element.id !== `pane-${pane}`
+      })
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => {
+        playSound('click')
+        select(tab.dataset.pane ?? 'reviews')
+      })
+      tab.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+        event.preventDefault()
+        const step = event.key === 'ArrowRight' ? 1 : -1
+        const next = tabs[(index + step + tabs.length) % tabs.length]
+        select(next.dataset.pane ?? 'reviews', true)
       })
     })
   }
@@ -856,7 +922,7 @@ export class Game {
         if (hint.unlocked) {
           action = '<span class="hint-tag">Revealed</span>'
         } else if (hint.available) {
-          action = `<button class="hint-btn" type="button" data-hint="${hint.id}" aria-label="Reveal ${escapeHtml(hint.label)}">Reveal</button>`
+          action = `<button class="hint-btn" type="button" data-hint="${hint.id}" aria-label="Reveal ${escapeHtml(hint.label)}, costs 2 points">Reveal <span>−2</span></button>`
         } else {
           action = '<span class="hint-tag muted">Not available</span>'
         }
@@ -872,6 +938,9 @@ export class Game {
         `
       })
       .join('')
+
+    const remaining = this.hints.filter((hint) => hint.available && !hint.unlocked).length
+    this.setText('tab-hints-count', String(remaining))
 
     container.querySelectorAll<HTMLImageElement>('.hint-photo img').forEach((img) => {
       img.tabIndex = 0
@@ -893,11 +962,7 @@ export class Game {
     const button = target?.closest<HTMLButtonElement>('button[data-hint]')
     if (!button) return
 
-    const skip = document.getElementById('skip-round') as HTMLButtonElement | null
-    if (skip?.dataset.mode === 'confirm') {
-      skip.dataset.mode = ''
-      skip.textContent = 'Skip Round'
-    }
+    this.resetSkipConfirm()
 
     const id = button.dataset.hint as HintId | undefined
     if (!id) return
@@ -937,6 +1002,18 @@ export class Game {
     }
   }
 
+  private resetSkipConfirm(): void {
+    if (this.skipConfirmTimer !== null) {
+      window.clearTimeout(this.skipConfirmTimer)
+      this.skipConfirmTimer = null
+    }
+    const skip = document.getElementById('skip-round') as HTMLButtonElement | null
+    if (skip?.dataset.mode === 'confirm') {
+      skip.dataset.mode = ''
+      skip.textContent = 'Skip Round'
+    }
+  }
+
   private skipRound(): void {
     if (this.roundOver || this.loading || !this.currentPlace) return
     const skip = document.getElementById('skip-round') as HTMLButtonElement | null
@@ -946,15 +1023,14 @@ export class Game {
         skip.dataset.mode = 'confirm'
         skip.textContent = 'Confirm skip?'
       }
+      if (this.skipConfirmTimer !== null) window.clearTimeout(this.skipConfirmTimer)
+      this.skipConfirmTimer = window.setTimeout(() => this.resetSkipConfirm(), 4000)
       playSound('click')
       toast('Tap Confirm skip? to skip this round for 0 points.')
       this.announce('Skip selected. Confirm to skip this round.')
       return
     }
-    if (skip) {
-      skip.dataset.mode = ''
-      skip.textContent = 'Skip Round'
-    }
+    this.resetSkipConfirm()
     this.finishRound(true)
   }
 
@@ -996,11 +1072,9 @@ export class Game {
       confirm.textContent = 'Confirm Guess'
     }
     const skip = document.getElementById('skip-round') as HTMLButtonElement | null
-    if (skip) {
-      skip.disabled = true
-      skip.textContent = 'Skip Round'
-      skip.dataset.mode = ''
-    }
+    this.resetSkipConfirm()
+    if (skip) skip.disabled = true
+    document.getElementById('map-prompt')?.remove()
 
     this.totalScore += score
     const totalEl = document.getElementById('hud-total')
@@ -1127,6 +1201,10 @@ export class Game {
           </p>
           <p class="result-address">${escapeHtml(place.address)}</p>
           <a class="result-map-link" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>
+          <div class="result-meta">
+            <span>Round ${this.roundIndex + 1} of ${CONFIG.totalRounds}</span>
+            <span>Total <strong>${this.totalScore}</strong></span>
+          </div>
           ${breakdown
         ? `
                 <div class="breakdown">
@@ -1149,6 +1227,34 @@ export class Game {
       </div>
     `,
     )
+
+    // Keep the map visible for the reveal but out of the tab order until the
+    // player moves on, and stop Google Maps from stealing focus mid-animation.
+    const screenElement = document.getElementById('screen')
+    const topbarElement = document.querySelector<HTMLElement>('.topbar')
+    screenElement?.setAttribute('inert', '')
+    topbarElement?.setAttribute('inert', '')
+    const releaseInert = (): void => {
+      screenElement?.removeAttribute('inert')
+      topbarElement?.removeAttribute('inert')
+    }
+
+    const modalElement = document.getElementById('result-modal')
+    const trapFocus = (event: KeyboardEvent): void => {
+      if (event.key !== 'Tab' || !modalElement) return
+      const focusables = [...modalElement.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')]
+      if (focusables.length === 0) return
+      const first = focusables[0]
+      const last = focusables[focusables.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+    document.addEventListener('keydown', trapFocus)
 
     const card = document.querySelector<HTMLElement>('#result-modal .modal')
     const badgeElement = card?.querySelector<HTMLElement>('.result-badge')
@@ -1259,10 +1365,19 @@ export class Game {
     }
 
     const nextBtn = document.getElementById('next-round') as HTMLButtonElement | null
+    const cardRect = card?.getBoundingClientRect()
+    if (cardRect) this.interaction?.panAnswerIntoView(cardRect)
     nextBtn?.focus()
-    document.getElementById('next-round')?.addEventListener('click', () => {
+    window.setTimeout(() => {
+      const modal = document.getElementById('result-modal')
+      if (!modal) return
+      if (!modal.contains(document.activeElement)) nextBtn?.focus()
+    }, 900)
+    nextBtn?.addEventListener('click', () => {
       playSound('whoosh')
       haptic(6)
+      document.removeEventListener('keydown', trapFocus)
+      releaseInert()
       wipe(() => {
         document.getElementById('result-modal')?.remove()
         if (isLast) {
@@ -1277,6 +1392,8 @@ export class Game {
 
   private renderSummary(): void {
     this.setPlayingLayout(false)
+    this.inGame = false
+    this.setHomeVisible(true)
     const screen = this.screen()
     const maxTotal = CONFIG.totalRounds * CONFIG.maxRoundScore
     const stats = recordGame(this.puzzleDate, this.totalScore)
@@ -1301,7 +1418,12 @@ export class Game {
         : ''
       }
           ${this.maxCombo >= 2 ? `<p class="summary-combo">🔥 Best combo ×${this.maxCombo}</p>` : ''}
-          ${this.journeyMap()}
+          <div class="summary-actions">
+            <button class="btn primary large" id="summary-play-again" type="button">Play again</button>
+            <button class="btn ghost" id="share-results" type="button">Share results</button>
+            <button class="btn ghost" id="summary-achievements" type="button">Achievements</button>
+            <button class="btn ghost" id="summary-stats" type="button">Stats</button>
+          </div>
           <div class="round-list">
             ${this.roundScores
         .map(
@@ -1319,12 +1441,9 @@ export class Game {
         )
         .join('')}
           </div>
-          <div class="summary-actions">
-            <button class="btn primary large" id="share-results" type="button">Share results</button>
-            <button class="btn ghost" id="summary-achievements" type="button">Achievements</button>
-            <button class="btn ghost" id="summary-stats" type="button">Stats</button>
-          </div>
+          ${this.journeyMap()}
           <p class="fineprint">Come back tomorrow for a new puzzle.</p>
+          <p class="fineprint">Replays are fine, but only your first finish counts for stats and achievements.</p>
           <p class="fineprint stats-mini">Streak: ${stats.currentStreak} · Avg: ${averageScore(stats)} · Best: ${stats.bestScore}</p>
         </div>
       </section>
@@ -1421,12 +1540,24 @@ export class Game {
       window.setTimeout(() => announceAchievements(earned), 900)
     }
 
+    document.getElementById('summary-play-again')?.addEventListener('click', () => {
+      playSound('start')
+      void this.startGame()
+    })
     document.getElementById('share-results')?.addEventListener('click', async () => {
       const text = buildShareText(this.puzzleDate, this.totalScore, this.roundScores)
-      const ok = await copyShareText(text)
+      const result = await shareResults(text)
+      if (result === 'cancelled') return
+      const ok = result !== 'failed'
       playSound(ok ? 'success' : 'error')
-      toast(ok ? 'Results copied to clipboard.' : 'Could not copy results.')
-      this.announce(ok ? 'Results copied to clipboard.' : 'Could not copy results.')
+      const message =
+        result === 'shared'
+          ? 'Results shared.'
+          : result === 'copied'
+            ? 'Results copied to clipboard.'
+            : 'Could not share results.'
+      toast(message)
+      this.announce(message)
     })
     document
       .getElementById('summary-achievements')
@@ -1491,13 +1622,10 @@ export class Game {
 
   private updateGuessUi(guess: Guess | null, point?: { x: number; y: number }): void {
     const button = document.getElementById('confirm-guess') as HTMLButtonElement | null
-    const skip = document.getElementById('skip-round') as HTMLButtonElement | null
     if (!button) return
 
-    if (skip?.dataset.mode === 'confirm') {
-      skip.dataset.mode = ''
-      skip.textContent = 'Skip Round'
-    }
+    this.resetSkipConfirm()
+    document.getElementById('map-prompt')?.toggleAttribute('hidden', Boolean(guess) || this.roundOver)
 
     if (guess) {
       playSound('pin', this.combo)
@@ -1539,6 +1667,38 @@ export class Game {
 
   private setPlayingLayout(playing: boolean): void {
     document.querySelector('.app')?.classList.toggle('is-playing', playing)
+  }
+
+  private setHomeVisible(visible: boolean): void {
+    const button = document.getElementById('open-menu')
+    if (button instanceof HTMLElement) button.hidden = !visible
+  }
+
+  private handleHome(): void {
+    playSound('click')
+
+    if (!this.inGame) {
+      this.renderMenu()
+      return
+    }
+
+    const close = this.showModal(
+      'Quit game?',
+      `<p>You are on round ${Math.min(this.roundIndex + 1, CONFIG.totalRounds)} of ${CONFIG.totalRounds} with ${this.totalScore} points. Quitting ends this run and it will not be saved.</p>
+       <div class="modal-actions">
+         <button class="btn ghost" id="quit-cancel" type="button">Keep playing</button>
+         <button class="btn primary" id="quit-confirm" type="button">Quit game</button>
+       </div>`,
+    )
+    document.getElementById('quit-cancel')?.addEventListener('click', close)
+    document.getElementById('quit-confirm')?.addEventListener('click', () => {
+      close()
+      this.inGame = false
+      this.roundOver = true
+      this.loading = false
+      this.interaction?.setEnabled(false)
+      this.renderMenu()
+    })
   }
 
   private setText(id: string, value: string): void {
@@ -1638,7 +1798,7 @@ export class Game {
       ; (document.getElementById('lightbox-close') as HTMLButtonElement | null)?.focus()
   }
 
-  private showModal(title: string, bodyHtml: string): void {
+  private showModal(title: string, bodyHtml: string): () => void {
     document.getElementById('app-modal')?.remove()
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null
     document.body.insertAdjacentHTML(
@@ -1688,6 +1848,7 @@ export class Game {
     })
     closeBtn?.addEventListener('click', close)
     closeBtn?.focus()
+    return close
   }
 }
 

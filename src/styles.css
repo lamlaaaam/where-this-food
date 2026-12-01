@@ -92,6 +92,7 @@ input {
   justify-content: space-between;
   gap: 16px;
   padding: 12px 20px;
+  padding-top: calc(12px + env(safe-area-inset-top, 0px));
   border-bottom: 1px solid var(--border);
   background: rgba(12, 9, 8, 0.82);
   backdrop-filter: blur(14px);
@@ -179,6 +180,10 @@ input {
   color: var(--text);
   border-color: var(--border-strong);
   background: var(--panel-strong);
+}
+
+.hud-stats-btn[hidden] {
+  display: none;
 }
 
 .hud-actions {
@@ -542,7 +547,7 @@ input {
   position: absolute;
   bottom: 0;
   left: clamp(12px, 2.5vw, 80px);
-  width: clamp(0px, calc((100vw - 820px) / 2 - 16px), 190px);
+  width: clamp(0px, calc((100vw - 940px) / 2 - 12px), 190px);
   aspect-ratio: 1;
   color: rgba(243, 183, 66, 0.3);
   pointer-events: none;
@@ -693,7 +698,7 @@ input {
 
 .menu-card {
   position: relative;
-  width: min(760px, 100%);
+  width: min(900px, 100%);
   padding: clamp(24px, 5vw, 48px);
   border: 1px solid var(--border);
   border-radius: 28px;
@@ -868,10 +873,85 @@ input {
   display: flex;
   flex-direction: column;
   min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.panel-tabs {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.panel-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted-strong);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.panel-tab:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.panel-tab.is-active {
+  color: var(--text);
+  border-color: var(--border);
+  background: rgba(243, 183, 66, 0.1);
+}
+
+.tab-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.panel-pane {
+  flex: 1;
+  min-height: 0;
+  padding: 14px;
   overflow-y: auto;
-  padding: 18px;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+.panel-pane[hidden] {
+  display: none;
+}
+
+.hints-note {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.hints-note strong {
+  color: var(--gold);
 }
 
 .panel-head {
@@ -1002,12 +1082,6 @@ input {
   text-transform: uppercase;
 }
 
-.hints-head {
-  margin: 12px 0 0;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
-}
-
 .reviews {
   display: grid;
   align-content: start;
@@ -1091,8 +1165,11 @@ input {
 }
 
 .review-more {
-  margin-top: 8px;
-  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin-top: 2px;
+  padding: 6px 0;
   border: 0;
   background: none;
   color: var(--accent);
@@ -1148,12 +1225,13 @@ input {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 10px;
+  min-height: 38px;
+  padding: 8px 12px;
   border: 1px solid rgba(232, 39, 46, 0.35);
   border-radius: 9px;
   background: var(--accent-soft);
   color: var(--gold);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   cursor: pointer;
   white-space: nowrap;
@@ -1253,6 +1331,76 @@ input {
 }
 
 /* ---------- Map ---------- */
+
+.map-prompt {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  z-index: 3;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(12, 9, 8, 0.84);
+  color: var(--muted-strong);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  backdrop-filter: blur(6px);
+  animation: prompt-float 2.6s ease-in-out infinite;
+}
+
+.map-prompt[hidden] {
+  display: none;
+}
+
+.map-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(12, 9, 8, 0.9);
+  color: var(--muted-strong);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.map-loading-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 14px rgba(243, 183, 66, 0.7);
+  animation: map-pulse 1s ease-in-out infinite;
+}
+
+@keyframes prompt-float {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, -4px);
+  }
+}
+
+@keyframes map-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
 
 .map-panel {
   display: flex;
@@ -1437,6 +1585,30 @@ input {
   line-height: 1.4;
 }
 
+.result-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 2px 0 16px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.result-meta span + span::before {
+  content: '·';
+  margin-right: 10px;
+  color: var(--border-strong);
+}
+
+.result-meta strong {
+  color: var(--gold);
+  font-size: 13px;
+}
+
 .breakdown {
   display: grid;
   gap: 7px;
@@ -1598,7 +1770,7 @@ input {
 
 .round-meta {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   white-space: nowrap;
 }
 
@@ -1680,6 +1852,18 @@ input {
   margin-bottom: 14px;
 }
 .summary-actions .btn { min-width: 160px; }
+.summary-actions .btn.large { flex: 1 0 100%; }
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.modal-actions .btn {
+  flex: 1 1 140px;
+}
 .stats-mini { margin-top: 4px; color: var(--muted); font-size: 12px; }
 
 .modal-head {
@@ -2598,15 +2782,22 @@ input {
     min-width: 104px;
   }
 
+  .hint-photo img {
+    height: auto;
+    max-height: 50dvh;
+    object-fit: contain;
+    background: rgba(0, 0, 0, 0.25);
+  }
+}
+
+@media (max-width: 760px) {
+  /* Map on top, clues below, so the map never collapses into a strip but the
+     review list still gets the majority of the remaining height. */
   .play {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 60dvh) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 46dvh) minmax(0, 1fr);
     padding: 10px;
     gap: 10px;
-  }
-
-  .reviews-panel {
-    padding: 12px;
   }
 
   .map-panel {
@@ -2618,15 +2809,19 @@ input {
     min-height: 0;
   }
 
-  .hint-photo img {
-    height: auto;
-    max-height: 50dvh;
-    object-fit: contain;
-    background: rgba(0, 0, 0, 0.25);
+  .panel-pane {
+    padding: 10px;
   }
-}
 
-@media (max-width: 760px) {
+  .panel-tab {
+    min-height: 40px;
+  }
+
+  .hint-btn,
+  .review-more {
+    min-height: 44px;
+  }
+
   .menu-card h1 {
     font-size: clamp(38px, 12vw, 56px);
     white-space: normal;
@@ -2639,6 +2834,10 @@ input {
     align-items: center;
     gap: 8px;
     padding: 8px 10px;
+  }
+
+  .menu {
+    padding: 24px 16px 40px;
   }
 
   .brand-text {
@@ -2682,16 +2881,16 @@ input {
     grid-column: 3;
     grid-row: 1 / span 2;
     display: grid;
-    grid-template-columns: repeat(2, 32px);
-    grid-template-rows: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, 44px);
+    grid-template-rows: repeat(2, minmax(44px, 1fr));
     gap: 4px;
   }
 
   .hud-actions .hud-stats-btn {
-    width: 32px;
+    width: 44px;
     height: 100%;
-    min-height: 0;
-    border-radius: 9px;
+    min-height: 44px;
+    border-radius: 10px;
   }
 
   .hud-item,
@@ -2707,8 +2906,8 @@ input {
 
   .hud-label {
     overflow: hidden;
-    font-size: 7px;
-    letter-spacing: 0.08em;
+    font-size: 8px;
+    letter-spacing: 0.06em;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -2755,6 +2954,37 @@ input {
 
   .modal {
     padding: 22px;
+  }
+
+  /* Five stat cards become unreadably narrow on a phone, and three-digit
+     scores spill out of the boxes. Two rows of three gives each number room. */
+  .info-modal {
+    padding: 20px 16px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .stat {
+    padding: 10px 5px;
+  }
+
+  .stat-value {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 0.03em;
+    overflow-wrap: anywhere;
+  }
+
+  .dist-row {
+    grid-template-columns: 56px minmax(0, 1fr) 22px;
+    gap: 6px;
   }
 
   .modal-backdrop.map-visible {
@@ -2854,8 +3084,9 @@ input {
   }
 
   .hud-actions .hud-stats-btn {
-    width: 28px;
-    min-height: 0;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
     flex: 0 0 auto;
   }
 
@@ -2865,7 +3096,7 @@ input {
   }
 
   .hud-label {
-    font-size: 6.5px;
+    font-size: 8px;
   }
 
   .hud-value {
@@ -2883,6 +3114,10 @@ input {
     order: -1;
   }
 
+  .map-wrap {
+    min-height: 0;
+  }
+
   .map-footer {
     flex-direction: row;
     align-items: center;
@@ -2897,7 +3132,7 @@ input {
 
   .map-actions .btn {
     flex: 0 0 auto;
-    min-height: 36px;
+    min-height: 40px;
     padding: 7px 9px;
     font-size: 11px;
   }

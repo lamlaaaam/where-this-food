@@ -315,6 +315,49 @@ export class MapInteraction {
     })
   }
 
+  /**
+   * Nudges the map so the answer pin stays above a panel that covers part of
+   * the map, like the result sheet on phones.
+   */
+  panAnswerIntoView(blocked: DOMRect): void {
+    const position = this.answerMarker?.getPosition()
+    const projection = this.map.getProjection()
+    const center = this.map.getCenter()
+    const zoom = this.map.getZoom()
+    if (!position || !projection || !center || typeof zoom !== 'number') return
+
+    const mapRect = this.map.getDiv().getBoundingClientRect()
+    const overlapTop = Math.max(blocked.top, mapRect.top)
+    const overlapBottom = Math.min(blocked.bottom, mapRect.bottom)
+    const overlapLeft = Math.max(blocked.left, mapRect.left)
+    const overlapRight = Math.min(blocked.right, mapRect.right)
+    if (overlapBottom <= overlapTop || overlapRight <= overlapLeft) return
+
+    const scale = 2 ** zoom * 256
+    const centerPoint = projection.fromLatLngToPoint(center)
+    const answerPoint = projection.fromLatLngToPoint(position)
+    if (!centerPoint || !answerPoint) return
+    const screenX = mapRect.width / 2 + (answerPoint.x - centerPoint.x) * scale
+    const screenY = mapRect.height / 2 + (answerPoint.y - centerPoint.y) * scale
+
+    const margin = 48
+    const safeBottom = overlapTop - mapRect.top - margin
+    let dy = 0
+    if (screenY > safeBottom) dy = screenY - safeBottom
+
+    let dx = 0
+    if (overlapRight - overlapLeft > mapRect.width * 0.6) {
+      if (screenX < margin) dx = screenX - margin
+      else if (screenX > mapRect.width - margin) dx = screenX - (mapRect.width - margin)
+    }
+
+    if (dx === 0 && dy === 0) return
+    const nextCenter = projection.fromPointToLatLng(
+      new google.maps.Point(centerPoint.x + dx / scale, centerPoint.y + dy / scale),
+    )
+    if (nextCenter) this.map.panTo(nextCenter)
+  }
+
   private clearReveal(): void {
     if (this.revealFrame) {
       cancelAnimationFrame(this.revealFrame)

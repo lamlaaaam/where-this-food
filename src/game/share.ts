@@ -49,3 +49,22 @@ export async function copyShareText(text: string): Promise<boolean> {
     return false
   }
 }
+
+export type ShareOutcome = 'shared' | 'copied' | 'cancelled' | 'failed'
+
+/**
+ * Uses the native share sheet when the browser offers one (mostly phones),
+ * falling back to copying the results to the clipboard.
+ */
+export async function shareResults(text: string): Promise<ShareOutcome> {
+  if (typeof navigator.share === 'function') {
+    try {
+      await navigator.share({ title: 'Where This Food?', text })
+      return 'shared'
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return 'cancelled'
+      // Anything else (for example a browser without share targets) falls back.
+    }
+  }
+  return (await copyShareText(text)) ? 'copied' : 'failed'
+}
