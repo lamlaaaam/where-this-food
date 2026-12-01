@@ -242,11 +242,10 @@ export class Game {
           <span class="brand-mark large">WTF</span>
           <h1>Where This Food</h1>
           <p class="lede">Add your Google Maps API key to <code>.env</code> and restart the app.</p>
-          ${
-            error
-              ? `<p class="setup-error">${escapeHtml(error)}</p>`
-              : ''
-          }
+          ${error
+        ? `<p class="setup-error">${escapeHtml(error)}</p>`
+        : ''
+      }
           <pre class="env-example">VITE_GOOGLE_MAPS_API_KEY=your_key_here</pre>
           <p class="fineprint">
             Enable the Maps JavaScript API and Places API (New), then restrict the key by HTTP
@@ -273,11 +272,10 @@ export class Game {
           <span class="brand-mark large">WTF</span>
           <h1>Game configuration error</h1>
           <p class="lede">This build is missing its Google Maps configuration.</p>
-          ${
-            error
-              ? `<p class="setup-error">${escapeHtml(error)}</p>`
-              : ''
-          }
+          ${error
+        ? `<p class="setup-error">${escapeHtml(error)}</p>`
+        : ''
+      }
           <p class="fineprint">Please check back later. No action is needed from players.</p>
         </div>
       </div>
@@ -371,46 +369,42 @@ export class Game {
       <section class="menu">
         <div class="menu-glow"></div>
         <div class="menu-card">
-          ${
-            this.usingDefaultPuzzle
-              ? `<div class="menu-warning">
+          ${this.usingDefaultPuzzle
+        ? `<div class="menu-warning">
                   <strong>⚠️ Daily puzzle generation failed</strong>
                   <span>You are playing a default generated puzzle from ${escapeHtml(this.puzzleDate)}. Today's shared puzzle could not be loaded.</span>
                 </div>`
-              : ''
-          }
+        : ''
+      }
           <h1>Where <em>This</em> Food?</h1>
           <p class="lede">
-            Five places. Five reviews each. Drop a pin and prove you know your island.
+            Guess the food place from Google reviews.
           </p>
-          ${
-            stats.currentStreak >= 2 || badges > 0
-              ? `<div class="menu-chips">
-                  ${
-                    stats.currentStreak >= 2
-                      ? `<span class="menu-chip streak-chip">🔥 <strong>${stats.currentStreak}-day streak</strong></span>`
-                      : ''
-                  }
-                  ${
-                    badges > 0
-                      ? `<span class="menu-chip">🏅 ${badges} / ${ACHIEVEMENTS.length} achievements</span>`
-                      : ''
-                  }
+          ${stats.currentStreak >= 2 || badges > 0
+        ? `<div class="menu-chips">
+                  ${stats.currentStreak >= 2
+          ? `<span class="menu-chip streak-chip">🔥 <strong>${stats.currentStreak}-day streak</strong></span>`
+          : ''
+        }
+                  ${badges > 0
+          ? `<span class="menu-chip">🏅 ${badges} / ${ACHIEVEMENTS.length} achievements</span>`
+          : ''
+        }
                 </div>`
-              : ''
-          }
+        : ''
+      }
           <ul class="rules">
             <li>
               <span class="rule-icon">🍽️</span>
-              <div><strong>5 rounds</strong><p>Each round hides a Singapore food place behind its Google reviews.</p></div>
+              <div><strong>5 rounds</strong><p>Each round hides a Singapore food place behind Google reviews.</p></div>
             </li>
             <li>
               <span class="rule-icon">🎯</span>
-              <div><strong>Distance</strong><p>Closer pins score more. Up to 90 points.</p></div>
+              <div><strong>Make a Guess</strong><p>Drop a pin on the map to make your guess.</p></div>
             </li>
             <li>
               <span class="rule-icon">💡</span>
-              <div><strong>Hints are free · unused hints earn a bonus</strong><p>Leave hints unused to earn extra points, as long as your pin scores.</p></div>
+              <div><strong>Reveal Hints</strong><p>Stuck? Reveal hints at the cost of points to help you.</p></div>
             </li>
           </ul>
           <div class="menu-actions">
@@ -603,11 +597,10 @@ export class Game {
               <span class="review-time">${escapeHtml(review.relativeTime)}</span>
             </div>
             <p class="review-text" id="review-text-${index}">${escapeHtml(preview)}</p>
-            ${
-              long
-                ? `<button class="review-more" type="button" data-review-toggle="${index}" data-full="${escapeHtml(text)}" data-preview="${escapeHtml(preview)}" aria-expanded="false" aria-controls="review-text-${index}">Show more</button>`
-                : ''
-            }
+            ${long
+            ? `<button class="review-more" type="button" data-review-toggle="${index}" data-full="${escapeHtml(text)}" data-preview="${escapeHtml(preview)}" aria-expanded="false" aria-controls="review-text-${index}">Show more</button>`
+            : ''
+          }
           </article>
         `
       })
@@ -902,41 +895,37 @@ export class Game {
       <div class="modal-backdrop map-visible" id="result-modal" role="dialog" aria-modal="true" aria-label="Round result">
         <div class="modal ${cardClass}">
           ${tier === 'terrible' ? '<div class="boo-stamp" aria-hidden="true">BOO!</div>' : ''}
-          ${
-            this.combo >= 2
-              ? `<div class="combo-badge combo-pop"><span aria-hidden="true">🔥</span> ×${this.combo} combo</div>`
-              : ''
-          }
+          ${this.combo >= 2
+        ? `<div class="combo-badge combo-pop"><span aria-hidden="true">🔥</span> ×${this.combo} combo</div>`
+        : ''
+      }
           <div class="result-badge">${badge}</div>
           <h2>${title}</h2>
-          ${
-            this.previousCombo >= 2 && this.combo === 0
-              ? `<p class="combo-broken">Combo ×${this.previousCombo} broken</p>`
-              : ''
-          }
+          ${this.previousCombo >= 2 && this.combo === 0
+        ? `<p class="combo-broken">Combo ×${this.previousCombo} broken</p>`
+        : ''
+      }
           <p class="result-place">
             ${lead}
             <strong>${escapeHtml(place.name)}</strong>
           </p>
           <p class="result-address">${escapeHtml(place.address)}</p>
           <a class="result-map-link" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>
-          ${
-            breakdown
-              ? `
+          ${breakdown
+        ? `
                 <div class="breakdown">
                   <div><span>Distance</span><span>${formatDistance(breakdown.best.distanceMeters)} · ${breakdown.best.distanceScore} pts</span></div>
-                  <div><span>Unused hints</span><span>${
-                    breakdown.unusedHints === 0
-                      ? 'None unused'
-                      : breakdown.hintBonus > 0
-                        ? `${breakdown.unusedHints} × ${CONFIG.unusedHintBonus} = +${breakdown.hintBonus}`
-                        : 'No bonus — pin scored 0'
-                  }</span></div>
+                  <div><span>Unused hints</span><span>${breakdown.unusedHints === 0
+          ? 'None unused'
+          : breakdown.hintBonus > 0
+            ? `${breakdown.unusedHints} × ${CONFIG.unusedHintBonus} = +${breakdown.hintBonus}`
+            : 'No bonus — pin scored 0'
+        }</span></div>
                   <div class="total"><span>Round score</span><span><span class="score-count" data-value="0">0</span> / ${CONFIG.maxRoundScore}</span></div>
                 </div>
               `
-              : `<p class="result-note">${note}</p>`
-          }
+        : `<p class="result-note">${note}</p>`
+      }
           <button class="btn primary large" id="next-round" type="button">
             ${isLast ? 'See final score' : 'Next round'}
           </button>
@@ -1090,30 +1079,28 @@ export class Game {
           <p class="eyebrow">Final score</p>
           <div class="final-score"><span class="final-score-value" data-value="0">0</span><span class="final-score-total">/${maxTotal}</span></div>
           <p class="summary-message">${escapeHtml(message)}</p>
-          ${
-            stats.currentStreak >= 2
-              ? `<p class="summary-streak">🔥 ${stats.currentStreak}-day streak</p>`
-              : ''
-          }
+          ${stats.currentStreak >= 2
+        ? `<p class="summary-streak">🔥 ${stats.currentStreak}-day streak</p>`
+        : ''
+      }
           ${this.maxCombo >= 2 ? `<p class="summary-combo">🔥 Best combo ×${this.maxCombo}</p>` : ''}
           ${this.journeyMap()}
           <div class="round-list">
             ${this.roundScores
-              .map(
-                (round) => `
+        .map(
+          (round) => `
                   <div class="round-row ${!round.skipped && round.score >= 50 ? 'good' : 'bad'}">
                     <span class="round-num">R${round.round}</span>
                     <span class="round-name">${escapeHtml(round.placeName)}</span>
-                    <span class="round-meta">${
-                      round.skipped
-                        ? 'Skipped'
-                        : `${formatDistance(round.bestDistanceMeters ?? 0)} · ${round.hintsUsed} hint${round.hintsUsed === 1 ? '' : 's'}`
-                    }</span>
+                    <span class="round-meta">${round.skipped
+              ? 'Skipped'
+              : `${formatDistance(round.bestDistanceMeters ?? 0)} · ${round.hintsUsed} hint${round.hintsUsed === 1 ? '' : 's'}`
+            }</span>
                     <span class="round-score">${round.score}</span>
                   </div>
                 `,
-              )
-              .join('')}
+        )
+        .join('')}
           </div>
           <div class="summary-actions">
             <button class="btn primary large" id="share-results" type="button">Share results</button>
@@ -1359,21 +1346,21 @@ export class Game {
       <div class="stats-dist" aria-label="Score distribution">
         <h3>Score distribution</h3>
         ${dist
-          .map(
-            (d) => `
+        .map(
+          (d) => `
               <div class="dist-row">
                 <span class="dist-label">${escapeHtml(d.label)}</span>
                 <div class="dist-bar-wrap"><div class="dist-bar" style="width:${(d.count / maxCount) * 100}%"></div></div>
                 <span class="dist-count">${d.count}</span>
               </div>`,
-          )
-          .join('')}
+        )
+        .join('')}
       </div>
       <div class="achievements">
         <h3>Achievements <span>${unlocked.size} / ${ACHIEVEMENTS.length}</span></h3>
         <div class="achievement-grid">
           ${ACHIEVEMENTS.map(
-            (achievement) => `
+          (achievement) => `
               <div class="achievement ${unlocked.has(achievement.id) ? 'unlocked' : 'locked'}">
                 <span class="achievement-icon" aria-hidden="true">${achievement.icon}</span>
                 <span class="achievement-copy">
@@ -1381,7 +1368,7 @@ export class Game {
                   <span>${escapeHtml(achievement.description)}</span>
                 </span>
               </div>`,
-          ).join('')}
+        ).join('')}
         </div>
       </div>
     `
@@ -1420,7 +1407,7 @@ export class Game {
       if (e.target === modal) close()
     })
     document.getElementById('lightbox-close')?.addEventListener('click', close)
-    ;(document.getElementById('lightbox-close') as HTMLButtonElement | null)?.focus()
+      ; (document.getElementById('lightbox-close') as HTMLButtonElement | null)?.focus()
   }
 
   private showModal(title: string, bodyHtml: string): void {
