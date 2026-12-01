@@ -28,10 +28,12 @@ export type SoundName =
   | 'stamp'
 
 const MUTE_KEY = 'wtf-sound-muted'
+const VOLUME_KEY = 'wtf-volume'
 
 let context: AudioContext | null = null
 let master: GainNode | null = null
 let muted = readMuted()
+let volume = readVolume()
 
 function readMuted(): boolean {
   try {
@@ -41,25 +43,41 @@ function readMuted(): boolean {
   }
 }
 
-export function isMuted(): boolean {
-  return muted
-}
-
-export function setMuted(value: boolean): void {
-  muted = value
+function readVolume(): number {
   try {
-    localStorage.setItem(MUTE_KEY, value ? '1' : '0')
+    const raw = localStorage.getItem(VOLUME_KEY)
+    if (raw === null) return 0.8
+    const value = Number(raw)
+    return Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : 0.8
   } catch {
-    // Storage can be unavailable (private mode); muting still works per session.
+    return 0.8
   }
-  if (master) master.gain.value = value ? 0 : 0.9
 }
 
-export function toggleMuted(): boolean {
-  const next = !muted
-  setMuted(next)
-  if (!next) playSound('click')
-  return next
+/** Master level, with a little headroom so effects never clip. */
+function masterLevel(): number {
+  return (muted ? 0 : volume) * 0.9
+}
+
+export function getVolume(): number {
+  return volume
+}
+
+export function setVolume(value: number): void {
+  volume = Math.min(1, Math.max(0, value))
+  // Dragging the slider up is also an unmute.
+  if (volume > 0) muted = false
+  try {
+    localStorage.setItem(VOLUME_KEY, String(volume))
+    localStorage.setItem(MUTE_KEY, muted ? '1' : '0')
+  } catch {
+    // Storage can be unavailable; the level still applies for this session.
+  }
+  if (master) master.gain.value = masterLevel()
+}
+
+export function isMuted(): boolean {
+  return muted || volume === 0
 }
 
 function ensureAudio(): AudioContext | null {
@@ -68,11 +86,21 @@ function ensureAudio(): AudioContext | null {
     if (!Ctor) return null
     context = new Ctor()
     master = context.createGain()
-    master.gain.value = 0.9
+    master.gain.value = masterLevel()
     master.connect(context.destination)
   }
   if (context.state === 'suspended') void context.resume()
   return context
+}
+
+/** Shared audio context, created on demand. Used by the background music engine. */
+export function ensureAudioContext(): AudioContext | null {
+  return ensureAudio()
+}
+
+/** Master bus for the whole game; muting zeroes it, so music follows the mute toggle. */
+export function audioMaster(): GainNode | null {
+  return master
 }
 
 interface ToneOptions {

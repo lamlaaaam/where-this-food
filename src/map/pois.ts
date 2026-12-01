@@ -11,27 +11,38 @@ interface MapInteractionCallbacks {
   ) => void
 }
 
-// Built on demand: google.maps is only available after the API has loaded.
-function guessIcon(): google.maps.Symbol {
+const PIN_PATH =
+  'M12 1C5.925 1 1 5.925 1 12c0 7.341 8.315 17.106 10.294 19.294a0.955 0.955 0 0 0 1.412 0C14.685 29.106 23 19.341 23 12 23 5.925 18.075 1 12 1Z'
+
+/**
+ * Teardrop map pin drawn as an inline SVG so it stays crisp at any DPR. Built on
+ * demand: google.maps is only available after the API has loaded.
+ */
+function pinIcon(fill: string, ring: string, height: number): google.maps.Icon {
+  const width = Math.round((height * 24) / 34)
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="34" viewBox="0 0 24 34">` +
+    `<path d="${PIN_PATH}" fill="${fill}" stroke="${ring}" stroke-width="2"/>` +
+    `<circle cx="12" cy="12" r="4.2" fill="${ring}"/></svg>`
+
   return {
-    path: google.maps.SymbolPath.CIRCLE,
-    scale: 10,
-    fillColor: '#ff7a1a',
-    fillOpacity: 1,
-    strokeColor: '#fff4ea',
-    strokeWeight: 3,
+    url: `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`,
+    scaledSize: new google.maps.Size(width, height),
+    // Anchor the tip of the pin on the chosen coordinate.
+    anchor: new google.maps.Point(width / 2, height - 2),
   }
 }
 
-function lockedIcon(): google.maps.Symbol {
-  return {
-    path: google.maps.SymbolPath.CIRCLE,
-    scale: 9,
-    fillColor: '#ff7a1a',
-    fillOpacity: 0.85,
-    strokeColor: '#fff4ea',
-    strokeWeight: 2,
-  }
+function guessIcon(): google.maps.Icon {
+  return pinIcon('#e8272e', '#fff4ea', 42)
+}
+
+function lockedIcon(): google.maps.Icon {
+  return pinIcon('#c9181f', '#fff4ea', 36)
+}
+
+function answerIcon(): google.maps.Icon {
+  return pinIcon('#22c55e', '#eafff2', 46)
 }
 
 /**
@@ -186,14 +197,7 @@ export class MapInteraction {
       position: answerPosition,
       title: place.name,
       zIndex: 20,
-      icon: {
-        path: google.maps.SymbolPath.CIRCLE,
-        scale: 11,
-        fillColor: '#22c55e',
-        fillOpacity: 1,
-        strokeColor: '#eafff2',
-        strokeWeight: 3,
-      },
+      icon: answerIcon(),
     })
     this.answerMarker = answerMarker
 

@@ -187,6 +187,68 @@ input {
   gap: 6px;
 }
 
+.audio-control {
+  position: relative;
+  display: flex;
+}
+
+.audio-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 90;
+  display: grid;
+  gap: 10px;
+  width: min(232px, calc(100vw - 20px));
+  padding: 12px 18px 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #1b1613, #120f0d);
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.55);
+}
+
+.audio-popover[hidden] {
+  display: none;
+}
+
+.audio-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  color: var(--muted-strong);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.audio-row > span {
+  white-space: nowrap;
+}
+
+.audio-row input[type='range'] {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  accent-color: var(--gold);
+}
+
+.audio-row.audio-switch {
+  grid-template-columns: auto 1fr;
+}
+
+.audio-switch input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  justify-self: end;
+  margin: 0;
+  accent-color: var(--gold);
+}
+
+.hud-stats-btn.is-muted {
+  color: var(--muted);
+  opacity: 0.65;
+}
+
 .sr-live {
   position: absolute !important;
   width: 1px;
@@ -327,6 +389,133 @@ input {
     radial-gradient(closest-side at 20% 60%, rgba(47, 174, 158, 0.12), transparent);
   filter: blur(20px);
   pointer-events: none;
+  /* Paced to the soundtrack: the loop is 72 BPM, so this breathes over 8 beats. */
+  animation: menu-breathe 6.67s ease-in-out infinite;
+}
+
+/* Slow colour haze drifting under the skyline. */
+.menu-haze {
+  position: absolute;
+  inset: -15% -25%;
+  background:
+    radial-gradient(38% 28% at 32% 30%, rgba(47, 174, 158, 0.1), transparent 70%),
+    radial-gradient(44% 32% at 68% 55%, rgba(232, 39, 46, 0.09), transparent 70%);
+  filter: blur(30px);
+  pointer-events: none;
+  animation: menu-drift 26s ease-in-out infinite alternate;
+}
+
+.menu-clouds {
+  position: absolute;
+  inset: 0 0 26% 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cloud {
+  position: absolute;
+  top: var(--top);
+  left: 0;
+  width: var(--w);
+  height: var(--h);
+  border-radius: 999px;
+  background: radial-gradient(closest-side, rgba(255, 243, 221, 0.4), rgba(255, 243, 221, 0) 72%);
+  opacity: var(--o);
+  filter: blur(9px);
+  animation: cloud-scroll var(--t) linear infinite;
+  animation-delay: var(--d);
+  will-change: transform;
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 243, 221, 0.34), rgba(255, 243, 221, 0) 70%);
+}
+
+.cloud::before {
+  width: 52%;
+  height: 130%;
+  left: 12%;
+  top: -48%;
+}
+
+.cloud::after {
+  width: 42%;
+  height: 108%;
+  right: 14%;
+  top: -30%;
+}
+
+.menu-birds {
+  position: absolute;
+  inset: 0 0 32% 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bird {
+  position: absolute;
+  top: var(--top);
+  left: 0;
+  width: calc(22px * var(--s, 1));
+  height: calc(11px * var(--s, 1));
+  color: rgba(246, 240, 231, 0.42);
+  animation: bird-cross var(--t) linear infinite;
+  animation-delay: var(--d);
+  will-change: transform;
+}
+
+.bird svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.bird path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.bird .wing {
+  transform-box: view-box;
+  transform-origin: 12px 7px;
+  animation: bird-flap-left 0.9s ease-in-out infinite alternate;
+}
+
+.bird .wing.right {
+  animation-name: bird-flap-right;
+}
+
+.menu-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.menu-particles span {
+  position: absolute;
+  bottom: -12px;
+  left: var(--x, 50%);
+  width: var(--s, 3px);
+  height: var(--s, 3px);
+  border-radius: 50%;
+  background: rgba(243, 183, 66, 0.65);
+  box-shadow: 0 0 10px rgba(243, 183, 66, 0.55);
+  opacity: 0;
+  animation: menu-rise var(--t, 18s) linear infinite;
+  animation-delay: var(--d, 0s);
+}
+
+.menu-particles span:nth-child(odd) {
+  background: rgba(47, 174, 158, 0.6);
+  box-shadow: 0 0 10px rgba(47, 174, 158, 0.5);
 }
 
 /* Stylised Singapore skyline: MBS, the Flyer and Supertree Grove. */
@@ -336,11 +525,164 @@ input {
   bottom: 0;
   left: 0;
   height: clamp(130px, 22vh, 220px);
-  color: var(--gold);
-  opacity: 0.2;
+  color: rgba(243, 183, 66, 0.24);
   pointer-events: none;
   mask-image: linear-gradient(to top, #000 30%, transparent 100%);
   -webkit-mask-image: linear-gradient(to top, #000 30%, transparent 100%);
+}
+
+.menu-skyline .win {
+  fill: #ffd27a;
+  opacity: 0.12;
+  animation: window-flicker 9s ease-in-out infinite;
+}
+
+/* Standalone Ferris wheel in the left margin, clear of the card. */
+.menu-wheel {
+  position: absolute;
+  bottom: 0;
+  left: clamp(12px, 2.5vw, 80px);
+  width: clamp(0px, calc((100vw - 820px) / 2 - 16px), 190px);
+  aspect-ratio: 1;
+  color: rgba(243, 183, 66, 0.3);
+  pointer-events: none;
+  opacity: 0;
+  animation: wheel-appear 0.8s ease 0.15s both;
+}
+
+.menu-wheel svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.menu-wheel .wheel-rotor {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: flyer-turn 100s linear infinite;
+}
+
+@media (max-width: 980px) {
+  .menu-wheel {
+    display: none;
+  }
+}
+
+@keyframes wheel-appear {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes menu-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.965);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.035);
+  }
+}
+
+@keyframes menu-drift {
+  from {
+    transform: translate3d(-3%, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, -3%, 0) scale(1.05);
+  }
+}
+
+@keyframes cloud-scroll {
+  from {
+    transform: translate3d(-38vw, 0, 0);
+  }
+  to {
+    transform: translate3d(114vw, 0, 0);
+  }
+}
+
+@keyframes bird-cross {
+  0% {
+    transform: translate3d(-14vw, 0, 0);
+  }
+  45% {
+    transform: translate3d(46vw, -10px, 0);
+  }
+  100% {
+    transform: translate3d(116vw, 0, 0);
+  }
+}
+
+@keyframes bird-flap-left {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-20deg);
+  }
+}
+
+@keyframes bird-flap-right {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(20deg);
+  }
+}
+
+@keyframes menu-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.6);
+  }
+  14% {
+    opacity: 0.75;
+  }
+  72% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift, 16px), -92vh, 0) scale(1);
+  }
+}
+
+@keyframes window-flicker {
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+  30% {
+    opacity: 0.5;
+  }
+  48% {
+    opacity: 0.18;
+  }
+  64% {
+    opacity: 0.62;
+  }
+  82% {
+    opacity: 0.14;
+  }
+}
+
+@keyframes flyer-turn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .menu-skyline svg {
@@ -971,15 +1313,16 @@ input {
 .map-distance-label {
   position: absolute;
   transform: translate(-50%, -50%);
-  padding: 4px 10px;
+  padding: 5px 12px;
   border: 1px solid rgba(232, 39, 46, 0.5);
   border-radius: 999px;
   background: rgba(12, 9, 8, 0.92);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
   color: var(--gold);
-  font-size: 11px;
+  font-size: 20px;
   font-weight: 800;
   line-height: 1;
+  letter-spacing: 0.01em;
   white-space: nowrap;
   pointer-events: none;
   backdrop-filter: blur(6px);

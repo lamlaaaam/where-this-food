@@ -30,7 +30,8 @@ import {
   shake,
   wipe,
 } from '../ui/effects'
-import { isMuted, playSound, toggleMuted } from '../ui/sound'
+import { getVolume, isMuted, playSound, setVolume } from '../ui/sound'
+import { isMusicEnabled, setMusicEnabled } from '../ui/music'
 import { msUntilNextPuzzle, puzzleNumber, singaporeDate } from './date'
 import { buildShareText, copyShareText } from './share'
 import { averageScore, gameTotalDistribution, hasPlayedDate, loadStats, recordGame } from './stats'
@@ -305,9 +306,21 @@ export class Game {
               <button class="hud-stats-btn" id="open-stats" type="button" aria-label="Open stats" title="Stats">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20v-11"/></svg>
               </button>
-              <button class="hud-stats-btn" id="sound-toggle" type="button" aria-label="Mute sound" title="Sound on">
-                ${soundIcon(isMuted())}
-              </button>
+              <div class="audio-control">
+                <button class="hud-stats-btn" id="audio-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Audio settings" title="Audio">
+                  <span class="audio-icon">${soundIcon(isMuted())}</span>
+                </button>
+                <div class="audio-popover" id="audio-popover" role="dialog" aria-label="Audio settings" hidden>
+                  <label class="audio-row">
+                    <span>Volume</span>
+                    <input id="volume-slider" type="range" min="0" max="100" step="1" value="${Math.round(getVolume() * 100)}" aria-label="Volume">
+                  </label>
+                  <label class="audio-row audio-switch">
+                    <span>Music</span>
+                    <input id="music-toggle" type="checkbox" ${isMusicEnabled() ? 'checked' : ''}>
+                  </label>
+                </div>
+              </div>
             </div>
           </div>
         </header>
@@ -325,19 +338,62 @@ export class Game {
     document.getElementById('open-achievements')?.addEventListener('click', () => this.showAchievementsModal())
     document.getElementById('open-stats')?.addEventListener('click', () => this.showStatsModal())
 
-    const soundButton = document.getElementById('sound-toggle') as HTMLButtonElement | null
-    const syncSoundButton = (): void => {
-      if (!soundButton) return
-      const muted = isMuted()
-      soundButton.innerHTML = soundIcon(muted)
-      soundButton.setAttribute('aria-label', muted ? 'Unmute sound' : 'Mute sound')
-      soundButton.title = muted ? 'Sound off' : 'Sound on'
+    const audioButton = document.getElementById('audio-toggle') as HTMLButtonElement | null
+    const audioIcon = audioButton?.querySelector<HTMLElement>('.audio-icon') ?? null
+    const audioPopover = document.getElementById('audio-popover')
+    const volumeSlider = document.getElementById('volume-slider') as HTMLInputElement | null
+    const musicToggle = document.getElementById('music-toggle') as HTMLInputElement | null
+    const audioControl = audioPopover?.parentElement ?? null
+
+    const syncAudioUI = (): void => {
+      const percent = Math.round(getVolume() * 100)
+      const mutedNow = isMuted()
+      if (audioIcon) audioIcon.innerHTML = soundIcon(mutedNow)
+      if (audioButton) {
+        audioButton.classList.toggle('is-muted', mutedNow)
+        audioButton.title = `Audio · ${percent}%`
+        audioButton.setAttribute('aria-label', `Audio settings, volume ${percent} percent`)
+      }
+      if (volumeSlider && volumeSlider.value !== String(percent)) {
+        volumeSlider.value = String(percent)
+      }
+      if (musicToggle) musicToggle.checked = isMusicEnabled()
     }
-    soundButton?.addEventListener('click', () => {
-      toggleMuted()
-      syncSoundButton()
+
+    const setPopover = (open: boolean): void => {
+      if (!audioPopover || !audioButton) return
+      audioPopover.hidden = !open
+      audioButton.setAttribute('aria-expanded', String(open))
+    }
+
+    audioButton?.addEventListener('click', () => {
+      setPopover(audioPopover?.hidden ?? true)
+      playSound('click')
     })
-    syncSoundButton()
+
+    volumeSlider?.addEventListener('input', () => {
+      if (!volumeSlider) return
+      setVolume(Number(volumeSlider.value) / 100)
+      syncAudioUI()
+    })
+    volumeSlider?.addEventListener('change', () => playSound('click'))
+
+    musicToggle?.addEventListener('change', () => {
+      if (!musicToggle) return
+      setMusicEnabled(musicToggle.checked)
+      playSound('click')
+    })
+
+    document.addEventListener('pointerdown', (event) => {
+      if (!audioPopover || audioPopover.hidden) return
+      if (event.target instanceof Node && audioControl?.contains(event.target)) return
+      setPopover(false)
+    })
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setPopover(false)
+    })
+
+    syncAudioUI()
 
     // Secret: tap the logo five times quickly.
     const brand = document.querySelector<HTMLElement>('.brand .brand-mark')
@@ -417,6 +473,13 @@ export class Game {
     screen.innerHTML = `
       <section class="menu">
         <div class="menu-glow"></div>
+        <div class="menu-haze" aria-hidden="true"></div>
+        <div class="menu-clouds" aria-hidden="true">
+          <span class="cloud" style="--top: 4%; --w: 300px; --h: 84px; --t: 96s; --d: -12s; --o: 0.3"></span>
+          <span class="cloud" style="--top: 15%; --w: 220px; --h: 64px; --t: 128s; --d: -58s; --o: 0.24"></span>
+          <span class="cloud" style="--top: 27%; --w: 380px; --h: 104px; --t: 164s; --d: -96s; --o: 0.18"></span>
+          <span class="cloud" style="--top: 9%; --w: 170px; --h: 54px; --t: 78s; --d: -34s; --o: 0.26"></span>
+        </div>
         <div class="menu-skyline" aria-hidden="true">
           <svg viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" focusable="false">
             <g fill="currentColor">
@@ -427,12 +490,6 @@ export class Game {
               <rect x="208" y="132" width="40" height="68"/>
               <path d="M300 200v-44q0-26 26-26t26 26v44Z"/>
               <path d="M352 200v-38q0-22 22-22t22 22v38Z"/>
-              <g fill="none" stroke="currentColor" stroke-width="6">
-                <circle cx="470" cy="96" r="52"/>
-                <path d="M470 44v104M418 96h104M433 59l74 74M507 59l-74 74"/>
-              </g>
-              <path d="M470 96l-40 104h22l30-72 30 72h22Z"/>
-              <rect x="448" y="150" width="44" height="50"/>
               <rect x="566" y="78" width="34" height="122" rx="3"/>
               <rect x="628" y="78" width="34" height="122" rx="3"/>
               <rect x="690" y="78" width="34" height="122" rx="3"/>
@@ -446,8 +503,92 @@ export class Game {
               <path d="M1040 200v-52q0-14 22-22-16 22 8 34 10-24 22-34 22 8 22 22v52Z"/>
               <rect x="1120" y="118" width="30" height="82"/>
               <rect x="1158" y="142" width="34" height="58"/>
+              <g class="windows">
+                <rect class="win" x="28" y="132" width="3" height="5" style="animation-delay:-1.2s"/>
+                <rect class="win" x="38" y="132" width="3" height="5" style="animation-delay:-6.4s"/>
+                <rect class="win" x="48" y="132" width="3" height="5" style="animation-delay:-3.1s"/>
+                <rect class="win" x="28" y="150" width="3" height="5" style="animation-delay:-8.5s"/>
+                <rect class="win" x="48" y="150" width="3" height="5" style="animation-delay:-4.7s"/>
+                <rect class="win" x="38" y="168" width="3" height="5" style="animation-delay:-9.8s"/>
+                <rect class="win" x="80" y="104" width="3" height="5" style="animation-delay:-2.6s"/>
+                <rect class="win" x="90" y="104" width="3" height="5" style="animation-delay:-7.3s"/>
+                <rect class="win" x="80" y="122" width="3" height="5" style="animation-delay:-5.2s"/>
+                <rect class="win" x="90" y="140" width="3" height="5" style="animation-delay:-0.6s"/>
+                <rect class="win" x="80" y="158" width="3" height="5" style="animation-delay:-8.1s"/>
+                <rect class="win" x="120" y="152" width="4" height="6" style="animation-delay:-3.8s"/>
+                <rect class="win" x="136" y="152" width="4" height="6" style="animation-delay:-9.2s"/>
+                <rect class="win" x="152" y="152" width="4" height="6" style="animation-delay:-1.7s"/>
+                <rect class="win" x="120" y="170" width="4" height="6" style="animation-delay:-6.9s"/>
+                <rect class="win" x="152" y="170" width="4" height="6" style="animation-delay:-4.4s"/>
+                <rect class="win" x="572" y="92" width="3" height="5" style="animation-delay:-2.2s"/>
+                <rect class="win" x="576" y="112" width="3" height="5" style="animation-delay:-7.7s"/>
+                <rect class="win" x="634" y="92" width="3" height="5" style="animation-delay:-5.6s"/>
+                <rect class="win" x="638" y="128" width="3" height="5" style="animation-delay:-0.9s"/>
+                <rect class="win" x="696" y="94" width="3" height="5" style="animation-delay:-8.8s"/>
+                <rect class="win" x="700" y="114" width="3" height="5" style="animation-delay:-3.4s"/>
+                <rect class="win" x="1128" y="132" width="3" height="5" style="animation-delay:-6.2s"/>
+                <rect class="win" x="1138" y="132" width="3" height="5" style="animation-delay:-1.5s"/>
+                <rect class="win" x="1128" y="152" width="3" height="5" style="animation-delay:-9.5s"/>
+                <rect class="win" x="1166" y="154" width="3" height="5" style="animation-delay:-4.1s"/>
+                <rect class="win" x="1176" y="154" width="3" height="5" style="animation-delay:-7.9s"/>
+                <rect class="win" x="1166" y="174" width="3" height="5" style="animation-delay:-2.9s"/>
+              </g>
             </g>
           </svg>
+        </div>
+        <div class="menu-wheel" aria-hidden="true">
+          <svg viewBox="0 0 200 200" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+              <path d="M100 88 64 200M100 88 136 200"/>
+              <g class="wheel-rotor">
+                <circle cx="100" cy="88" r="66"/>
+                <path d="M100 22v132M34 88h132M53.3 41.3l93.4 93.4M53.3 134.7l93.4-93.4"/>
+                <g fill="currentColor" stroke="none">
+                  <circle cx="100" cy="22" r="4.5"/>
+                  <circle cx="133" cy="55" r="4.5"/>
+                  <circle cx="157.2" cy="75" r="4.5"/>
+                  <circle cx="166" cy="88" r="4.5"/>
+                  <circle cx="157.2" cy="101" r="4.5"/>
+                  <circle cx="133" cy="121" r="4.5"/>
+                  <circle cx="100" cy="154" r="4.5"/>
+                  <circle cx="67" cy="121" r="4.5"/>
+                  <circle cx="42.8" cy="101" r="4.5"/>
+                  <circle cx="34" cy="88" r="4.5"/>
+                  <circle cx="42.8" cy="75" r="4.5"/>
+                  <circle cx="67" cy="55" r="4.5"/>
+                </g>
+              </g>
+              <circle cx="100" cy="88" r="7" fill="currentColor" stroke="none"/>
+            </g>
+          </svg>
+        </div>
+        <div class="menu-birds" aria-hidden="true">
+          <span class="bird" style="--top: 12%; --t: 36s; --d: -6s; --s: 1.1">
+            <svg viewBox="0 0 24 12" focusable="false"><path class="wing left" d="M12 7 Q7 1 2 5"/><path class="wing right" d="M12 7 Q17 1 22 5"/></svg>
+          </span>
+          <span class="bird" style="--top: 17%; --t: 44s; --d: -21s; --s: 0.85">
+            <svg viewBox="0 0 24 12" focusable="false"><path class="wing left" d="M12 7 Q7 1 2 5"/><path class="wing right" d="M12 7 Q17 1 22 5"/></svg>
+          </span>
+          <span class="bird" style="--top: 23%; --t: 40s; --d: -33s; --s: 0.75">
+            <svg viewBox="0 0 24 12" focusable="false"><path class="wing left" d="M12 7 Q7 1 2 5"/><path class="wing right" d="M12 7 Q17 1 22 5"/></svg>
+          </span>
+          <span class="bird" style="--top: 8%; --t: 52s; --d: -14s; --s: 0.65">
+            <svg viewBox="0 0 24 12" focusable="false"><path class="wing left" d="M12 7 Q7 1 2 5"/><path class="wing right" d="M12 7 Q17 1 22 5"/></svg>
+          </span>
+        </div>
+        <div class="menu-particles" aria-hidden="true">
+          <span style="--x: 6%; --s: 3px; --t: 18s; --d: -2s; --drift: 18px"></span>
+          <span style="--x: 14%; --s: 2px; --t: 22s; --d: -9s; --drift: -22px"></span>
+          <span style="--x: 23%; --s: 4px; --t: 20s; --d: -5s; --drift: 12px"></span>
+          <span style="--x: 31%; --s: 2px; --t: 16s; --d: -12s; --drift: -14px"></span>
+          <span style="--x: 40%; --s: 3px; --t: 24s; --d: -1s; --drift: 24px"></span>
+          <span style="--x: 49%; --s: 2px; --t: 19s; --d: -7s; --drift: -18px"></span>
+          <span style="--x: 58%; --s: 3px; --t: 21s; --d: -15s; --drift: 16px"></span>
+          <span style="--x: 66%; --s: 2px; --t: 17s; --d: -3s; --drift: -20px"></span>
+          <span style="--x: 75%; --s: 4px; --t: 23s; --d: -10s; --drift: 14px"></span>
+          <span style="--x: 83%; --s: 2px; --t: 20s; --d: -6s; --drift: -12px"></span>
+          <span style="--x: 91%; --s: 3px; --t: 18s; --d: -13s; --drift: 22px"></span>
+          <span style="--x: 96%; --s: 2px; --t: 25s; --d: -4s; --drift: -16px"></span>
         </div>
         <div class="menu-card">
           ${this.usingDefaultPuzzle
