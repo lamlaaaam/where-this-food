@@ -12,7 +12,7 @@ Developed with my best friend - DeepSeek V4.1 Flash, $0 spent :)
 - **Make your guess** — Drop a pin to make your guess.
 - **5 hints available** — 3 photos, nearby MRT station, and a name hint. Using a hint penalises you.
 - **Skip round** — Give up? You can skip the round entirely, getting no points.
-- **Achievements** — Twenty badges to collect!
+- **Achievements** - Twenty badges to collect!
 
 ## Scoring
 
@@ -76,7 +76,8 @@ src/
     geo.ts               haversine + Singapore bounds
   ui/
     effects.ts           confetti, fireworks, ripples, haptics
-    sound.ts             WebAudio sound engine
+    sound.ts             WebAudio sound engine, volume control
+    music.ts             generative lo-fi background loop
     utils.ts             escape/toast helpers
   styles.css             responsive dark UI
 scripts/
