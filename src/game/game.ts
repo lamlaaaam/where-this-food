@@ -473,7 +473,7 @@ export class Game {
             </li>
             <li>
               <span class="rule-icon">🧠</span>
-              <div><strong>Reveal Hints</strong><p>Stuck? Reveal hints, but unused hints earn bonus points.</p></div>
+              <div><strong>Reveal Hints</strong><p>Stuck? Reveal hints, but using hints deducts points.</p></div>
             </li>
           </ul>
           <div class="menu-actions">
