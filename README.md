@@ -3,6 +3,7 @@
 [▶ Play the live game](https://lamlaaaam.github.io/where-this-food/)
 
 A daily browser game: guess Singapore food places from their Google reviews.
+Developed with my best friend - DeepSeek V4.1 Flash, $0 spent :)
 
 ## How to play
 
