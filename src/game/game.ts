@@ -291,7 +291,7 @@ export class Game {
         <header class="topbar">
           <div class="brand">
             <span class="brand-mark">WTF</span>
-            <span class="brand-text">Where This Food<small>Singapore edition</small></span>
+            <span class="brand-text">Where This Food?<small>Singapore edition</small></span>
           </div>
           <div class="hud">
             <div class="hud-item hud-item-countdown"><span class="hud-label">Next puzzle</span><span class="hud-value" id="hud-countdown">--:--:--</span></div>
