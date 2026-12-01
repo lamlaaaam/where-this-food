@@ -15,19 +15,26 @@ import type { DailyPuzzle, Guess, Hint, PlaceData, RoundScore } from '../types'
 import { escapeHtml, starString, toast } from '../ui/utils'
 import {
   animateNumber,
+  animateOdometer,
   bloom,
   burst,
+  finaleBars,
+  fireworks,
   flash,
   floatScore,
+  haptic,
   PALETTE,
   pulse,
   rain,
+  ripple,
   shake,
+  wipe,
 } from '../ui/effects'
 import { isMuted, playSound, toggleMuted } from '../ui/sound'
 import { puzzleNumber, singaporeDate } from './date'
 import { buildShareText, copyShareText } from './share'
 import { averageScore, gameTotalDistribution, hasPlayedDate, loadStats, recordGame } from './stats'
+import { ACHIEVEMENTS, announceAchievements, loadUnlocked } from './achievements'
 
 export class Game {
   private readonly root: HTMLElement
@@ -49,6 +56,9 @@ export class Game {
   private hints: Hint[] = []
   private roundOver = false
   private loading = false
+  private combo = 0
+  private maxCombo = 0
+  private previousCombo = 0
 
   constructor(root: HTMLElement) {
     this.root = root
@@ -320,12 +330,41 @@ export class Game {
       syncSoundButton()
     })
     syncSoundButton()
+
+    // Secret: tap the logo five times quickly.
+    const brand = document.querySelector<HTMLElement>('.brand .brand-mark')
+    let taps: number[] = []
+    brand?.addEventListener('click', () => {
+      const now = performance.now()
+      taps = taps.filter((time) => now - time < 1800)
+      taps.push(now)
+      if (taps.length >= 5) {
+        taps = []
+        this.triggerEasterEgg()
+      }
+    })
+  }
+
+  private triggerEasterEgg(): void {
+    const brand = document.querySelector<HTMLElement>('.brand .brand-mark')
+    const rect = brand?.getBoundingClientRect()
+    const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2
+    const y = rect ? rect.top + rect.height / 2 : 60
+
+    playSound('easter')
+    haptic([10, 40, 10, 40, 30])
+    bloom(x, y, 'rgba(250, 204, 21, 0.75)', 320)
+    burst({ x, y, count: 90, colors: PALETTE.perfect, power: 11, gravity: 0.16 })
+    toast('🥟 Secret hawker unlocked — you found the easter egg!')
+    this.announce('Easter egg found.')
   }
 
   private renderMenu(): void {
     this.setPlayingLayout(false)
     const screen = this.screen()
     const played = hasPlayedDate(this.puzzleDate)
+    const stats = loadStats()
+    const badges = loadUnlocked().size
     screen.innerHTML = `
       <section class="menu">
         <div class="menu-glow"></div>
@@ -342,6 +381,22 @@ export class Game {
           <p class="lede">
             Five places. Five reviews each. Drop a pin and prove you know your island.
           </p>
+          ${
+            stats.currentStreak >= 2 || badges > 0
+              ? `<div class="menu-chips">
+                  ${
+                    stats.currentStreak >= 2
+                      ? `<span class="menu-chip streak-chip">🔥 <strong>${stats.currentStreak}-day streak</strong></span>`
+                      : ''
+                  }
+                  ${
+                    badges > 0
+                      ? `<span class="menu-chip">🏅 ${badges} / ${ACHIEVEMENTS.length} achievements</span>`
+                      : ''
+                  }
+                </div>`
+              : ''
+          }
           <ul class="rules">
             <li>
               <span class="rule-icon">🍽️</span>
@@ -393,6 +448,10 @@ export class Game {
     this.roundIndex = 0
     this.totalScore = 0
     this.roundScores = []
+    this.combo = 0
+    this.maxCombo = 0
+    this.previousCombo = 0
+    this.interaction?.clearJourney()
     void this.startRound()
   }
 
@@ -421,6 +480,11 @@ export class Game {
         <div class="panel map-panel">
           <div class="map-wrap">
             <div class="map" id="map"></div>
+            <div class="combo-chip" id="combo-chip" hidden aria-live="polite">
+              <span class="combo-flame" aria-hidden="true">🔥</span>
+              <span class="combo-label">COMBO</span>
+              <strong id="combo-count">0</strong>
+            </div>
           </div>
           <div class="map-footer">
             <div class="map-actions">
@@ -433,6 +497,7 @@ export class Game {
     `
 
     this.updateHud()
+    this.updateComboChip()
     document
       .getElementById('confirm-guess')
       ?.addEventListener('click', () => this.handleConfirm())
@@ -638,7 +703,10 @@ export class Game {
 
     hint.unlocked = true
     this.renderHints()
-    playSound('hint')
+    const isPhoto = id.startsWith('photo')
+    playSound(isPhoto ? 'shutter' : 'hint')
+    if (isPhoto) window.setTimeout(() => playSound('hint'), 120)
+    haptic(8)
     if (rect) {
       bloom(rect.left + rect.width / 2, rect.top + rect.height / 2, 'rgba(255, 122, 26, 0.65)', 220)
     }
@@ -710,8 +778,14 @@ export class Game {
 
     this.totalScore += score
     const totalEl = document.getElementById('hud-total')
-    animateNumber(totalEl, this.totalScore)
+    animateOdometer(totalEl, this.totalScore)
     pulse(totalEl, 'score-pop')
+
+    this.previousCombo = this.combo
+    if (!skipped && score >= 70) this.combo += 1
+    else this.combo = 0
+    this.maxCombo = Math.max(this.maxCombo, this.combo)
+    this.updateComboChip()
 
     this.roundScores.push({
       round: this.roundIndex + 1,
@@ -720,10 +794,32 @@ export class Game {
       skipped,
       hintsUsed,
       bestDistanceMeters: breakdown?.best.distanceMeters ?? null,
+      location: { ...place.location },
     })
+    this.interaction?.addJourneyPoint(place.location)
+
+    const earned: string[] = []
+    if (breakdown) {
+      if (breakdown.best.distanceMeters <= 100) earned.push('sharp-eye')
+      if (breakdown.best.distanceMeters <= CONFIG.perfectDistanceMeters) earned.push('pin-point')
+    }
+    if (this.combo >= 3) earned.push('hat-trick')
+    if (earned.length > 0) {
+      window.setTimeout(() => announceAchievements(earned), 700)
+    }
 
     this.announce(skipped ? `Round skipped. Answer was ${place.name}.` : `Round complete. ${score} points. Answer was ${place.name}.`)
     this.showResult(breakdown, place, skipped)
+  }
+
+  private updateComboChip(): void {
+    const chip = document.getElementById('combo-chip')
+    const count = document.getElementById('combo-count')
+    if (count) count.textContent = String(this.combo)
+    if (!chip) return
+    chip.hidden = this.combo < 2
+    chip.dataset.level = String(Math.min(5, this.combo))
+    if (this.combo >= 2) pulse(chip, 'combo-pop')
   }
 
   private showResult(breakdown: RoundBreakdown | null, place: PlaceData, skipped: boolean): void {
@@ -782,8 +878,19 @@ export class Game {
       `
       <div class="modal-backdrop map-visible" id="result-modal" role="dialog" aria-modal="true" aria-label="Round result">
         <div class="modal ${cardClass}">
+          ${tier === 'terrible' ? '<div class="boo-stamp" aria-hidden="true">BOO!</div>' : ''}
+          ${
+            this.combo >= 2
+              ? `<div class="combo-badge combo-pop"><span aria-hidden="true">🔥</span> ×${this.combo} combo</div>`
+              : ''
+          }
           <div class="result-badge">${badge}</div>
           <h2>${title}</h2>
+          ${
+            this.previousCombo >= 2 && this.combo === 0
+              ? `<p class="combo-broken">Combo ×${this.previousCombo} broken</p>`
+              : ''
+          }
           <p class="result-place">
             ${lead}
             <strong>${escapeHtml(place.name)}</strong>
@@ -867,6 +974,8 @@ export class Game {
         burst({ x: centreX, y: window.innerHeight * 0.2, count: 40, colors: PALETTE.ok, power: 8 })
       } else if (tier === 'terrible') {
         shake(card)
+        playSound('stamp')
+        haptic([45, 30, 45, 30, 90])
         bloom(x, y, 'rgba(239, 68, 68, 0.6)', 340)
         flash('rgba(220, 38, 38, 0.58)', 850)
         burst({
@@ -878,10 +987,25 @@ export class Game {
           gravity: 0.24,
           shapes: ['cross'],
         })
+        const cardRect = card.getBoundingClientRect()
+        burst({
+          x: cardRect.left + cardRect.width * 0.82,
+          y: cardRect.top + cardRect.height * 0.12,
+          count: 30,
+          colors: ['#cbd5e1', '#94a3b8', '#64748b', '#7f1d1d'],
+          power: 6,
+          gravity: 0.04,
+          spread: Math.PI * 2,
+          angle: 0,
+        })
         rain({ count: 70, colors: PALETTE.bad, speed: 1.8, stagger: 0.35 })
       } else {
         bloom(x, y, 'rgba(148, 163, 184, 0.55)', 220)
       }
+
+      if (tier === 'perfect') haptic([12, 35, 12, 35, 24])
+      else if (tier === 'good') haptic([10, 25, 10, 25, 10])
+      else if (tier === 'ok') haptic(18)
     }
 
     if (breakdown) {
@@ -900,17 +1024,26 @@ export class Game {
     else if (tier === 'ok') playSound('applause')
     else playSound('boo')
 
+    if (this.combo >= 2 && (tier === 'good' || tier === 'perfect')) {
+      window.setTimeout(() => playSound('combo', this.combo + 2), 260)
+    } else if (this.previousCombo >= 2 && this.combo === 0) {
+      window.setTimeout(() => playSound('comboBreak'), 220)
+    }
+
     const nextBtn = document.getElementById('next-round') as HTMLButtonElement | null
     nextBtn?.focus()
     document.getElementById('next-round')?.addEventListener('click', () => {
-      playSound('click')
-      document.getElementById('result-modal')?.remove()
-      if (isLast) {
-        this.renderSummary()
-      } else {
-        this.roundIndex += 1
-        void this.startRound()
-      }
+      playSound('whoosh')
+      haptic(6)
+      wipe(() => {
+        document.getElementById('result-modal')?.remove()
+        if (isLast) {
+          this.renderSummary()
+        } else {
+          this.roundIndex += 1
+          void this.startRound()
+        }
+      })
     })
   }
 
@@ -934,6 +1067,13 @@ export class Game {
           <p class="eyebrow">Final score</p>
           <div class="final-score"><span class="final-score-value" data-value="0">0</span><span class="final-score-total">/${maxTotal}</span></div>
           <p class="summary-message">${escapeHtml(message)}</p>
+          ${
+            stats.currentStreak >= 2
+              ? `<p class="summary-streak">🔥 ${stats.currentStreak}-day streak</p>`
+              : ''
+          }
+          ${this.maxCombo >= 2 ? `<p class="summary-combo">🔥 Best combo ×${this.maxCombo}</p>` : ''}
+          ${this.journeyMap()}
           <div class="round-list">
             ${this.roundScores
               .map(
@@ -966,7 +1106,7 @@ export class Game {
     this.setText('hud-total', String(this.totalScore))
     this.announce(`Game complete. Final score ${this.totalScore} out of ${maxTotal}.`)
 
-    animateNumber(document.querySelector<HTMLElement>('.final-score-value'), this.totalScore, 950)
+    animateOdometer(document.querySelector<HTMLElement>('.final-score-value'), this.totalScore, 1100)
     pulse(document.querySelector<HTMLElement>('.summary-card'), 'celebrate')
 
     if (this.totalScore >= 200) {
@@ -986,10 +1126,54 @@ export class Game {
         power: 12,
         gravity: 0.14,
       })
-      if (legendary) flash('rgba(255, 210, 120, 0.26)')
+
+      if (legendary) {
+        flash('rgba(255, 210, 120, 0.3)', 900)
+        fireworks({ count: 10, colors: PALETTE.perfect })
+        rain({ count: 140, colors: PALETTE.perfect, speed: 2.4, stagger: 0.6 })
+        finaleBars(1900)
+        haptic([12, 40, 12, 40, 12, 40, 30])
+      } else if (this.totalScore >= 350) {
+        fireworks({ count: 6, colors: PALETTE.good })
+        haptic([10, 30, 10, 30, 20])
+      } else {
+        burst({
+          x: 40,
+          y: window.innerHeight,
+          count: 60,
+          colors: PALETTE.accent,
+          power: 13,
+          angle: -Math.PI / 3,
+          gravity: 0.18,
+        })
+        burst({
+          x: window.innerWidth - 40,
+          y: window.innerHeight,
+          count: 60,
+          colors: PALETTE.accent,
+          power: 13,
+          angle: (-Math.PI * 2) / 3,
+          gravity: 0.18,
+        })
+        haptic(20)
+      }
     } else {
       playSound('result')
+      haptic(12)
     }
+
+    const earned: string[] = ['first-game']
+    if (
+      this.roundScores.length === CONFIG.totalRounds &&
+      this.roundScores.every((round) => !round.skipped && round.hintsUsed === 0)
+    ) {
+      earned.push('no-hints')
+    }
+    if (this.totalScore >= 450) earned.push('hawker-legend')
+    if (stats.currentStreak >= 3) earned.push('streak-3')
+    if (stats.currentStreak >= 7) earned.push('streak-7')
+    if (stats.currentStreak >= 30) earned.push('streak-30')
+    window.setTimeout(() => announceAchievements(earned), 900)
 
     document.getElementById('share-results')?.addEventListener('click', async () => {
       const text = buildShareText(this.puzzleDate, this.totalScore, this.roundScores)
@@ -999,6 +1183,61 @@ export class Game {
       this.announce(ok ? 'Results copied to clipboard.' : 'Could not copy results.')
     })
     document.getElementById('summary-stats')?.addEventListener('click', () => this.showStatsModal())
+  }
+
+  /** A postcard-style SVG route through every answer of the run. */
+  private journeyMap(): string {
+    const rounds = this.roundScores
+    if (rounds.length < 2) return ''
+
+    const lats = rounds.map((round) => round.location.lat)
+    const lngs = rounds.map((round) => round.location.lng)
+    const minLat = Math.min(...lats)
+    const maxLat = Math.max(...lats)
+    const minLng = Math.min(...lngs)
+    const maxLng = Math.max(...lngs)
+
+    const width = 340
+    const height = 168
+    const pad = 24
+    const spanLng = Math.max(0.004, maxLng - minLng)
+    const spanLat = Math.max(0.004, maxLat - minLat)
+    const scale = Math.min((width - pad * 2) / spanLng, (height - pad * 2) / spanLat)
+    const offsetX = (width - spanLng * scale) / 2
+    const offsetY = (height - spanLat * scale) / 2
+
+    const points = rounds.map((round, index) => ({
+      x: offsetX + (round.location.lng - minLng) * scale,
+      y: height - (offsetY + (round.location.lat - minLat) * scale),
+      round,
+      index,
+    }))
+
+    const route = points.map((point) => `${point.x.toFixed(1)},${point.y.toFixed(1)}`).join(' ')
+    const pins = points
+      .map(({ x, y, round, index }) => {
+        const tone = round.skipped
+          ? 'skip'
+          : round.score >= 70
+            ? 'good'
+            : round.score >= 25
+              ? 'ok'
+              : 'bad'
+        return `<g class="journey-pin ${tone}" style="--i:${index}">
+          <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" />
+          <text x="${x.toFixed(1)}" y="${(y + 0.5).toFixed(1)}">${round.round}</text>
+        </g>`
+      })
+      .join('')
+
+    return `
+      <div class="journey-wrap">
+        <p class="journey-title">Your route</p>
+        <svg class="journey-map" viewBox="0 0 ${width} ${height}" role="img" aria-label="Map of your answers across Singapore">
+          <polyline class="journey-route" points="${route}" fill="none" />
+          ${pins}
+        </svg>
+      </div>`
   }
 
   private updateGuessUi(guess: Guess | null, point?: { x: number; y: number }): void {
@@ -1012,8 +1251,10 @@ export class Game {
     }
 
     if (guess) {
-      playSound('pin')
+      playSound('pin', this.combo)
+      haptic(8)
       if (point) {
+        ripple(point.x, point.y)
         bloom(point.x, point.y, 'rgba(255, 122, 26, 0.55)', 150)
         burst({
           x: point.x,
@@ -1064,6 +1305,7 @@ export class Game {
   private showStatsModal(): void {
     playSound('click')
     const stats = loadStats()
+    const unlocked = loadUnlocked()
     const dist = gameTotalDistribution(stats)
     const maxCount = Math.max(1, ...dist.map((d) => d.count))
     const avg = averageScore(stats)
@@ -1087,6 +1329,21 @@ export class Game {
               </div>`,
           )
           .join('')}
+      </div>
+      <div class="achievements">
+        <h3>Achievements <span>${unlocked.size} / ${ACHIEVEMENTS.length}</span></h3>
+        <div class="achievement-grid">
+          ${ACHIEVEMENTS.map(
+            (achievement) => `
+              <div class="achievement ${unlocked.has(achievement.id) ? 'unlocked' : 'locked'}">
+                <span class="achievement-icon" aria-hidden="true">${achievement.icon}</span>
+                <span class="achievement-copy">
+                  <strong>${escapeHtml(achievement.name)}</strong>
+                  <span>${escapeHtml(achievement.description)}</span>
+                </span>
+              </div>`,
+          ).join('')}
+        </div>
       </div>
     `
     this.showModal('Your stats', body)

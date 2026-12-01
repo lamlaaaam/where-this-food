@@ -90,7 +90,10 @@ export class MapInteraction {
   private answerInfo: google.maps.InfoWindow | null = null
   private answerLine: google.maps.Polyline | null = null
   private distanceLabel: google.maps.OverlayView | null = null
+  private journeyLine: google.maps.Polyline | null = null
+  private journey: google.maps.LatLngLiteral[] = []
   private revealFrame = 0
+  private bounceTimer = 0
   private enabled = false
 
   constructor(map: google.maps.Map, callbacks: MapInteractionCallbacks) {
@@ -111,6 +114,11 @@ export class MapInteraction {
   }
 
   clearCurrentGuess(): void {
+    if (this.bounceTimer) {
+      window.clearTimeout(this.bounceTimer)
+      this.bounceTimer = 0
+    }
+    this.guessMarker?.setAnimation(null)
     this.guessMarker?.setMap(null)
     this.guessMarker = null
     this.currentGuess = null
@@ -124,6 +132,47 @@ export class MapInteraction {
     this.clearReveal()
     this.map.setCenter(CONFIG.singaporeCenter)
     this.map.setZoom(11.2)
+  }
+
+  /** Removes the dotted route drawn between previous answers. */
+  clearJourney(): void {
+    this.journey = []
+    this.journeyLine?.setMap(null)
+    this.journeyLine = null
+  }
+
+  /** Adds the just-revealed answer to the dotted "journey" trail. */
+  addJourneyPoint(point: google.maps.LatLngLiteral): void {
+    this.journey.push({ lat: point.lat, lng: point.lng })
+    this.renderJourney()
+  }
+
+  private renderJourney(): void {
+    this.journeyLine?.setMap(null)
+    this.journeyLine = null
+    if (this.journey.length < 2) return
+
+    this.journeyLine = new google.maps.Polyline({
+      map: this.map,
+      path: this.journey,
+      strokeOpacity: 0,
+      strokeWeight: 2,
+      zIndex: 1,
+      icons: [
+        {
+          icon: {
+            path: google.maps.SymbolPath.CIRCLE,
+            scale: 2.5,
+            fillColor: '#2dd4bf',
+            fillOpacity: 0.8,
+            strokeColor: '#0b0f14',
+            strokeWeight: 1,
+          },
+          offset: '0',
+          repeat: '18px',
+        },
+      ],
+    })
   }
 
   revealAnswer(place: PlaceData): void {
@@ -313,6 +362,12 @@ export class MapInteraction {
       })
     }
     this.guessMarker.setPosition(guess.location)
+    if (this.bounceTimer) window.clearTimeout(this.bounceTimer)
+    this.guessMarker.setAnimation(google.maps.Animation.BOUNCE)
+    this.bounceTimer = window.setTimeout(() => {
+      this.guessMarker?.setAnimation(null)
+      this.bounceTimer = 0
+    }, 650)
     this.callbacks.onGuessChange(guess, point)
   }
 
@@ -320,6 +375,11 @@ export class MapInteraction {
   commitGuess(): void {
     if (!this.currentGuess || !this.guessMarker) return
 
+    if (this.bounceTimer) {
+      window.clearTimeout(this.bounceTimer)
+      this.bounceTimer = 0
+    }
+    this.guessMarker.setAnimation(null)
     this.guessMarker.setMap(this.map)
     this.guessMarker.setTitle('Your pin')
     this.guessMarker.setIcon(lockedIcon())

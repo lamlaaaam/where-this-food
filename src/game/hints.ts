@@ -15,7 +15,7 @@ function maskedAnswer(name: string): string {
     .map((char, index) => (/[a-z]/i.test(char) ? index : -1))
     .filter((index) => index >= 0)
 
-  if (letterIndices.length <= 1) return name
+  if (letterIndices.length <= 1) return escapeHtml(name)
 
   // Reveal up to 40% of letters, but always keep at least one letter hidden.
   const revealCount = Math.min(
@@ -32,8 +32,13 @@ function maskedAnswer(name: string): string {
 
   return chars
     .map((char, index) => {
-      if (!/[a-z]/i.test(char)) return char
-      return revealed.has(index) ? char.toUpperCase() : '_'
+      const shown = !/[a-z]/i.test(char)
+        ? char
+        : revealed.has(index)
+          ? char.toUpperCase()
+          : '_'
+      const display = shown === ' ' ? '&nbsp;' : escapeHtml(shown)
+      return `<span class="flip-letter" style="--i:${index}">${display}</span>`
     })
     .join('')
 }
@@ -77,8 +82,8 @@ function buildHint(
         : { content: '' }
     case 'maskedAnswer':
       return {
-        content: `<p class="hint-big masked-answer">${escapeHtml(
-          maskedAnswer(place.name),
+        content: `<p class="hint-big masked-answer">${maskedAnswer(
+          place.name,
         )}</p><p class="hint-sub">Some letters revealed</p>`,
       }
   }

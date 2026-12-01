@@ -46,4 +46,5 @@ export interface RoundScore {
   skipped?: boolean
   hintsUsed: number
   bestDistanceMeters: number | null
+  location: google.maps.LatLngLiteral
 }

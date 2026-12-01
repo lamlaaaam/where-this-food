@@ -11,7 +11,11 @@ A daily browser game: guess Singapore food places from their Google reviews.
 - **Make your guess** — Drop one pin to make a guess, then confirm to see how close you were and how many points you scored.
 - **5 hints available** — 3 photos, nearby MRT station, and a name hint. Using each hint penalises you.
 - **Skip round** — Give up? You can skip the round entirely, getting no points.
-- **Sound & celebrations** — Every guess gets feedback: a red flash and boos for a bad pin, yellow applause for a decent one, and green confetti plus cheering for a great one. Synthesised sound effects and confetti keep the dopamine flowing; use the speaker button in the header to mute.
+- **Sound & celebrations** — Every guess gets feedback: a red flash, a "BOO!" stamp and boos for a bad pin, yellow applause for a decent one, and green confetti plus cheering for a great one. Synthesised sound effects and confetti keep the dopamine flowing; use the speaker button in the header to mute.
+- **Combo meter** — Rounds scoring 70+ in a row build a combo. The pin pitch climbs with every link in the chain, and a rough round breaks it.
+- **Achievements** — Nine badges to collect, from a sub-50 m "Pin-Point" to a 30-day streak. Unlocks pop up as toasts and are saved locally.
+- **Journey map** — Your answers are traced on the live map as a dotted trail, then stamped into a postcard-style route on the summary screen.
+- **Daily streak & finale** — The menu shows your current streak, and a strong final score rolls the odometer up into fireworks, letterbox bars and a gold shower.
 
 ## Scoring
 
@@ -58,12 +62,14 @@ src/
   main.ts                entry point
   game/
     game.ts              screen flow, rounds, hints, HUD
+    achievements.ts      badge definitions, unlocks & toasts
     scoring.ts           distance/hint bonus formula
     hints.ts             hint content from place data
+    stats.ts             streak, score history & distribution
     date.ts              SGT date & puzzle number
   map/
     init.ts              map creation
-    pois.ts              click-to-guess, answer reveal
+    pois.ts              click-to-guess, answer reveal, journey trail
     style.ts             dark map style
   places/
     service.ts           Maps JS loader
@@ -72,6 +78,8 @@ src/
     mrt.ts               MRT station coords
     geo.ts               haversine + Singapore bounds
   ui/
+    effects.ts           confetti, fireworks, ripples, haptics
+    sound.ts             WebAudio sound engine
     utils.ts             escape/toast helpers
   styles.css             responsive dark UI
 scripts/

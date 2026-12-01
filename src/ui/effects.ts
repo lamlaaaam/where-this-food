@@ -4,6 +4,8 @@
  * when the player prefers reduced motion.
  */
 
+import { playSound } from './sound'
+
 interface Particle {
   x: number
   y: number
@@ -26,6 +28,15 @@ let particles: Particle[] = []
 let frame = 0
 let lastTime = 0
 let dpr = 1
+let pointer = { x: 0, y: 0, active: false }
+
+function onPointerMove(event: PointerEvent): void {
+  pointer = { x: event.clientX, y: event.clientY, active: true }
+}
+
+function onPointerLeave(): void {
+  pointer.active = false
+}
 
 export const PALETTE = {
   accent: ['#ff7a1a', '#ffb15c', '#ffd9a8', '#2dd4bf', '#e9eff6'],
@@ -56,6 +67,8 @@ function ensureCanvas(): CanvasRenderingContext2D | null {
   painter = canvas.getContext('2d')
   resizeCanvas()
   window.addEventListener('resize', resizeCanvas)
+  window.addEventListener('pointermove', onPointerMove, { passive: true })
+  window.addEventListener('pointerleave', onPointerLeave)
   return painter
 }
 
@@ -65,6 +78,9 @@ function stopCanvas(): void {
     frame = 0
   }
   window.removeEventListener('resize', resizeCanvas)
+  window.removeEventListener('pointermove', onPointerMove)
+  window.removeEventListener('pointerleave', onPointerLeave)
+  pointer.active = false
   canvas?.remove()
   canvas = null
   painter = null
@@ -90,6 +106,20 @@ function tick(time: number): void {
     p.vy += p.gravity * dt
     p.vx *= Math.pow(p.drag, dt)
     p.vy *= Math.pow(p.drag, dt)
+
+    // Confetti playfully dodges the cursor.
+    if (pointer.active) {
+      const dx = p.x - pointer.x
+      const dy = p.y - pointer.y
+      const distanceSq = dx * dx + dy * dy
+      if (distanceSq < 8100 && distanceSq > 1) {
+        const distance = Math.sqrt(distanceSq)
+        const force = (1 - distance / 90) * 1.1
+        p.vx += (dx / distance) * force
+        p.vy += (dy / distance) * force
+      }
+    }
+
     p.x += p.vx * dt
     p.y += p.vy * dt
     p.rot += p.vr * dt
@@ -325,4 +355,139 @@ export function animateNumber(element: HTMLElement | null, to: number, duration 
   }
 
   numberAnimations.set(element, requestAnimationFrame(step))
+}
+
+/** Expanding ring at a point on the screen, used when a pin is dropped. */
+export function ripple(x: number, y: number, color = 'rgba(255, 122, 26, 0.85)'): void {
+  if (prefersReducedMotion()) return
+  const element = document.createElement('div')
+  element.className = 'fx-ripple'
+  element.style.left = `${x}px`
+  element.style.top = `${y}px`
+  element.style.setProperty('--ripple-color', color)
+  document.body.appendChild(element)
+  element.addEventListener('animationend', () => element.remove(), { once: true })
+  window.setTimeout(() => element.remove(), 1000)
+}
+
+/** Short haptic buzz, ignored on devices without vibration support. */
+export function haptic(pattern: number | number[]): void {
+  if (prefersReducedMotion()) return
+  if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return
+  try {
+    navigator.vibrate(pattern)
+  } catch {
+    // Vibration can be blocked by permissions; ignore it.
+  }
+}
+
+export interface FireworkOptions {
+  count?: number
+  colors?: readonly string[]
+}
+
+/** A staggered volley of fireworks across the upper screen. */
+export function fireworks(options: FireworkOptions = {}): void {
+  if (prefersReducedMotion()) return
+  const { count = 7, colors = PALETTE.perfect } = options
+
+  for (let i = 0; i < count; i += 1) {
+    window.setTimeout(() => {
+      const x = window.innerWidth * (0.12 + Math.random() * 0.76)
+      const y = window.innerHeight * (0.12 + Math.random() * 0.42)
+      burst({
+        x,
+        y,
+        count: 48,
+        colors,
+        power: 9 + Math.random() * 3,
+        spread: Math.PI * 2,
+        angle: 0,
+        gravity: 0.12,
+      })
+      bloom(x, y, 'rgba(255, 210, 120, 0.55)', 270)
+      playSound('firework')
+    }, i * 230 + Math.random() * 120)
+  }
+}
+
+/** Cinematic black bars that slide in and back out for a finale. */
+export function finaleBars(durationMs = 1700): void {
+  if (prefersReducedMotion()) return
+  const element = document.createElement('div')
+  element.className = 'fx-letterbox'
+  element.innerHTML = '<span></span><span></span>'
+  document.body.appendChild(element)
+  window.setTimeout(() => element.classList.add('out'), durationMs)
+  window.setTimeout(() => element.remove(), durationMs + 500)
+}
+
+const odometerAnimations = new WeakMap<HTMLElement, number>()
+
+/**
+ * Slot-machine style odometer: digits wobble and then snap into place.
+ * Uses plain text so gradient text styles keep working.
+ */
+export function animateOdometer(element: HTMLElement | null, to: number, duration = 900): void {
+  if (!element) return
+
+  const previous = odometerAnimations.get(element)
+  if (previous) cancelAnimationFrame(previous)
+
+  if (prefersReducedMotion()) {
+    element.textContent = String(to)
+    element.dataset.value = String(to)
+    return
+  }
+
+  const from = Number(element.dataset.value ?? element.textContent ?? 0) || 0
+  element.dataset.value = String(to)
+  const start = performance.now()
+  let lastDraw = 0
+
+  const step = (time: number): void => {
+    const progress = Math.min(1, (time - start) / duration)
+    if (time - lastDraw > 45 || progress === 1) {
+      lastDraw = time
+      const eased = 1 - Math.pow(1 - progress, 3)
+      const value = Math.round(from + (to - from) * eased)
+      const digits = String(value)
+      const settledFrom = digits.length - Math.floor(progress * digits.length)
+
+      element.textContent = digits
+        .split('')
+        .map((digit, index) =>
+          index >= settledFrom ? digit : String(Math.floor(Math.random() * 10)),
+        )
+        .join('')
+    }
+
+    if (progress < 1) {
+      odometerAnimations.set(element, requestAnimationFrame(step))
+    } else {
+      element.textContent = String(to)
+      odometerAnimations.delete(element)
+    }
+  }
+
+  odometerAnimations.set(element, requestAnimationFrame(step))
+}
+
+/** Full-screen wipe used between rounds. Runs the callback mid-wipe. */
+export function wipe(callback: () => void): void {
+  if (prefersReducedMotion()) {
+    callback()
+    return
+  }
+
+  const element = document.createElement('div')
+  element.className = 'fx-wipe'
+  document.body.appendChild(element)
+  requestAnimationFrame(() => element.classList.add('active'))
+  window.setTimeout(() => {
+    callback()
+    element.classList.remove('active')
+    element.classList.add('out')
+  }, 190)
+  window.setTimeout(() => element.remove(), 560)
 }

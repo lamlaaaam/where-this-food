@@ -18,6 +18,14 @@ export type SoundName =
   | 'boo'
   | 'applause'
   | 'cheer'
+  | 'achievement'
+  | 'combo'
+  | 'comboBreak'
+  | 'shutter'
+  | 'whoosh'
+  | 'firework'
+  | 'easter'
+  | 'stamp'
 
 const MUTE_KEY = 'wtf-sound-muted'
 
@@ -221,7 +229,71 @@ function booVoice(now: number, duration: number): void {
   }
 }
 
-export function playSound(name: SoundName): void {
+/** Short filtered noise click, used for camera shutters and firework crackle. */
+function noisePop(
+  now: number,
+  level: number,
+  frequency: number,
+  duration = 0.05,
+): void {
+  const audio = context
+  const output = master
+  if (!audio || !output) return
+
+  const source = audio.createBufferSource()
+  source.buffer = whiteNoise(audio)
+
+  const filter = audio.createBiquadFilter()
+  filter.type = 'bandpass'
+  filter.frequency.value = frequency
+  filter.Q.value = 0.9
+
+  const envelope = audio.createGain()
+  envelope.gain.setValueAtTime(0.0001, now)
+  envelope.gain.exponentialRampToValueAtTime(level, now + 0.003)
+  envelope.gain.exponentialRampToValueAtTime(0.0001, now + duration)
+
+  source.connect(filter)
+  filter.connect(envelope)
+  envelope.connect(output)
+  source.start(now, Math.random() * 0.4, duration + 0.02)
+}
+
+/** Filtered noise sweep for the round transition whoosh. */
+function noiseWhoosh(now: number, duration: number, level: number): void {
+  const audio = context
+  const output = master
+  if (!audio || !output) return
+
+  const source = audio.createBufferSource()
+  source.buffer = whiteNoise(audio)
+  source.loop = true
+
+  const filter = audio.createBiquadFilter()
+  filter.type = 'bandpass'
+  filter.Q.value = 1.1
+  filter.frequency.setValueAtTime(280, now)
+  filter.frequency.exponentialRampToValueAtTime(2600, now + duration * 0.7)
+  filter.frequency.exponentialRampToValueAtTime(620, now + duration)
+
+  const envelope = audio.createGain()
+  envelope.gain.setValueAtTime(0.0001, now)
+  envelope.gain.exponentialRampToValueAtTime(level, now + duration * 0.35)
+  envelope.gain.exponentialRampToValueAtTime(0.0001, now + duration)
+
+  source.connect(filter)
+  filter.connect(envelope)
+  envelope.connect(output)
+  source.start(now)
+  source.stop(now + duration + 0.05)
+}
+
+function achievementChime(now: number): void {
+  notes([784, 1047, 1319], now, 0.07, { type: 'triangle', gain: 0.06, duration: 0.32 })
+  notes([1047, 1319], now + 0.16, 0.001, { type: 'sine', gain: 0.035, duration: 0.7 })
+}
+
+export function playSound(name: SoundName, variant = 0): void {
   if (muted) return
   const audio = ensureAudio()
   if (!audio) return
@@ -239,10 +311,13 @@ export function playSound(name: SoundName): void {
     case 'round':
       notes([523, 784], now, 0.08, { type: 'triangle', gain: 0.055, duration: 0.18 })
       break
-    case 'pin':
-      tone({ freq: 880, slideTo: 1320, duration: 0.07, type: 'triangle', gain: 0.07 }, now)
-      tone({ freq: 1760, duration: 0.05, type: 'sine', gain: 0.03, delay: 0.03 }, now)
+    case 'pin': {
+      const step = Math.min(10, Math.max(0, variant))
+      const base = 660 * Math.pow(2, step / 12)
+      tone({ freq: base, slideTo: base * 1.5, duration: 0.08, type: 'triangle', gain: 0.07 }, now)
+      tone({ freq: base * 2, duration: 0.05, type: 'sine', gain: 0.03, delay: 0.03 }, now)
       break
+    }
     case 'hint':
       notes([659, 880, 1319], now, 0.065, { type: 'triangle', gain: 0.055, duration: 0.22 })
       break
@@ -323,6 +398,49 @@ export function playSound(name: SoundName): void {
         gain: 0.05,
         duration: 0.9,
       })
+      break
+    case 'achievement':
+      achievementChime(now)
+      break
+    case 'combo': {
+      const step = Math.min(8, Math.max(0, variant))
+      const base = 523 * Math.pow(2, step / 12)
+      notes([base, base * 1.25, base * 1.5, base * 2], now, 0.06, {
+        type: 'triangle',
+        gain: 0.06,
+        duration: 0.24,
+      })
+      tone({ freq: base * 2, duration: 0.3, type: 'sine', gain: 0.025, delay: 0.12 }, now)
+      break
+    }
+    case 'comboBreak':
+      notes([392, 311, 233], now, 0.09, { type: 'triangle', gain: 0.06, duration: 0.26 })
+      tone({ freq: 110, slideTo: 70, duration: 0.35, type: 'sine', gain: 0.05, delay: 0.12 }, now)
+      break
+    case 'shutter':
+      noisePop(now, 0.05, 2600, 0.045)
+      noisePop(now + 0.055, 0.035, 1700, 0.06)
+      tone({ freq: 180, duration: 0.05, type: 'square', gain: 0.025, delay: 0.02 }, now)
+      break
+    case 'whoosh':
+      noiseWhoosh(now, 0.34, 0.06)
+      break
+    case 'firework':
+      noisePop(now, 0.05, 900 + Math.random() * 1600, 0.13)
+      tone({ freq: 95, slideTo: 55, duration: 0.24, type: 'sine', gain: 0.045 }, now)
+      noisePop(now + 0.12, 0.025, 2200 + Math.random() * 1400, 0.07)
+      break
+    case 'easter':
+      notes([659, 880, 1175, 1568, 2093], now, 0.055, {
+        type: 'triangle',
+        gain: 0.055,
+        duration: 0.3,
+      })
+      tone({ freq: 2637, duration: 0.5, type: 'sine', gain: 0.02, delay: 0.24 }, now)
+      break
+    case 'stamp':
+      noisePop(now, 0.06, 700, 0.08)
+      tone({ freq: 130, slideTo: 60, duration: 0.22, type: 'square', gain: 0.06 }, now)
       break
     case 'error':
       tone({ freq: 220, slideTo: 150, duration: 0.16, type: 'square', gain: 0.04 }, now)
