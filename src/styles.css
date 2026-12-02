@@ -211,6 +211,13 @@ input {
   display: flex;
 }
 
+.audio-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
 .audio-popover {
   position: absolute;
   top: calc(100% + 8px);
@@ -2809,6 +2816,95 @@ input {
   }
   to {
     height: 0;
+  }
+}
+
+/* ---------- 67 easter egg ---------- */
+
+.app.sixty-seven-shake {
+  animation: sixty-seven-shake 0.52s cubic-bezier(0.36, 0.07, 0.19, 0.97) 4;
+}
+
+.sixty-seven {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3vw;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sixty-seven-hand {
+  display: block;
+  font-size: clamp(130px, 36vw, 460px);
+  line-height: 0.8;
+  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.55));
+  animation: sixty-seven-bob 0.42s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.sixty-seven-left {
+  animation-delay: -0.42s;
+}
+
+.sixty-seven-right .sixty-seven-palm {
+  display: block;
+  transform: scaleX(-1);
+}
+
+@keyframes sixty-seven-bob {
+  from {
+    transform: translateY(14%) rotate(-9deg);
+  }
+  to {
+    transform: translateY(-16%) rotate(7deg);
+  }
+}
+
+@keyframes sixty-seven-shake {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  10% {
+    transform: translate(-16px, 10px) rotate(-1.4deg);
+  }
+  20% {
+    transform: translate(18px, -12px) rotate(1.6deg);
+  }
+  30% {
+    transform: translate(-20px, -8px) rotate(-1.8deg);
+  }
+  40% {
+    transform: translate(16px, 14px) rotate(1.2deg);
+  }
+  50% {
+    transform: translate(-14px, 12px) rotate(-1deg);
+  }
+  60% {
+    transform: translate(20px, -10px) rotate(1.7deg);
+  }
+  70% {
+    transform: translate(-18px, -14px) rotate(-1.5deg);
+  }
+  80% {
+    transform: translate(14px, 10px) rotate(1.1deg);
+  }
+  90% {
+    transform: translate(-10px, -6px) rotate(-0.8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app.sixty-seven-shake {
+    animation: none;
+  }
+
+  .sixty-seven-hand {
+    animation: none;
   }
 }
 

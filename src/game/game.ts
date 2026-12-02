@@ -32,6 +32,7 @@ import {
 } from '../ui/effects'
 import { getVolume, isMuted, playSound, setVolume } from '../ui/sound'
 import { isMusicEnabled, setMusicEnabled } from '../ui/music'
+import { triggerSixtySeven } from '../ui/sixtySeven'
 import { msUntilNextPuzzle, puzzleNumber, singaporeDate } from './date'
 import { buildShareText, shareResults } from './share'
 import { averageScore, gameTotalDistribution, hasAttemptedDate, loadStats, markAttemptedDate, recordGame } from './stats'
@@ -63,6 +64,8 @@ export class Game {
   private lastRoundScore: number | null = null
   private achievementsEligible = false
   private firstAttempt = false
+  private sixtySevenFired = false
+  private sixTapAt = 0
   private inGame = false
   private allowUnload = false
   private skipConfirmTimer: number | null = null
@@ -74,6 +77,29 @@ export class Game {
     this.root = root
     window.addEventListener('resize', this.handleResize)
     window.addEventListener('beforeunload', this.handleBeforeUnload)
+    document.addEventListener('keydown', this.handleSecretKeys)
+  }
+
+  // Press 6 then 7 within a second and a half for the 67 easter egg.
+  private readonly handleSecretKeys = (event: KeyboardEvent): void => {
+    if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return
+    const target = event.target as HTMLElement | null
+    if (
+      target &&
+      (target.tagName === 'INPUT' ||
+        target.tagName === 'TEXTAREA' ||
+        target.isContentEditable)
+    ) {
+      return
+    }
+    if (event.key === '6') {
+      this.sixTapAt = performance.now()
+      return
+    }
+    if (event.key === '7' && performance.now() - this.sixTapAt < 1500) {
+      this.sixTapAt = 0
+      triggerSixtySeven()
+    }
   }
 
   // Starting a run spends the day's attempt, so leaving mid-game needs a
@@ -486,6 +512,12 @@ export class Game {
     this.announce('Easter egg found.')
   }
 
+  private fireSixtySeven(): void {
+    if (this.sixtySevenFired) return
+    this.sixtySevenFired = true
+    triggerSixtySeven()
+  }
+
   private renderMenu(): void {
     this.setPlayingLayout(false)
     this.inGame = false
@@ -699,6 +731,7 @@ export class Game {
     this.maxCombo = 0
     this.previousCombo = 0
     this.lastRoundScore = null
+    this.sixtySevenFired = false
     this.photosRevealed.clear()
     void this.startRound()
   }
@@ -1100,6 +1133,7 @@ export class Game {
     const totalEl = document.getElementById('hud-total-value')
     animateOdometer(totalEl, this.totalScore)
     pulse(document.getElementById('hud-total'), 'score-pop')
+    if (this.totalScore === 67) this.fireSixtySeven()
 
     this.previousCombo = this.combo
     if (!skipped && score >= 70) this.combo += 1
@@ -1469,6 +1503,7 @@ export class Game {
     this.setText('hud-round', `${CONFIG.totalRounds} / ${CONFIG.totalRounds}`)
     this.setText('hud-total-value', String(this.totalScore))
     this.setText('hud-total-max', `/${maxTotal}`)
+    if (this.totalScore === 67) this.fireSixtySeven()
     this.announce(`Game complete. Final score ${this.totalScore} out of ${maxTotal}.`)
 
     animateOdometer(document.querySelector<HTMLElement>('.final-score-value'), this.totalScore, 1100)
