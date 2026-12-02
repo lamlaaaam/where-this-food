@@ -357,6 +357,13 @@ input {
   font-size: 19px;
 }
 
+.hud-total-max {
+  margin-left: 1px;
+  color: rgba(255, 210, 122, 0.55);
+  font-size: 12px;
+  font-weight: 700;
+}
+
 .screen {
   flex: 1;
   display: flex;
@@ -2931,6 +2938,10 @@ input {
   .hud-item-round .hud-value,
   .hud-item-total .hud-value {
     font-size: 15px;
+  }
+
+  .hud-total-max {
+    font-size: 10px;
   }
 
   .hud-label {

@@ -313,7 +313,7 @@ export class Game {
           </div>
           <div class="hud hud-core">
             <div class="hud-item hud-item-round"><span class="hud-label">Round</span><span class="hud-value" id="hud-round">—</span></div>
-            <div class="hud-item hud-item-total"><span class="hud-label">Total</span><span class="hud-value" id="hud-total">—</span></div>
+            <div class="hud-item hud-item-total"><span class="hud-label">Total</span><span class="hud-value" id="hud-total"><span id="hud-total-value">—</span><span class="hud-total-max" id="hud-total-max"></span></span></div>
           </div>
           <div class="hud-actions">
             <button class="hud-stats-btn" id="open-achievements" type="button" aria-label="Open achievements" title="Achievements">
@@ -654,7 +654,10 @@ export class Game {
     `
 
     this.setText('hud-round', '—')
-    this.setText('hud-total', '—')
+    this.setText('hud-total-value', '—')
+    this.setText('hud-total-max', '')
+    const totalValue = document.getElementById('hud-total-value')
+    if (totalValue) delete totalValue.dataset.value
 
     document.getElementById('start-game')?.addEventListener('click', () => this.startGame())
     document.getElementById('menu-achievements')?.addEventListener('click', () => this.showAchievementsModal())
@@ -1094,9 +1097,9 @@ export class Game {
     document.getElementById('map-prompt')?.remove()
 
     this.totalScore += score
-    const totalEl = document.getElementById('hud-total')
+    const totalEl = document.getElementById('hud-total-value')
     animateOdometer(totalEl, this.totalScore)
-    pulse(totalEl, 'score-pop')
+    pulse(document.getElementById('hud-total'), 'score-pop')
 
     this.previousCombo = this.combo
     if (!skipped && score >= 70) this.combo += 1
@@ -1663,8 +1666,10 @@ export class Game {
   }
 
   private updateHud(): void {
-    this.setText('hud-round', `${Math.min(this.roundIndex + 1, CONFIG.totalRounds)} / ${CONFIG.totalRounds}`)
-    this.setText('hud-total', String(this.totalScore))
+    const round = Math.min(this.roundIndex + 1, CONFIG.totalRounds)
+    this.setText('hud-round', `${round} / ${CONFIG.totalRounds}`)
+    this.setText('hud-total-value', String(this.totalScore))
+    this.setText('hud-total-max', `/${round * CONFIG.maxRoundScore}`)
   }
 
   private hintsUsed(): number {
