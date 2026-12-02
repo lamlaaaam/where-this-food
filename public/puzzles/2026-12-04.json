@@ -1,0 +1,287 @@
+{
+  "source": "daily",
+  "date": "2026-12-04",
+  "seed": "2026-12-04",
+  "places": [
+    {
+      "placeId": "ChIJE2Y7_vQX2jERTsd_wDXfQz8",
+      "name": "Food Master @ 19 Serangoon North",
+      "address": "19 Serangoon North Ave 5, #02-01, Singapore 554913",
+      "location": {
+        "lat": 1.3756232,
+        "lng": 103.8719971
+      },
+      "rating": 4,
+      "userRatingsTotal": 133,
+      "countryCode": "SG",
+      "types": [
+        "food_court",
+        "restaurant",
+        "point_of_interest",
+        "food",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-04-01-01.jpg",
+        "photos/2026-12-04-01-02.jpg",
+        "photos/2026-12-04-01-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "RAY",
+          "rating": 4,
+          "text": "Fish & Chips not nice (Not Recommend). Burger is hard to eat. Chicken Cutlet Portion is big but too oily. Overall still acceptable.",
+          "relativeTime": "6 years ago"
+        },
+        {
+          "author": "skypigana Pee",
+          "rating": 3,
+          "text": "This food court has quite a few flies, which is a little unpleasant. The coffee could be improved, especially since it costs $1.40 a cup. The Korean food is pretty good and reasonably priced, but the rice was too mushy and not tasty. The beef and saba, however, were delicious and came in generous portions — so much that I couldn’t finish it. 😆",
+          "relativeTime": "a year ago"
+        },
+        {
+          "author": "Chuming SG",
+          "rating": 5,
+          "text": "At this location, Food More is a large food court which is operated by F M Food Court Pte Ltd, a food business owned by Sheng Siong. This food court shares the same 2-storey building as Sheng Siong Supermarket. It is located at 2nd floor while the supermarket is at 1st floor. Do note that it does not operates 24 hours. There are 14 stalls which serve Chinese, Malay, Indian and Western food. My favourite is the Malay stall which cooks super fragrant and delicious spicy dishes especially curry. Usually, there is wide spread of healthy vegetables and sinfully oily meat.",
+          "relativeTime": "6 years ago"
+        },
+        {
+          "author": "Vincent (The Cow)",
+          "rating": 4,
+          "text": "Its a Food Master Food Court above Sheng Siong.\n\nThere is pretty decent china food here, along with Bak Kut Teh, and budget friendly Malay food stall.\n\nMalay nasi goreng + lontong vege + fried egg and ikan bilis = $3 as of 2022.",
+          "relativeTime": "4 years ago"
+        },
+        {
+          "author": "Andrew Thia",
+          "rating": 2,
+          "text": "Very bad attitude from Songyang Caifan store. And he also doesnt speak up. Portion given also ridiculous for meat ordered. Photo as reference",
+          "relativeTime": "a year ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJw4tLzbUe2jERvRFvI6krOhY",
+      "name": "Greenwood Fish Market | Seafood Restaurant & Market in Sentosa",
+      "address": "31 Ocean Way, #01 - 04 / 05, Singapore 098375",
+      "location": {
+        "lat": 1.2477209,
+        "lng": 103.8419157
+      },
+      "rating": 4.2,
+      "userRatingsTotal": 2911,
+      "countryCode": "SG",
+      "types": [
+        "seafood_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-04-02-01.jpg",
+        "photos/2026-12-04-02-02.jpg",
+        "photos/2026-12-04-02-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "YuniQue Yuni",
+          "rating": 5,
+          "text": "Had such a lovely lunch date at Greenwood Fish Market at Quayside Isle! ❤️ Sometimes, it’s nice to slow down, enjoy good food and soak in the beautiful waterfront views.\n\nWe enjoyed their 4-course Executive Set Lunch, with a choice of Asian or Western dishes. There was a good variety, so there’s something for everyone depending on what you’re craving.\n\nA few highlights from our meal:\n✨ Homemade Lobster Bisque\n✨ Chargrilled Norwegian Salmon\n✨ Salmon Mentaiko Don\n✨ Apple Crumble with vanilla ice cream\n\nThe Homemade Lobster Bisque was a lovely start, and I especially enjoyed having both Asian and Western flavours to choose from. The Apple Crumble with vanilla ice cream was a sweet ending to our lunch.\n\nWhat I loved most was the relaxed waterfront setting. It made the whole lunch feel like a little getaway from the usual routine.\n\nA lovely spot for a lunch date, family meal or simply a leisurely afternoon in Sentosa. Would definitely love to come back! 🤍",
+          "relativeTime": "a week ago"
+        },
+        {
+          "author": "Kwan Yuen Tam",
+          "rating": 5,
+          "text": "Ordered the oysters, lobster bisque and chargrilled lobster and was served by Kumar. He was attentive and recommended the chargrill instead of the thermidor which I came for, noting that the cheese might be too much. The chargrilled Boston lobster was fresh and flavourful, and it was a good choice. Lobster bisque was rich, and oysters were fresh, so I ordered 3 more later on. Overall, the quality of the food was great, and the ambience was great too as I was seated outdoors near to the yacht club. I had to wait slightly longer for the bill to come, but nonetheless it was a good experience 👍🏻",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Pui Ling Lee",
+          "rating": 5,
+          "text": "We had such a wonderful dining experience! Mr Madhu gave an excellent introduction to the restaurant and explained the concept behind each station, making the meal feel like a fun food tour rather than just a regular dinner.\n\nWe enjoyed moving from one station to another, discovering different dishes and watching the chefs prepare the food along the way. One of the highlights was the fresh oysters being shucked right in front of our seats—so fresh, interactive, and enjoyable!\n\nMr Madhu was friendly, knowledgeable, and passionate in his explanations, which made the whole experience even more memorable. A great combination of delicious food, fresh ingredients, and an engaging dining experience. Highly recommended!",
+          "relativeTime": "3 months ago"
+        },
+        {
+          "author": "Seppo Ihalainen",
+          "rating": 5,
+          "text": "A wonderful new waterfront dining experience in Sentosa for me. Greenwood Fish Market is a high-end seafood restaurant with an impressive selection of oysters from around the world.\n\nThe black pepper crab was perhaps the best I have ever eaten—and I make a point of ordering it whenever I am in Singapore. The sauce was slightly on the sweet side, but absolutely delicious. Professional service, a relaxed atmosphere and a beautiful waterfront setting made the whole experience memorable.\n\nDefinitely a place to visit again.",
+          "relativeTime": "3 months ago"
+        },
+        {
+          "author": "Kathy Foong",
+          "rating": 5,
+          "text": "Had a wonderful dinner at Greenwood Fish Market! The ambience was delightful, and the food was fantastic across the board—from the super fresh, delicious oysters and flavor-packed beef tortilla chips to a fantastic apple crumble to wrap up the meal. A special shoutout to Ivy, Kumar, Madhu, and Keethi for their exceptional and attentive service. They truly made our evening complete!",
+          "relativeTime": "2 months ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJhZvnVmEb2jER___urlQJzxY",
+      "name": "Craftsmen Coffee (Jelita Mall)",
+      "address": "293 Holland Rd, #02-04, Singapore 278628",
+      "location": {
+        "lat": 1.3175385,
+        "lng": 103.78589919999999
+      },
+      "rating": 4.3,
+      "userRatingsTotal": 182,
+      "countryCode": "SG",
+      "types": [
+        "cafe",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-04-03-01.jpg",
+        "photos/2026-12-04-03-02.jpg",
+        "photos/2026-12-04-03-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Loki",
+          "rating": 3,
+          "text": "Craftsmen Coffee at Jelita Mall has a pleasant and modern cafe environment with a comfortable seating layout that makes it a nice place to sit and relax. The iced matcha drink I eventually got was also enjoyable and nicely presented. The staff members were polite throughout the visit\n\nHowever, the ordering experience was quite frustrating. It took more than 15 minutes for the team to figure out whether they could prepare an iced matcha drink, which felt surprisingly long for a relatively straightforward order. On top of that, the drink ended up costing more than $10, which felt rather expensive for what it was",
+          "relativeTime": "6 months ago"
+        },
+        {
+          "author": "sarafour",
+          "rating": 3,
+          "text": "Food and drinks were good although a bit on the pricier side. Service was good as well.\nI have more problems with possible hygiene issues. I was here earlier this week and saw a cockroach / insect almost immediately after ordering my food and drinks, and multiple ants crawling on the table as well. And when I went to get water, to my horror, I saw ants crawling in the cup. To say the least, I was disappointed as I held craftsmen coffee to a higher standard and lost my appetite. Please take the necessary arrangements to fix this.",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "Abraham",
+          "rating": 4,
+          "text": "Nice ambience and overall a very nice and chill atmosphere. Good variety and nice looking pastries in the shelf especially the cakes. We stopped for some takeaway coffee and the prices are generally pricey. My latte was unfortunately over steamed and the milk tasted burnt which ruined the coffee. Other than that, service was generally pleasant.",
+          "relativeTime": "10 months ago"
+        },
+        {
+          "author": "Goh Eugene",
+          "rating": 5,
+          "text": "Great food and drinks ! I ordered an almond croissant and a hot chocolate. Both taste very good, sweetness is just about right for both croissant and chocolate with a good balance of milk spread over the drink. Chocolate has rich texture, deep cocoa flavor, and cozy warmth too. Service is great, the staff are very friendly and the manager is very interactive which makes the overall visit very homecoming. Do support the branch for this exceptional service quality ! Keep up the great team work !",
+          "relativeTime": "3 months ago"
+        },
+        {
+          "author": "Ayden Lin",
+          "rating": 5,
+          "text": "personally got served by dawn at kraftsman jelita mall and the service was top tier, absolutely exceptional. when i arrived, she informed me very nicely n in a friendly manner that last order was in 5min so we could quickly order b4 kitchen closes. she also shared some of the items best sellers! especially the new chicken wings ive nvr tried before! the service n food is top tier and ill definitely come back!\nty dawn for ur help today ❤️",
+          "relativeTime": "3 months ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJgXr8YkQ92jERjV2HMmRpw2g",
+      "name": "Pizza Hut",
+      "address": "614 Tampines North Drive 1, #01-10, Tampines GreenView, Singapore 520614",
+      "location": {
+        "lat": 1.3653555,
+        "lng": 103.9368976
+      },
+      "rating": 4.6,
+      "userRatingsTotal": 611,
+      "countryCode": "SG",
+      "types": [
+        "pizza_restaurant",
+        "meal_delivery",
+        "food_delivery",
+        "restaurant",
+        "point_of_interest",
+        "food",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-04-04-01.jpg",
+        "photos/2026-12-04-04-02.jpg",
+        "photos/2026-12-04-04-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Rashidah Lim",
+          "rating": 3,
+          "text": "Im very disappointed with my Pizza Hut delivery order today. I ordered two regular pizzas, and both arrived looking burnt. Instead of the gooey, cheesy pizza I was expecting, the cheese was dry and hard, making the pizza difficult to chew.\n\nTo make matters worse, the pizzas weren't even cut properly and looked very poorly prepared. Overall, the presentation and quality were far below expectations.\n\nI tried calling the outlet to resolve the issue, but the line was constantly busy for almost an hour, so I couldn't even speak to anyone.\n\nThis was a very disappointing experience, and I hope Pizza Hut improves its quality control and customer service.",
+          "relativeTime": "5 months ago"
+        },
+        {
+          "author": "Brandon Yeow",
+          "rating": 5,
+          "text": "The problem listed in the text below has been resolved in full, but I will keep it here for context. I am amazed by the incredibly swift response from the team despite the indirect channel of Google reviews.  Within 3 days, they were ready to fully compensate my order, no charge and no fuss. The representative, Tam, was warm, friendly and apologetic on behalf of the company. It is with great pleasure that I got the opportunity to settle this with her amicably. The process was easy to follow and posed no inconvenience to me. Thank you very much for making this experience a great one! The first impression of the quality of service that I noticed certainly came from somewhere good 😉\n\n======================================\nOrdered a takeout from this outlet from the app. Let's start with the good - I'm extremely satisfied with the service of this outlet (and, unrelated, the Foodpanda driver) who offered their most gracious apologies for the 40 minute delay, though concrete compensation is unknown at this time (for those interested in that). Pizzas were well cut and really easy to peel off, perhaps an improvement from one of the reviews below. I must commend this outlet for being responsive and receptive to feedback.\n\nHowever, by the time the pizzas arrived, all the ingredients, specifically on the very beefy one, kinda clumped into a sad, flat paste on their always-satisfactory sourdough crust. There was no longer any texture or bite to it. Honestly, close my eyes and I wouldn't even know the meat was there. Also, their sidewinders (I would assume it's a new side, haven't seen that prior to this order) are just potato wedges, which would have been alright if the portion wasn't utterly sad (see photo, that was before any piece was removed). I can't help but be disappointed at the petite mass of soggy, though pretty well-seasoned, potatoes.\n\nIt's with a heavy heart that I have to leave this semi scathing review on the shoulders of what has struck me as an impressive customer service crew. Even though I've never met them in person, I'm confident their ability will leave a positive impression if I am to visit. I hope the next experience, if there is to be one, will be better.",
+          "relativeTime": "6 months ago"
+        },
+        {
+          "author": "Rayner Lim",
+          "rating": 4,
+          "text": "My rating: 3.5-4/5\nJust there to try the durian pizza\n\nI always find pizza hut to be too much bread, but the durian cheesy pizza was very good, a nice combo of sweet and savoury (durian could have caramelised more)",
+          "relativeTime": "3 months ago"
+        },
+        {
+          "author": "General Twilight",
+          "rating": 5,
+          "text": "Very good service by manager Kevin. There are many dine in tables here, and they serve the pizza in a box. It has good air condition as I felt quite cool despite visiting the outlet in the afternoon. It is a small outlet and you can see the staff here doing your pizza in real time. Though they mostly do deliveries from what I heard. Not much footfall here. Overall, a good pizza place in tampanies.",
+          "relativeTime": "a year ago"
+        },
+        {
+          "author": "Rochelle Padua",
+          "rating": 5,
+          "text": "My husband and I had a wonderful lunch at Pizza Hut Tampines GreenView today. A special thank you to Haikal for his excellent customer service. He was very friendly, patient, and helpful. He took the time to help us sign up for the membership, and thanks to him, we even received a free pizza!\n\nHis warm attitude and willingness to help made our dining experience even more enjoyable. Thank you, Haikal, for going the extra mile. We’ll definitely be back!",
+          "relativeTime": "4 months ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJGynR720F2jERSrPweA-IZ1A",
+      "name": "Pearl's Court",
+      "address": "20 Pioneer Cres, Singapore 628555",
+      "location": {
+        "lat": 1.312625,
+        "lng": 103.6949157
+      },
+      "rating": 3.9,
+      "userRatingsTotal": 146,
+      "countryCode": "SG",
+      "types": [
+        "restaurant",
+        "point_of_interest",
+        "food",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-04-05-01.jpg",
+        "photos/2026-12-04-05-02.jpg",
+        "photos/2026-12-04-05-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Ong Xiang王翔",
+          "rating": 5,
+          "text": "The only food court in this region in walking distance. Lots of choices available. M1 signal is very poor inside.",
+          "relativeTime": "7 years ago"
+        },
+        {
+          "author": "Neo Chuan Cheng",
+          "rating": 3,
+          "text": "Crowded during lunch time so hard to find a seat. Food options is limited as some stalls are vacant. Food is okay and price is not expensive.",
+          "relativeTime": "a year ago"
+        },
+        {
+          "author": "Weiyea Lim",
+          "rating": 4,
+          "text": "Love the \"salad\" fruit abalone yusheng, something out of the traditional type. Highly recommended\n\nThe pork is too tough.\nThe prawn paste chicken is not bad.\nThe fish is not fresh.\nTofu is not bad.\nFried rice is good.\n\nOverall, food us not oily, have wok qi.\nDefinitely, will try again.",
+          "relativeTime": "7 years ago"
+        },
+        {
+          "author": "RAGHU SUBRAMANI",
+          "rating": 5,
+          "text": "Very nice place. Specially \" Om Shanthi Indian Food \" . Very cheap and Best. I can guarantee for their idly is no -1 in Singapore . Mutton briyani really good.  If you want to eat south Indian good quality  home food better go to Om Shanthi....",
+          "relativeTime": "7 years ago"
+        },
+        {
+          "author": "Jeff C",
+          "rating": 3,
+          "text": "Tze char stall price not expensive but quite nice, opens till any 7+pm.. has chicken rice, Indian food n western food at night.. busy lunch time , has a new Malay food stall now..",
+          "relativeTime": "9 years ago"
+        }
+      ]
+    }
+  ]
+}
