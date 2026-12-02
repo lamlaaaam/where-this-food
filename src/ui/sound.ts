@@ -1,7 +1,9 @@
 /**
- * Tiny synthesised sound engine. No audio assets are downloaded: every effect is
- * built from oscillators so the whole thing stays a few kilobytes.
+ * Tiny synthesised sound engine. Every effect is built from oscillators so the
+ * whole thing stays a few kilobytes; the only sample is the 67 easter egg.
  */
+
+import sixSevenAudioUrl from '../../assets/audio/SIX_SEVEN.mp3'
 
 export type SoundName =
   | 'click'
@@ -34,6 +36,10 @@ let context: AudioContext | null = null
 let master: GainNode | null = null
 let muted = readMuted()
 let volume = readVolume()
+
+let sixSevenBuffer: AudioBuffer | null = null
+let sixSevenLoad: Promise<AudioBuffer | null> | null = null
+let sixSevenSource: AudioBufferSourceNode | null = null
 
 function readMuted(): boolean {
   try {
@@ -511,4 +517,51 @@ export function playRisingTone(durationMs = 750): void {
 
   sweep(240, 720, 'triangle', 1)
   sweep(360, 1080, 'sine', 0.35)
+}
+
+/**
+ * The 67 easter egg uses a recorded yell. It is routed through the same master
+ * gain as the synth effects so the volume slider and mute button still apply.
+ * The buffer is decoded once and reused on later triggers.
+ */
+export function yellSixSeven(): void {
+  if (muted) return
+  const audio = ensureAudio()
+  const output = master
+  if (!audio || !output) return
+
+  void audio.resume()
+
+  const play = (buffer: AudioBuffer): void => {
+    if (muted) return
+    sixSevenSource?.stop()
+    const source = audio.createBufferSource()
+    source.buffer = buffer
+    source.connect(output)
+    source.start()
+    source.onended = () => {
+      if (sixSevenSource === source) sixSevenSource = null
+    }
+    sixSevenSource = source
+  }
+
+  if (sixSevenBuffer) {
+    play(sixSevenBuffer)
+    return
+  }
+
+  if (!sixSevenLoad) {
+    sixSevenLoad = fetch(sixSevenAudioUrl)
+      .then((response) => response.arrayBuffer())
+      .then((data) => audio.decodeAudioData(data))
+      .then((buffer) => {
+        sixSevenBuffer = buffer
+        return buffer
+      })
+      .catch(() => null)
+  }
+
+  void sixSevenLoad.then((buffer) => {
+    if (buffer) play(buffer)
+  })
 }
