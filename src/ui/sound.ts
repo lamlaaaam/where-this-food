@@ -539,7 +539,7 @@ export function yellSixSeven(onEnd?: () => void): void {
     const source = audio.createBufferSource()
     source.buffer = buffer
     const trim = audio.createGain()
-    trim.gain.value = 0.6
+    trim.gain.value = 0.3
     source.connect(trim)
     trim.connect(output)
     source.onended = () => {
