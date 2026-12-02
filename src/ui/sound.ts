@@ -521,10 +521,11 @@ export function playRisingTone(durationMs = 750): void {
 
 /**
  * The 67 easter egg uses a recorded yell. It is routed through the same master
- * gain as the synth effects so the volume slider and mute button still apply.
- * The buffer is decoded once and reused on later triggers.
+ * gain as the synth effects so the volume slider and mute button still apply,
+ * with an extra trim because the sample is mastered loud. The buffer is decoded
+ * once and reused on later triggers.
  */
-export function yellSixSeven(): void {
+export function yellSixSeven(onEnd?: () => void): void {
   if (muted) return
   const audio = ensureAudio()
   const output = master
@@ -537,11 +538,15 @@ export function yellSixSeven(): void {
     sixSevenSource?.stop()
     const source = audio.createBufferSource()
     source.buffer = buffer
-    source.connect(output)
-    source.start()
+    const trim = audio.createGain()
+    trim.gain.value = 0.6
+    source.connect(trim)
+    trim.connect(output)
     source.onended = () => {
       if (sixSevenSource === source) sixSevenSource = null
+      onEnd?.()
     }
+    source.start()
     sixSevenSource = source
   }
 
