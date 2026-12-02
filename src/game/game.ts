@@ -34,7 +34,7 @@ import { getVolume, isMuted, playSound, setVolume } from '../ui/sound'
 import { isMusicEnabled, setMusicEnabled } from '../ui/music'
 import { msUntilNextPuzzle, puzzleNumber, singaporeDate } from './date'
 import { buildShareText, shareResults } from './share'
-import { averageScore, gameTotalDistribution, hasPlayedDate, loadStats, recordGame } from './stats'
+import { averageScore, gameTotalDistribution, hasAttemptedDate, loadStats, markAttemptedDate, recordGame } from './stats'
 import { ACHIEVEMENTS, announceAchievements, loadUnlocked } from './achievements'
 
 export class Game {
@@ -62,7 +62,9 @@ export class Game {
   private previousCombo = 0
   private lastRoundScore: number | null = null
   private achievementsEligible = false
+  private firstAttempt = false
   private inGame = false
+  private allowUnload = false
   private skipConfirmTimer: number | null = null
   private countdownTimer: number | null = null
   private reloading = false
@@ -71,6 +73,15 @@ export class Game {
   constructor(root: HTMLElement) {
     this.root = root
     window.addEventListener('resize', this.handleResize)
+    window.addEventListener('beforeunload', this.handleBeforeUnload)
+  }
+
+  // Starting a run spends the day's attempt, so leaving mid-game needs a
+  // confirmation. Browsers show their own wording; we can only opt in.
+  private readonly handleBeforeUnload = (event: BeforeUnloadEvent): void => {
+    if (!this.inGame || this.allowUnload) return
+    event.preventDefault()
+    event.returnValue = ''
   }
 
   async boot(): Promise<void> {
@@ -452,6 +463,7 @@ export class Game {
   private reloadForNewPuzzle(): void {
     if (this.reloading) return
     this.reloading = true
+    this.allowUnload = true
     if (this.countdownTimer !== null) {
       window.clearInterval(this.countdownTimer)
       this.countdownTimer = null
@@ -479,7 +491,7 @@ export class Game {
     this.inGame = false
     this.setHomeVisible(false)
     const screen = this.screen()
-    const played = hasPlayedDate(this.puzzleDate)
+    const attempted = hasAttemptedDate(this.puzzleDate)
     screen.innerHTML = `
       <section class="menu">
         <div class="menu-glow"></div>
@@ -632,12 +644,11 @@ export class Game {
             </li>
           </ul>
           <div class="menu-actions">
-            <button class="btn primary large" id="start-game" type="button">${played ? 'Play again' : 'Start game'} <span>→</span></button>
+            <button class="btn primary large" id="start-game" type="button">${attempted ? 'Play again' : 'Start game'} <span>→</span></button>
             <button class="btn ghost" id="menu-achievements" type="button">Achievements</button>
             <button class="btn ghost" id="menu-stats" type="button">Stats</button>
           </div>
-          <p class="menu-footer">🕛 New puzzle at midnight SGT · Same five spots for everyone</p>
-          ${played ? '<p class="fineprint played-note">You already played today. Replay is fine, but only your first finish counts for stats and achievements.</p>' : ''}
+          ${attempted ? '<p class="fineprint played-note">You already used today\'s attempt. Replays are just for fun — only your first attempt counts for stats and achievements.</p>' : ''}
         </div>
       </section>
     `
@@ -652,7 +663,6 @@ export class Game {
 
   private async startGame(): Promise<void> {
     playSound('start')
-    this.inGame = true
     this.setHomeVisible(true)
     if (!this.apiKey) {
       this.renderKeyProblem()
@@ -661,8 +671,11 @@ export class Game {
 
     await this.ensurePuzzleForToday()
 
-    // Achievements only count on the first completed run of each daily puzzle.
-    this.achievementsEligible = !hasPlayedDate(this.puzzleDate)
+    // Capture eligibility before spending the attempt. Only the player's first
+    // run of the day can earn stats and achievements; refreshing to farm hints
+    // or restarting after a quit will not reset that.
+    this.firstAttempt = !hasAttemptedDate(this.puzzleDate)
+    this.achievementsEligible = this.firstAttempt
 
     try {
       await loadGoogleMaps(this.apiKey)
@@ -672,6 +685,9 @@ export class Game {
       )
       return
     }
+
+    this.inGame = true
+    markAttemptedDate(this.puzzleDate)
 
     this.roundIndex = 0
     this.totalScore = 0
@@ -1392,7 +1408,11 @@ export class Game {
     this.setHomeVisible(true)
     const screen = this.screen()
     const maxTotal = CONFIG.totalRounds * CONFIG.maxRoundScore
-    const stats = recordGame(this.puzzleDate, this.totalScore)
+    // Replays still show the running stats, but only the first attempt of the
+    // day is recorded.
+    const stats = this.firstAttempt
+      ? recordGame(this.puzzleDate, this.totalScore)
+      : loadStats()
     const message =
       this.totalScore >= 450
         ? 'Hawker legend. You know this island by heart, can.'

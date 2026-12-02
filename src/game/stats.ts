@@ -12,6 +12,7 @@ export interface GameStats {
 
 const STATS_KEY = 'wtf-stats-v1'
 const PLAYED_KEY = 'wtf-played-v1'
+const ATTEMPT_KEY = 'wtf-attempts-v1'
 
 function emptyStats(): GameStats {
   return {
@@ -68,31 +69,46 @@ function saveStats(stats: GameStats): void {
   }
 }
 
-export function hasPlayedDate(date: string): boolean {
+function readDates(key: string): string[] {
   try {
-    const raw = localStorage.getItem(PLAYED_KEY)
-    if (!raw) return false
+    const raw = localStorage.getItem(key)
+    if (!raw) return []
     const parsed = JSON.parse(raw) as unknown
-    return Array.isArray(parsed) && parsed.includes(date)
+    return Array.isArray(parsed)
+      ? parsed.filter((d): d is string => typeof d === 'string')
+      : []
   } catch {
-    return false
+    return []
   }
 }
 
-function markPlayedDate(date: string): void {
+function addDate(key: string, date: string): void {
   try {
-    const raw = localStorage.getItem(PLAYED_KEY)
-    const parsed = raw ? (JSON.parse(raw) as unknown) : []
-    const dates = Array.isArray(parsed)
-      ? parsed.filter((d): d is string => typeof d === 'string')
-      : []
+    const dates = readDates(key)
     if (!dates.includes(date)) dates.push(date)
     dates.sort()
     while (dates.length > 120) dates.shift()
-    localStorage.setItem(PLAYED_KEY, JSON.stringify(dates))
+    localStorage.setItem(key, JSON.stringify(dates))
   } catch {
     // ignore storage failures
   }
+}
+
+export function hasPlayedDate(date: string): boolean {
+  return readDates(PLAYED_KEY).includes(date)
+}
+
+/** A day is attempted as soon as a run starts, even if it is never finished. */
+export function hasAttemptedDate(date: string): boolean {
+  return hasPlayedDate(date) || readDates(ATTEMPT_KEY).includes(date)
+}
+
+export function markAttemptedDate(date: string): void {
+  addDate(ATTEMPT_KEY, date)
+}
+
+function markPlayedDate(date: string): void {
+  addDate(PLAYED_KEY, date)
 }
 
 export function recordGame(date: string, totalScore: number): GameStats {
