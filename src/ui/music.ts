@@ -13,6 +13,9 @@ const BAR = BEAT * 4
 const EIGHTH = BEAT / 2
 const LOOKAHEAD_MS = 250
 const SCHEDULE_AHEAD = 1.4
+// The synth voices are deliberately soft; lift the music bus so the loop is
+// clearly audible under the sound effects without touching the master slider.
+const MUSIC_LEVEL = 1.35
 
 interface Bar {
   pad: number[]
@@ -87,7 +90,7 @@ export function setMusicEnabled(value: boolean): void {
 
   const ctx = ensureAudioContext()
   if (ctx && bus) {
-    const target = value && !document.hidden ? 1 : 0
+    const target = value && !document.hidden ? MUSIC_LEVEL : 0
     bus.gain.cancelScheduledValues(ctx.currentTime)
     bus.gain.setTargetAtTime(target, ctx.currentTime, 0.25)
   }
@@ -127,7 +130,7 @@ export function startMusic(): void {
   document.addEventListener('visibilitychange', () => {
     const ctx = ensureAudioContext()
     if (ctx && bus) {
-      const target = enabled && !document.hidden ? 1 : 0
+      const target = enabled && !document.hidden ? MUSIC_LEVEL : 0
       bus.gain.cancelScheduledValues(ctx.currentTime)
       bus.gain.setTargetAtTime(target, ctx.currentTime, 0.2)
     }
@@ -168,7 +171,7 @@ function buildBus(ctx: AudioContext): void {
   if (!master) return
 
   bus = ctx.createGain()
-  const target = enabled && !document.hidden ? 1 : 0
+  const target = enabled && !document.hidden ? MUSIC_LEVEL : 0
   bus.gain.setValueAtTime(0.0001, ctx.currentTime)
   bus.gain.exponentialRampToValueAtTime(Math.max(0.0001, target), ctx.currentTime + (target ? 3 : 0.05))
   bus.connect(master)

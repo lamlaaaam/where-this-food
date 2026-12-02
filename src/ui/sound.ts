@@ -54,9 +54,9 @@ function readVolume(): number {
   }
 }
 
-/** Master level, with a little headroom so effects never clip. */
+/** Master level. The extra gain makes the quiet synth voices audible on phones. */
 function masterLevel(): number {
-  return (muted ? 0 : volume) * 0.9
+  return (muted ? 0 : volume) * 1.4
 }
 
 export function getVolume(): number {
