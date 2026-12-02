@@ -512,8 +512,8 @@ export class Game {
     this.announce('Easter egg found.')
   }
 
-  private fireSixtySeven(): void {
-    if (this.sixtySevenFired) return
+  private fireSixtySeven(force = false): void {
+    if (this.sixtySevenFired && !force) return
     this.sixtySevenFired = true
     triggerSixtySeven()
   }
@@ -1503,7 +1503,7 @@ export class Game {
     this.setText('hud-round', `${CONFIG.totalRounds} / ${CONFIG.totalRounds}`)
     this.setText('hud-total-value', String(this.totalScore))
     this.setText('hud-total-max', `/${maxTotal}`)
-    if (this.totalScore === 67) this.fireSixtySeven()
+    if (this.totalScore === 67) this.fireSixtySeven(true)
     this.announce(`Game complete. Final score ${this.totalScore} out of ${maxTotal}.`)
 
     animateOdometer(document.querySelector<HTMLElement>('.final-score-value'), this.totalScore, 1100)
