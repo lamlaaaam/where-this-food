@@ -5,6 +5,13 @@ export interface DroneModel {
   update(dt: number, speed: number): void
 }
 
+const ROTOR_OFFSET = 1.18
+const ROTOR_BLADE_LENGTH = 1.15
+/** Rotor tip-to-tip width of the unscaled model, in model units. */
+const MODEL_SPAN = (ROTOR_OFFSET + ROTOR_BLADE_LENGTH / 2) * 2
+/** Real-world rotor tip-to-tip width, in metres. */
+export const DRONE_WINGSPAN = 1
+
 /**
  * A low-poly quadcopter built from primitives: body, four arms with spinning
  * props, a forward camera gimbal, navigation LEDs and landing skids. The root
@@ -14,6 +21,8 @@ export interface DroneModel {
 export function createDrone(): DroneModel {
   const group = new THREE.Group()
   const visual = new THREE.Group()
+  // Build the model at a readable size, then shrink it to a real 1 m span.
+  visual.scale.setScalar(DRONE_WINGSPAN / MODEL_SPAN)
   group.add(visual)
 
   const bodyMat = new THREE.MeshStandardMaterial({
@@ -76,13 +85,19 @@ export function createDrone(): DroneModel {
         new THREE.CylinderGeometry(0.13, 0.15, 0.24, 12),
         bodyMat,
       )
-      motor.position.set(sx * 1.18, 0.14, sz * 1.18)
+      motor.position.set(sx * ROTOR_OFFSET, 0.14, sz * ROTOR_OFFSET)
       visual.add(motor)
 
       const rotor = new THREE.Group()
-      rotor.position.set(sx * 1.18, 0.3, sz * 1.18)
-      const bladeA = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.02, 0.09), rotorMat)
-      const bladeB = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.02, 1.15), rotorMat)
+      rotor.position.set(sx * ROTOR_OFFSET, 0.3, sz * ROTOR_OFFSET)
+      const bladeA = new THREE.Mesh(
+        new THREE.BoxGeometry(ROTOR_BLADE_LENGTH, 0.02, 0.09),
+        rotorMat,
+      )
+      const bladeB = new THREE.Mesh(
+        new THREE.BoxGeometry(0.09, 0.02, ROTOR_BLADE_LENGTH),
+        rotorMat,
+      )
       rotor.add(bladeA, bladeB)
       visual.add(rotor)
       rotors.push(rotor)

@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
-import { createDrone } from './drone'
+import { createDrone, DRONE_WINGSPAN } from './drone'
 import { DroneFlight, MIN_ALTITUDE, type FlightKeys } from './flight'
 import { createBuildingCollider, type BuildingCollider } from './collision'
 import { setDroneHum, startDroneHum, stopDroneHum } from '../ui/sound'
@@ -17,8 +17,8 @@ const M_PER_DEG_LAT = 110540
 const M_PER_DEG_LNG = 111320 * Math.cos((ORIGIN.lat * Math.PI) / 180)
 const DRONE_SCREEN_OFFSET = 0.165
 const FPV_SCREEN_OFFSET = 0.08
-const DRONE_CLEARANCE = 2.4
-const DRONE_RADIUS = 2
+const DRONE_CLEARANCE = 0.35
+const DRONE_RADIUS = DRONE_WINGSPAN / 2 + 0.05
 const SHAKE_MS = 340
 
 const OVERLAY_HTML = `
@@ -235,11 +235,10 @@ export function startDroneSim(onClose?: () => void): void {
     0.1,
     200,
   )
-  camera.position.set(0, 3.4, 20)
-  camera.lookAt(0, 2.6, 0)
+  camera.position.set(0, 1.62, 9.5)
+  camera.lookAt(0, 1.24, 0)
 
   const drone = createDrone()
-  drone.group.scale.setScalar(1.7)
   scene.add(drone.group)
 
   const hemisphere = new THREE.HemisphereLight(0xbfd8ff, 0x1a2230, 1.7)
