@@ -1902,7 +1902,6 @@ input {
 .modal-actions .btn {
   flex: 1 1 140px;
 }
-.stats-mini { margin-top: 4px; color: var(--muted); font-size: 12px; }
 
 .modal-head {
   display: flex;
@@ -2835,18 +2834,23 @@ input {
 @media (max-width: 760px) {
   /* Two compact rows: brand and actions on top, then all four counters. */
   .topbar {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
     gap: 6px 8px;
     padding: 8px 10px;
     padding-top: calc(8px + env(safe-area-inset-top, 0px));
   }
 
   .brand {
-    order: 1;
+    grid-row: 1;
+    grid-column: 1;
   }
 
   .hud-actions {
-    order: 2;
+    grid-row: 1;
+    grid-column: 2 / -1;
+    justify-self: end;
   }
 
   .hud-meta,
@@ -2856,7 +2860,7 @@ input {
 
   .hud-meta .hud-item,
   .hud-core .hud-item {
-    order: 3;
+    grid-row: 2;
     flex: 1 1 0;
     min-width: 0;
   }

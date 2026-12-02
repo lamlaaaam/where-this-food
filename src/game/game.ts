@@ -1462,14 +1462,13 @@ export class Game {
           </div>
           ${this.journeyMap()}
           <p class="fineprint">Come back tomorrow for a new puzzle.</p>
-          <p class="fineprint">Replays are fine, but only your first finish counts for stats and achievements.</p>
-          <p class="fineprint stats-mini">Streak: ${stats.currentStreak} · Avg: ${averageScore(stats)} · Best: ${stats.bestScore}</p>
         </div>
       </section>
     `
 
     this.setText('hud-round', `${CONFIG.totalRounds} / ${CONFIG.totalRounds}`)
-    this.setText('hud-total', String(this.totalScore))
+    this.setText('hud-total-value', String(this.totalScore))
+    this.setText('hud-total-max', `/${maxTotal}`)
     this.announce(`Game complete. Final score ${this.totalScore} out of ${maxTotal}.`)
 
     animateOdometer(document.querySelector<HTMLElement>('.final-score-value'), this.totalScore, 1100)
