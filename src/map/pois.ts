@@ -1,8 +1,8 @@
 import { CONFIG } from '../config'
 import { formatDistance, haversineMeters } from '../data/geo'
 import type { Guess, PlaceData } from '../types'
-import { escapeHtml } from '../ui/utils'
 import { playRisingTone } from '../ui/sound'
+import { DARK_MAP_STYLE, DIMMED_MAP_STYLE } from './style'
 
 interface MapInteractionCallbacks {
   onGuessChange: (
@@ -98,11 +98,8 @@ export class MapInteraction {
   private guessMarker: google.maps.Marker | null = null
   private lockedMarker: google.maps.Marker | null = null
   private answerMarker: google.maps.Marker | null = null
-  private answerInfo: google.maps.InfoWindow | null = null
   private answerLine: google.maps.Polyline | null = null
   private distanceLabel: google.maps.OverlayView | null = null
-  private journeyLine: google.maps.Polyline | null = null
-  private journey: google.maps.LatLngLiteral[] = []
   private revealFrame = 0
   private bounceTimer = 0
   private enabled = false
@@ -145,73 +142,20 @@ export class MapInteraction {
     this.map.setZoom(11.2)
   }
 
-  /** Removes the dotted route drawn between previous answers. */
-  clearJourney(): void {
-    this.journey = []
-    this.journeyLine?.setMap(null)
-    this.journeyLine = null
-  }
-
-  /** Adds the just-revealed answer to the dotted "journey" trail. */
-  addJourneyPoint(point: google.maps.LatLngLiteral): void {
-    this.journey.push({ lat: point.lat, lng: point.lng })
-    this.renderJourney()
-  }
-
-  private renderJourney(): void {
-    this.journeyLine?.setMap(null)
-    this.journeyLine = null
-    if (this.journey.length < 2) return
-
-    this.journeyLine = new google.maps.Polyline({
-      map: this.map,
-      path: this.journey,
-      strokeOpacity: 0,
-      strokeWeight: 2,
-      zIndex: 1,
-      icons: [
-        {
-          icon: {
-            path: google.maps.SymbolPath.CIRCLE,
-            scale: 2.5,
-            fillColor: '#2dd4bf',
-            fillOpacity: 0.8,
-            strokeColor: '#0b0f14',
-            strokeWeight: 1,
-          },
-          offset: '0',
-          repeat: '18px',
-        },
-      ],
-    })
-  }
-
   revealAnswer(place: PlaceData): void {
     this.clearReveal()
+    this.map.setOptions({ styles: DIMMED_MAP_STYLE })
 
     const answerPosition = new google.maps.LatLng(place.location.lat, place.location.lng)
     const lockedPosition = this.lockedMarker?.getPosition() ?? null
 
-    const answerMarker = new google.maps.Marker({
+    this.answerMarker = new google.maps.Marker({
       map: this.map,
       position: answerPosition,
       title: place.name,
       zIndex: 20,
       icon: answerIcon(),
     })
-    this.answerMarker = answerMarker
-
-    const info = new google.maps.InfoWindow({
-      content: `<div class="map-info"><strong>${escapeHtml(place.name)}</strong><span>${escapeHtml(
-        place.address,
-      )}</span></div>`,
-      disableAutoPan: true,
-    })
-    this.answerInfo = info
-    const openInfo = (): void => {
-      if (this.answerMarker !== answerMarker) return
-      info.open({ map: this.map, anchor: answerMarker })
-    }
 
     // GeoGuessr-style dotted line between the locked pin and the answer. The
     // line starts at the player's pin and stretches towards the answer while a
@@ -259,7 +203,6 @@ export class MapInteraction {
         if (this.answerLine !== line) return
         this.distanceLabel = createDistanceLabel(labelText, midpoint)
         this.distanceLabel.setMap(this.map)
-        openInfo()
       }
 
       if (revealMs === 0) {
@@ -286,8 +229,6 @@ export class MapInteraction {
         }
         this.revealFrame = requestAnimationFrame(step)
       }
-    } else {
-      openInfo()
     }
 
     // Frame the answer together with the locked pin so nothing is hidden. On
@@ -369,8 +310,7 @@ export class MapInteraction {
     this.distanceLabel = null
     this.answerMarker?.setMap(null)
     this.answerMarker = null
-    this.answerInfo?.close()
-    this.answerInfo = null
+    this.map.setOptions({ styles: DARK_MAP_STYLE })
   }
 
   private handleMapClick(event: google.maps.MapMouseEvent): void {

@@ -69,3 +69,13 @@ export const DARK_MAP_STYLE: google.maps.MapTypeStyle[] = [
     stylers: [{ color: '#4f7d80' }],
   },
 ]
+
+/**
+ * Same map, pushed darker for the answer reveal so the pins, dotted line and
+ * distance label are the brightest things on screen. Global lightness and
+ * saturation stylers apply on top of every feature above.
+ */
+export const DIMMED_MAP_STYLE: google.maps.MapTypeStyle[] = [
+  ...DARK_MAP_STYLE,
+  { stylers: [{ lightness: -34 }, { saturation: -18 }] },
+]

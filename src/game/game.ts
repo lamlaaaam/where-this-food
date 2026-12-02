@@ -679,7 +679,6 @@ export class Game {
     this.previousCombo = 0
     this.lastRoundScore = null
     this.photosRevealed.clear()
-    this.interaction?.clearJourney()
     void this.startRound()
   }
 
@@ -1096,7 +1095,6 @@ export class Game {
       bestDistanceMeters: breakdown?.best.distanceMeters ?? null,
       location: { ...place.location },
     })
-    this.interaction?.addJourneyPoint(place.location)
     this.lastRoundScore = skipped ? null : score
 
     const earned: string[] = []
