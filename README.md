@@ -1,8 +1,4 @@
-# Where This Food (WTF)
-
-[![Where This Food — guess Singapore's food places from their reviews](assets/banner.png)](https://lamlaaaam.github.io/where-this-food/)
-
-[▶ Play the live game](https://lamlaaaam.github.io/where-this-food/)
+[![Where This Food — guess Singapore's food places from their reviews](assets/banner.png)](https://lamlaaaam.github.io/where-this-food/)  
 
 A daily browser game: guess Singapore food places from their Google reviews.  
 Developed with my best friend - DeepSeek V4.1 Flash, $0 spent :)
