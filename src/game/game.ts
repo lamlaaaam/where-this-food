@@ -296,37 +296,39 @@ export class Game {
             <span class="brand-mark">WTF</span>
             <span class="brand-text">Where This Food?<small>Singapore edition</small></span>
           </div>
-          <div class="hud">
-            <div class="hud-item hud-item-countdown"><span class="hud-label">Next puzzle</span><span class="hud-value" id="hud-countdown">--:--:--</span></div>
+          <div class="hud hud-meta">
             <div class="hud-item"><span class="hud-label">Puzzle</span><span class="hud-value" id="hud-puzzle">#${puzzleNumber(singaporeDate())}</span></div>
-            <div class="hud-item"><span class="hud-label">Round</span><span class="hud-value" id="hud-round">—</span></div>
-            <div class="hud-item"><span class="hud-label">Total</span><span class="hud-value" id="hud-total">—</span></div>
-            <div class="hud-actions">
-              <button class="hud-stats-btn" id="open-achievements" type="button" aria-label="Open achievements" title="Achievements">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 6h2a2 2 0 0 1 0 4h-2"/><path d="M7 6H5a2 2 0 0 0 0 4h2"/></svg>
+            <div class="hud-item hud-item-countdown"><span class="hud-label">Next puzzle</span><span class="hud-value" id="hud-countdown">--:--:--</span></div>
+          </div>
+          <div class="hud hud-core">
+            <div class="hud-item hud-item-round"><span class="hud-label">Round</span><span class="hud-value" id="hud-round">—</span></div>
+            <div class="hud-item hud-item-total"><span class="hud-label">Total</span><span class="hud-value" id="hud-total">—</span></div>
+          </div>
+          <div class="hud-actions">
+            <button class="hud-stats-btn" id="open-achievements" type="button" aria-label="Open achievements" title="Achievements">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 6h2a2 2 0 0 1 0 4h-2"/><path d="M7 6H5a2 2 0 0 0 0 4h2"/></svg>
+            </button>
+            <button class="hud-stats-btn" id="open-stats" type="button" aria-label="Open stats" title="Stats">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20v-11"/></svg>
+            </button>
+            <div class="audio-control">
+              <button class="hud-stats-btn" id="audio-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Audio settings" title="Audio">
+                <span class="audio-icon">${soundIcon(isMuted())}</span>
               </button>
-              <button class="hud-stats-btn" id="open-stats" type="button" aria-label="Open stats" title="Stats">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20v-11"/></svg>
-              </button>
-              <div class="audio-control">
-                <button class="hud-stats-btn" id="audio-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Audio settings" title="Audio">
-                  <span class="audio-icon">${soundIcon(isMuted())}</span>
-                </button>
-                <div class="audio-popover" id="audio-popover" role="dialog" aria-label="Audio settings" hidden>
-                  <label class="audio-row">
-                    <span>Volume</span>
-                    <input id="volume-slider" type="range" min="0" max="100" step="1" value="${Math.round(getVolume() * 100)}" aria-label="Volume">
-                  </label>
-                  <label class="audio-row audio-switch">
-                    <span>Music</span>
-                    <input id="music-toggle" type="checkbox" ${isMusicEnabled() ? 'checked' : ''}>
-                  </label>
-                </div>
+              <div class="audio-popover" id="audio-popover" role="dialog" aria-label="Audio settings" hidden>
+                <label class="audio-row">
+                  <span>Volume</span>
+                  <input id="volume-slider" type="range" min="0" max="100" step="1" value="${Math.round(getVolume() * 100)}" aria-label="Volume">
+                </label>
+                <label class="audio-row audio-switch">
+                  <span>Music</span>
+                  <input id="music-toggle" type="checkbox" ${isMusicEnabled() ? 'checked' : ''}>
+                </label>
               </div>
-              <button class="hud-stats-btn hud-home" id="open-menu" type="button" aria-label="Main menu" title="Main menu" hidden>
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
-              </button>
             </div>
+            <button class="hud-stats-btn hud-home" id="open-menu" type="button" aria-label="Main menu" title="Main menu" hidden>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+            </button>
           </div>
         </header>
         <div class="puzzle-warning" id="puzzle-warning" hidden>
@@ -1199,10 +1201,6 @@ export class Game {
           </p>
           <p class="result-address">${escapeHtml(place.address)}</p>
           <a class="result-map-link" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>
-          <div class="result-meta">
-            <span>Round ${this.roundIndex + 1} of ${CONFIG.totalRounds}</span>
-            <span>Total <strong>${this.totalScore}</strong></span>
-          </div>
           ${breakdown
         ? `
                 <div class="breakdown">

@@ -89,7 +89,6 @@ input {
   z-index: 30;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 16px;
   padding: 12px 20px;
   padding-top: calc(12px + env(safe-area-inset-top, 0px));
@@ -164,6 +163,19 @@ input {
   gap: 6px;
 }
 
+/* Next puzzle and Puzzle stay beside the brand; Round and Total sit dead
+   centre so the live score is always easy to find. */
+.hud-meta {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.hud-core {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
 .hud-stats-btn {
   display: inline-grid;
   place-items: center;
@@ -190,6 +202,8 @@ input {
   display: flex;
   align-items: stretch;
   gap: 6px;
+  flex: 0 0 auto;
+  margin-left: auto;
 }
 
 .audio-control {
@@ -303,6 +317,44 @@ input {
 
 .hud-item.accent .hud-value {
   color: var(--gold);
+}
+
+/* Round and Total are the two numbers players track mid-game, so give them
+   their own warm, raised treatment instead of blending into the other chips. */
+.hud-item-round,
+.hud-item-total {
+  min-width: 100px;
+  padding-right: 16px;
+  padding-left: 16px;
+  border-color: rgba(243, 183, 66, 0.42);
+  background:
+    linear-gradient(160deg, rgba(243, 183, 66, 0.16), rgba(232, 39, 46, 0.06)),
+    var(--panel);
+  box-shadow:
+    0 0 0 1px rgba(243, 183, 66, 0.08),
+    0 8px 22px rgba(0, 0, 0, 0.24);
+}
+
+.hud-item-round .hud-label,
+.hud-item-total .hud-label {
+  color: rgba(255, 210, 122, 0.78);
+}
+
+.hud-item-round .hud-value {
+  color: var(--gold);
+  font-size: 19px;
+}
+
+.hud-item-total {
+  border-color: rgba(232, 39, 46, 0.48);
+  background:
+    linear-gradient(160deg, rgba(232, 39, 46, 0.24), rgba(243, 183, 66, 0.08)),
+    var(--panel);
+}
+
+.hud-item-total .hud-value {
+  color: #ffd27a;
+  font-size: 19px;
 }
 
 .screen {
@@ -1572,6 +1624,7 @@ input {
   margin: 0 0 4px;
   color: var(--muted-strong);
   font-size: 14px;
+  text-align: left;
 }
 
 .result-place strong {
@@ -1583,30 +1636,7 @@ input {
   color: var(--muted);
   font-size: 12px;
   line-height: 1.4;
-}
-
-.result-meta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin: 2px 0 16px;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.result-meta span + span::before {
-  content: '·';
-  margin-right: 10px;
-  color: var(--border-strong);
-}
-
-.result-meta strong {
-  color: var(--gold);
-  font-size: 13px;
+  text-align: left;
 }
 
 .breakdown {
@@ -1650,11 +1680,12 @@ input {
 }
 
 .result-map-link {
-  display: inline-block;
+  display: block;
   margin-bottom: 14px;
   color: var(--accent-2);
   font-size: 12px;
   font-weight: 600;
+  text-align: left;
   text-decoration: none;
 }
 .result-map-link:hover { text-decoration: underline; }
@@ -2778,6 +2809,10 @@ input {
 /* ---------- Responsive ---------- */
 
 @media (max-width: 980px) {
+  .brand-text {
+    display: none;
+  }
+
   .hud-item.accent {
     min-width: 104px;
   }
@@ -2791,6 +2826,39 @@ input {
 }
 
 @media (max-width: 760px) {
+  /* Two compact rows: brand and actions on top, then all four counters. */
+  .topbar {
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    padding: 8px 10px;
+    padding-top: calc(8px + env(safe-area-inset-top, 0px));
+  }
+
+  .brand {
+    order: 1;
+  }
+
+  .hud-actions {
+    order: 2;
+  }
+
+  .hud-meta,
+  .hud-core {
+    display: contents;
+  }
+
+  .hud-meta .hud-item,
+  .hud-core .hud-item {
+    order: 3;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .hud-core {
+    position: static;
+    transform: none;
+  }
+
   /* Map on top, clues below, so the map never collapses into a strip but the
      review list still gets the majority of the remaining height. */
   .play {
@@ -2829,19 +2897,8 @@ input {
 }
 
 @media (max-width: 640px) {
-  .topbar {
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 10px;
-  }
-
   .menu {
     padding: 24px 16px 40px;
-  }
-
-  .brand-text {
-    display: none;
   }
 
   .brand-mark {
@@ -2849,46 +2906,13 @@ input {
     font-size: 12px;
   }
 
-  .hud {
-    display: grid;
-    flex: 1;
-    width: auto;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
-    gap: 4px;
-  }
-
-  .hud-item:nth-child(1) {
-    grid-column: 1;
-    grid-row: 2;
-  }
-
-  .hud-item:nth-child(2) {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .hud-item:nth-child(3) {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .hud-item:nth-child(4) {
-    grid-column: 2;
-    grid-row: 2;
-  }
-
   .hud-actions {
-    grid-column: 3;
-    grid-row: 1 / span 2;
-    display: grid;
-    grid-template-columns: repeat(2, 44px);
-    grid-template-rows: repeat(2, minmax(44px, 1fr));
     gap: 4px;
   }
 
   .hud-actions .hud-stats-btn {
     width: 44px;
-    height: 100%;
+    height: 44px;
     min-height: 44px;
     border-radius: 10px;
   }
@@ -2902,6 +2926,11 @@ input {
 
   .hud-value {
     font-size: 13px;
+  }
+
+  .hud-item-round .hud-value,
+  .hud-item-total .hud-value {
+    font-size: 15px;
   }
 
   .hud-label {
@@ -3049,6 +3078,7 @@ input {
    not collapse into a thin strip. */
 @media (max-width: 980px) and (max-height: 520px) and (orientation: landscape) {
   .topbar {
+    flex-wrap: nowrap;
     gap: 6px;
     padding: 6px 10px;
   }
@@ -3063,18 +3093,26 @@ input {
     font-size: 11px;
   }
 
-  .hud {
-    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
-    gap: 3px;
+  /* Undo the stacked phone layout so the bar stays one row in landscape. */
+  .hud-meta,
+  .hud-core {
+    display: flex;
   }
 
-  .hud-item:nth-child(1),
-  .hud-item:nth-child(2),
-  .hud-item:nth-child(3),
-  .hud-item:nth-child(4),
-  .hud-actions {
-    grid-column: auto;
-    grid-row: auto;
+  .hud-core {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .hud-meta .hud-item,
+  .hud-core .hud-item {
+    order: 0;
+    flex: 0 0 auto;
+  }
+
+  .hud {
+    gap: 3px;
   }
 
   .hud-actions {
