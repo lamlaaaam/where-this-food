@@ -570,3 +570,59 @@ export function yellSixSeven(onEnd?: () => void): void {
     if (buffer) play(buffer)
   })
 }
+
+interface DroneHum {
+  osc: OscillatorNode
+  gain: GainNode
+}
+
+let droneHum: DroneHum | null = null
+
+/** Quiet rotor hum for the drone simulator, routed through the master bus. */
+export function startDroneHum(): void {
+  if (muted) return
+  const audio = ensureAudio()
+  const output = master
+  if (!audio || !output || droneHum) return
+  void audio.resume()
+
+  const gain = audio.createGain()
+  const now = audio.currentTime
+  gain.gain.setValueAtTime(0.0001, now)
+  gain.gain.exponentialRampToValueAtTime(0.05, now + 0.6)
+  gain.connect(output)
+
+  const osc = audio.createOscillator()
+  osc.type = 'sawtooth'
+  osc.frequency.value = 92
+
+  const filter = audio.createBiquadFilter()
+  filter.type = 'lowpass'
+  filter.frequency.value = 420
+  osc.connect(filter)
+  filter.connect(gain)
+  osc.start()
+
+  droneHum = { osc, gain }
+}
+
+export function setDroneHum(speed: number): void {
+  if (!droneHum) return
+  const now = droneHum.osc.context.currentTime
+  droneHum.osc.frequency.setTargetAtTime(
+    82 + Math.min(70, speed * 2.2),
+    now,
+    0.1,
+  )
+  droneHum.gain.gain.setTargetAtTime(muted ? 0.0001 : 0.05, now, 0.1)
+}
+
+export function stopDroneHum(): void {
+  if (!droneHum) return
+  const { osc, gain } = droneHum
+  droneHum = null
+  const now = osc.context.currentTime
+  gain.gain.cancelScheduledValues(now)
+  gain.gain.setTargetAtTime(0.0001, now, 0.08)
+  osc.stop(now + 0.5)
+}

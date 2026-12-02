@@ -1742,17 +1742,6 @@ input {
   pointer-events: none;
 }
 
-.summary-receipt {
-  margin: 0 0 18px;
-  padding-bottom: 12px;
-  border-bottom: 1px dashed rgba(243, 183, 66, 0.28);
-  color: var(--gold);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-}
-
 .final-score {
   margin: 0 0 8px;
   font-family: var(--font-display);
@@ -2159,23 +2148,6 @@ input {
   font-weight: 900;
   text-anchor: middle;
   dominant-baseline: central;
-}
-
-.summary-streak,
-.summary-combo {
-  display: inline-block;
-  margin: 0 4px 10px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.summary-combo {
-  background: rgba(250, 204, 21, 0.12);
-  color: #facc15;
 }
 
 /* ---------- Achievements ---------- */
@@ -3294,5 +3266,390 @@ input {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Drone simulator ---------- */
+
+.drone-sim {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  overflow: hidden;
+  background: #060b12;
+  animation: drone-in 0.35s ease both;
+}
+
+.drone-view {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.drone-view.is-shaking {
+  animation: drone-shake 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.drone-sim .drone-map {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  background: #0b1524;
+}
+
+.drone-map .maplibregl-canvas {
+  filter: brightness(0.68) saturate(0.58) contrast(1.14) hue-rotate(-12deg)
+    sepia(0.08);
+}
+
+.drone-map .maplibregl-ctrl-attrib,
+.drone-map .maplibregl-ctrl-logo {
+  display: none !important;
+}
+
+.drone-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  touch-action: none;
+}
+
+.drone-canvas.is-hidden {
+  display: none;
+}
+
+.drone-tint {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(4, 10, 20, 0.58) 0%,
+      rgba(8, 18, 34, 0.22) 30%,
+      rgba(130, 58, 26, 0.24) 70%,
+      rgba(4, 10, 20, 0.76) 100%
+    );
+  mix-blend-mode: multiply;
+}
+
+.drone-sun {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  z-index: 2;
+  width: 90vw;
+  height: 46vh;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 150, 70, 0.32),
+    rgba(255, 110, 50, 0.08) 45%,
+    transparent 72%
+  );
+  mix-blend-mode: screen;
+}
+
+.drone-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 45%, transparent 45%, rgba(0, 0, 0, 0.55) 100%),
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.35),
+      transparent 18%,
+      transparent 78%,
+      rgba(0, 0, 0, 0.5)
+    );
+}
+
+.drone-reticle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 4;
+  width: 44px;
+  height: 44px;
+  display: none;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.drone-reticle::before,
+.drone-reticle::after {
+  content: '';
+  position: absolute;
+  background: rgba(190, 235, 255, 0.8);
+  box-shadow: 0 0 8px rgba(80, 200, 255, 0.8);
+}
+
+.drone-reticle::before {
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  transform: translateX(-50%);
+}
+
+.drone-reticle::after {
+  top: 50%;
+  left: 0;
+  height: 1px;
+  width: 100%;
+  transform: translateY(-50%);
+}
+
+.drone-sim.is-fpv .drone-reticle {
+  display: block;
+}
+
+.drone-sim.is-fpv .drone-canvas {
+  display: none;
+}
+
+.drone-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(14px, 2.4vw, 30px);
+  pointer-events: none;
+  color: #eaf2fb;
+}
+
+.drone-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.drone-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.drone-title small {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: rgba(234, 242, 251, 0.55);
+}
+
+.drone-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #39ff88;
+  box-shadow: 0 0 12px #39ff88;
+  animation: drone-pulse 1.4s ease-in-out infinite;
+}
+
+.drone-exit {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(8, 14, 22, 0.55);
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.drone-exit:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.drone-exit kbd,
+.drone-controls kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.drone-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.drone-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  max-width: 62ch;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: rgba(234, 242, 251, 0.72);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.drone-controls span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.drone-readout {
+  display: flex;
+  gap: 18px;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  background: rgba(8, 14, 22, 0.55);
+  backdrop-filter: blur(8px);
+}
+
+.drone-readout div {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.drone-readout span {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: rgba(234, 242, 251, 0.5);
+}
+
+.drone-readout strong {
+  font-size: 22px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.drone-readout em {
+  font-size: 10px;
+  font-style: normal;
+  color: rgba(234, 242, 251, 0.5);
+}
+
+.drone-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  z-index: 5;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(8, 14, 22, 0.72);
+  color: #eaf2fb;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 10px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+  backdrop-filter: blur(8px);
+}
+
+.drone-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@keyframes drone-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drone-shake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  12% {
+    transform: translate3d(-10px, 5px, 0) scale(1.02) rotate(-0.35deg);
+  }
+  24% {
+    transform: translate3d(9px, -6px, 0) scale(1.02) rotate(0.4deg);
+  }
+  36% {
+    transform: translate3d(-7px, 4px, 0) scale(1.02) rotate(-0.28deg);
+  }
+  48% {
+    transform: translate3d(6px, -3px, 0) scale(1.02) rotate(0.22deg);
+  }
+  60% {
+    transform: translate3d(-4px, 2px, 0) scale(1.01) rotate(-0.14deg);
+  }
+  72% {
+    transform: translate3d(3px, -2px, 0) scale(1.01) rotate(0.09deg);
+  }
+  86% {
+    transform: translate3d(-1px, 1px, 0) scale(1.005);
+  }
+}
+
+@keyframes drone-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (max-width: 640px) {
+  .drone-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .drone-controls {
+    font-size: 10px;
+  }
+
+  .drone-readout {
+    align-self: flex-end;
+  }
+
+  .drone-title small {
+    display: none;
   }
 }

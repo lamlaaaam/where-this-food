@@ -33,6 +33,7 @@ import {
 import { getVolume, isMuted, playSound, setVolume } from '../ui/sound'
 import { isMusicEnabled, setMusicEnabled } from '../ui/music'
 import { triggerSixtySeven } from '../ui/sixtySeven'
+import { startShakeDetector } from '../ui/shake'
 import { msUntilNextPuzzle, puzzleNumber, singaporeDate } from './date'
 import { buildShareText, shareResults } from './share'
 import { averageScore, gameTotalDistribution, hasAttemptedDate, loadStats, markAttemptedDate, recordGame } from './stats'
@@ -59,13 +60,15 @@ export class Game {
   private roundOver = false
   private loading = false
   private combo = 0
-  private maxCombo = 0
   private previousCombo = 0
   private lastRoundScore: number | null = null
   private achievementsEligible = false
   private firstAttempt = false
   private sixtySevenFired = false
   private sixTapAt = 0
+  private secretBuffer = ''
+  private secretAt = 0
+  private droneOpen = false
   private inGame = false
   private allowUnload = false
   private skipConfirmTimer: number | null = null
@@ -78,10 +81,14 @@ export class Game {
     window.addEventListener('resize', this.handleResize)
     window.addEventListener('beforeunload', this.handleBeforeUnload)
     document.addEventListener('keydown', this.handleSecretKeys)
+    startShakeDetector(() => {
+      if (!this.droneOpen) triggerSixtySeven()
+    })
   }
 
-  // Press 6 then 7 within a second and a half for the 67 easter egg.
+  // Secret keys: "6" then "7" for the 67 egg, or type "drone" for the simulator.
   private readonly handleSecretKeys = (event: KeyboardEvent): void => {
+    if (this.droneOpen) return
     if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return
     const target = event.target as HTMLElement | null
     if (
@@ -99,7 +106,34 @@ export class Game {
     if (event.key === '7' && performance.now() - this.sixTapAt < 1500) {
       this.sixTapAt = 0
       triggerSixtySeven()
+      return
     }
+
+    if (event.key.length !== 1) return
+    const now = performance.now()
+    if (now - this.secretAt > 2000) this.secretBuffer = ''
+    this.secretAt = now
+    this.secretBuffer = (this.secretBuffer + event.key.toLowerCase()).slice(-8)
+    if (this.secretBuffer.endsWith('drone')) {
+      this.secretBuffer = ''
+      this.openDroneSim()
+    }
+  }
+
+  private openDroneSim(): void {
+    if (this.droneOpen) return
+    this.droneOpen = true
+    playSound('whoosh')
+    void import('../drone/droneSim')
+      .then(({ startDroneSim }) => {
+        startDroneSim(() => {
+          this.droneOpen = false
+        })
+      })
+      .catch(() => {
+        this.droneOpen = false
+        toast('Drone mode could not load.')
+      })
   }
 
   // Starting a run spends the day's attempt, so leaving mid-game needs a
@@ -728,7 +762,6 @@ export class Game {
     this.totalScore = 0
     this.roundScores = []
     this.combo = 0
-    this.maxCombo = 0
     this.previousCombo = 0
     this.lastRoundScore = null
     this.sixtySevenFired = false
@@ -1133,12 +1166,15 @@ export class Game {
     const totalEl = document.getElementById('hud-total-value')
     animateOdometer(totalEl, this.totalScore)
     pulse(document.getElementById('hud-total'), 'score-pop')
-    if (this.totalScore === 67) this.fireSixtySeven()
+    const answerDistanceKm =
+      breakdown === null
+        ? null
+        : Number((breakdown.best.distanceMeters / 1000).toFixed(1))
+    if (this.totalScore === 67 || answerDistanceKm === 6.7) this.fireSixtySeven()
 
     this.previousCombo = this.combo
     if (!skipped && score >= 70) this.combo += 1
     else this.combo = 0
-    this.maxCombo = Math.max(this.maxCombo, this.combo)
     this.updateComboChip()
 
     this.roundScores.push({
@@ -1462,15 +1498,9 @@ export class Game {
     screen.innerHTML = `
       <section class="summary">
         <div class="summary-card">
-          <p class="summary-receipt">WTF · Singapore · Daily makan report</p>
           <p class="eyebrow">Final score</p>
           <div class="final-score"><span class="final-score-value" data-value="0">0</span><span class="final-score-total">/${maxTotal}</span></div>
           <p class="summary-message">${escapeHtml(message)}</p>
-          ${stats.currentStreak >= 2
-        ? `<p class="summary-streak">🔥 ${stats.currentStreak}-day streak</p>`
-        : ''
-      }
-          ${this.maxCombo >= 2 ? `<p class="summary-combo">🔥 Best combo ×${this.maxCombo}</p>` : ''}
           <div class="summary-actions">
             <button class="btn primary large" id="summary-play-again" type="button">Play again</button>
             <button class="btn ghost" id="share-results" type="button">Share results</button>
