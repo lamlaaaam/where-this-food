@@ -22,7 +22,7 @@ const MAX_HORIZONTAL_SPEED = 44
 const MAX_VERTICAL_SPEED = 14
 export const MIN_ALTITUDE = 2.6
 const MAX_ALTITUDE = 500
-const BOUNDS = 1800
+export const BOUNDS = 1800
 const SPAWN = new THREE.Vector3(0, 150, 120)
 
 /**

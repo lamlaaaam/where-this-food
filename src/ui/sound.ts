@@ -626,3 +626,85 @@ export function stopDroneHum(): void {
   gain.gain.setTargetAtTime(0.0001, now, 0.08)
   osc.stop(now + 0.5)
 }
+
+export type SurfaceHumKind = 'dog' | 'boat'
+
+interface SurfaceHum {
+  kind: SurfaceHumKind
+  osc: OscillatorNode
+  osc2: OscillatorNode
+  gain: GainNode
+}
+
+let surfaceHum: SurfaceHum | null = null
+
+/** Servo whine for the robot dog, engine rumble for the boat. */
+export function startSurfaceHum(kind: SurfaceHumKind): void {
+  if (muted) return
+  const audio = ensureAudio()
+  const output = master
+  if (!audio || !output || surfaceHum) return
+  void audio.resume()
+
+  const gain = audio.createGain()
+  const now = audio.currentTime
+  gain.gain.setValueAtTime(0.0001, now)
+  gain.gain.exponentialRampToValueAtTime(
+    kind === 'dog' ? 0.022 : 0.06,
+    now + 0.5,
+  )
+  gain.connect(output)
+
+  const filter = audio.createBiquadFilter()
+  filter.type = kind === 'dog' ? 'bandpass' : 'lowpass'
+  filter.frequency.value = kind === 'dog' ? 760 : 240
+  filter.Q.value = kind === 'dog' ? 2.4 : 0.8
+  filter.connect(gain)
+
+  const osc = audio.createOscillator()
+  osc.type = 'sawtooth'
+  osc.frequency.value = kind === 'dog' ? 240 : 54
+  osc.connect(filter)
+  osc.start()
+
+  const osc2 = audio.createOscillator()
+  osc2.type = 'triangle'
+  osc2.frequency.value = kind === 'dog' ? 480 : 108
+  const mix = audio.createGain()
+  mix.gain.value = kind === 'dog' ? 0.38 : 0.55
+  osc2.connect(mix)
+  mix.connect(filter)
+  osc2.start()
+
+  surfaceHum = { kind, osc, osc2, gain }
+}
+
+export function setSurfaceHum(speed: number): void {
+  if (!surfaceHum) return
+  const { kind, osc, osc2, gain } = surfaceHum
+  const now = osc.context.currentTime
+  const norm = Math.min(1, Math.max(0, speed / (kind === 'dog' ? 8 : 14)))
+  if (kind === 'dog') {
+    osc.frequency.setTargetAtTime(236 + norm * 150, now, 0.12)
+    osc2.frequency.setTargetAtTime(472 + norm * 300, now, 0.12)
+  } else {
+    osc.frequency.setTargetAtTime(52 + norm * 26, now, 0.18)
+    osc2.frequency.setTargetAtTime(104 + norm * 52, now, 0.18)
+  }
+  gain.gain.setTargetAtTime(
+    muted ? 0.0001 : kind === 'dog' ? 0.022 : 0.06,
+    now,
+    0.12,
+  )
+}
+
+export function stopSurfaceHum(): void {
+  if (!surfaceHum) return
+  const { osc, osc2, gain } = surfaceHum
+  surfaceHum = null
+  const now = osc.context.currentTime
+  gain.gain.cancelScheduledValues(now)
+  gain.gain.setTargetAtTime(0.0001, now, 0.08)
+  osc.stop(now + 0.5)
+  osc2.stop(now + 0.5)
+}

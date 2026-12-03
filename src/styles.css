@@ -3469,6 +3469,40 @@ input {
   animation: drone-pulse 1.4s ease-in-out infinite;
 }
 
+.drone-sim.is-dog .drone-dot {
+  background: #ffb020;
+  box-shadow: 0 0 12px #ffb020;
+}
+
+.drone-sim.is-dog .drone-tint,
+.drone-sim.is-boat .drone-tint {
+  background: linear-gradient(
+    to bottom,
+    rgba(4, 10, 20, 0.22) 0%,
+    rgba(8, 18, 34, 0.02) 30%,
+    rgba(130, 58, 26, 0.08) 70%,
+    rgba(4, 10, 20, 0.38) 100%
+  );
+}
+
+.drone-sim.is-dog .drone-map,
+.drone-sim.is-boat .drone-map {
+  filter: brightness(1.18) saturate(1.05);
+}
+
+.drone-sim.is-dog .drone-readout strong {
+  color: #ffd08a;
+}
+
+.drone-sim.is-boat .drone-dot {
+  background: #39d0ff;
+  box-shadow: 0 0 12px #39d0ff;
+}
+
+.drone-sim.is-boat .drone-readout strong {
+  color: #9be8ff;
+}
+
 .drone-exit {
   pointer-events: auto;
   display: inline-flex;

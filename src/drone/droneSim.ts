@@ -3,12 +3,31 @@ import maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { createDrone, DRONE_WINGSPAN } from './drone'
 import { DroneFlight, MIN_ALTITUDE, type FlightKeys } from './flight'
-import { createBuildingCollider, type BuildingCollider } from './collision'
-import { setDroneHum, startDroneHum, stopDroneHum } from '../ui/sound'
+import { SurfaceVehicle } from './surface'
+import { createDog } from './dog'
+import { createBoat } from './boat'
+import {
+  createBuildingCollider,
+  createFeatureCollider,
+  createWaterCollider,
+  type BuildingCollider,
+  type WaterCollider,
+} from './collision'
+import {
+  setDroneHum,
+  setSurfaceHum,
+  startDroneHum,
+  startSurfaceHum,
+  stopDroneHum,
+  stopSurfaceHum,
+  type SurfaceHumKind,
+} from '../ui/sound'
+
+export type SimKind = 'drone' | 'dog' | 'boat'
 
 let active: (() => void) | null = null
 
-export function isDroneSimOpen(): boolean {
+export function isSimOpen(): boolean {
   return active !== null
 }
 
@@ -17,44 +36,126 @@ const M_PER_DEG_LAT = 110540
 const M_PER_DEG_LNG = 111320 * Math.cos((ORIGIN.lat * Math.PI) / 180)
 const DRONE_SCREEN_OFFSET = 0.165
 const FPV_SCREEN_OFFSET = 0.08
-const DRONE_CLEARANCE = 0.35
+const DRONE_CLEARANCE = 0.2
 const DRONE_RADIUS = DRONE_WINGSPAN / 2 + 0.05
+const DOG_HEIGHT = 0.6
+const MAP_COLLIDER_INTERVAL = 2000
 const SHAKE_MS = 340
 
-const OVERLAY_HTML = `
-  <div class="drone-view">
-    <div class="drone-map" id="drone-map"></div>
-    <canvas class="drone-canvas"></canvas>
-    <div class="drone-tint" aria-hidden="true"></div>
-    <div class="drone-sun" aria-hidden="true"></div>
-    <div class="drone-vignette" aria-hidden="true"></div>
-    <div class="drone-reticle" aria-hidden="true"></div>
-    <div class="drone-ui">
-      <div class="drone-top">
-        <div class="drone-title">
-          <span class="drone-dot" aria-hidden="true"></span>
-          <span>DRONE MODE</span>
-          <small>Marina Bay · Singapore · © OpenStreetMap / OpenFreeMap</small>
+interface Vehicle {
+  readonly position: THREE.Vector3
+  readonly velocity: THREE.Vector3
+  yaw: number
+  readonly speed: number
+  readonly altitude: number
+  update(dt: number, keys: FlightKeys): void
+  reset(): void
+}
+
+interface ModeConfig {
+  kind: SimKind
+  label: string
+  controls: string
+  readout: string
+  hint: string
+  /** Collision radius in metres, or 0 to skip footprint checks. */
+  radius: number
+  camera: {
+    position: [number, number, number]
+    look: [number, number, number]
+  }
+  chase: { pitch: number; zoom: number }
+  fpv: { pitch: number; zoomBoost: number }
+}
+
+const MODES: Record<SimKind, ModeConfig> = {
+  drone: {
+    kind: 'drone',
+    label: 'Drone',
+    controls: `
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> pitch / roll</span>
+      <span><kbd>Q</kbd><kbd>E</kbd> yaw</span>
+      <span><kbd>Space</kbd><kbd>Shift</kbd> altitude</span>
+      <span><kbd>R</kbd> reset</span>
+      <span><kbd>C</kbd> camera</span>
+    `,
+    readout: `
+      <div><span>ALT</span><strong id="sim-alt">--</strong><em>m</em></div>
+      <div><span>SPD</span><strong id="sim-spd">--</strong><em>km/h</em></div>
+    `,
+    hint: 'WASD to fly · Space/Shift for altitude · Esc to exit',
+    radius: DRONE_RADIUS,
+    camera: { position: [0, 1.62, 9.5], look: [0, 1.24, 0] },
+    chase: { pitch: 64, zoom: 16.8 },
+    fpv: { pitch: 80, zoomBoost: 0.35 },
+  },
+  dog: {
+    kind: 'dog',
+    label: 'Dog',
+    controls: `
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</span>
+      <span><kbd>Q</kbd><kbd>E</kbd> turn</span>
+      <span><kbd>R</kbd> reset</span>
+      <span><kbd>C</kbd> camera</span>
+    `,
+    readout: `
+      <div><span>SPD</span><strong id="sim-spd">--</strong><em>km/h</em></div>
+      <div><span>HDG</span><strong id="sim-hdg">--</strong><em>°</em></div>
+    `,
+    hint: 'WASD to walk · Q/E to turn · Esc to exit',
+    radius: 0.52,
+    camera: { position: [0, 2.05, 4.4], look: [0, 0.8, 0] },
+    chase: { pitch: 58, zoom: 18.2 },
+    fpv: { pitch: 77, zoomBoost: 0.55 },
+  },
+  boat: {
+    kind: 'boat',
+    label: 'Boat',
+    controls: `
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> throttle / drift</span>
+      <span><kbd>Q</kbd><kbd>E</kbd> steer</span>
+      <span><kbd>R</kbd> reset</span>
+      <span><kbd>C</kbd> camera</span>
+    `,
+    readout: `
+      <div><span>SPD</span><strong id="sim-spd">--</strong><em>km/h</em></div>
+      <div><span>HDG</span><strong id="sim-hdg">--</strong><em>°</em></div>
+    `,
+    hint: 'WASD to drive · Q/E to steer · Esc to exit',
+    radius: 2,
+    camera: { position: [0, 3.9, 10.4], look: [0, 1.15, 0] },
+    chase: { pitch: 62, zoom: 17.6 },
+    fpv: { pitch: 78, zoomBoost: 0.45 },
+  },
+}
+
+function overlayHtml(mode: ModeConfig): string {
+  return `
+    <div class="drone-view">
+      <div class="drone-map" id="drone-map"></div>
+      <canvas class="drone-canvas"></canvas>
+      <div class="drone-tint" aria-hidden="true"></div>
+      <div class="drone-sun" aria-hidden="true"></div>
+      <div class="drone-vignette" aria-hidden="true"></div>
+      <div class="drone-reticle" aria-hidden="true"></div>
+      <div class="drone-ui">
+        <div class="drone-top">
+          <div class="drone-title">
+            <span class="drone-dot" aria-hidden="true"></span>
+            <span>${mode.label}</span>
+            <small>Marina Bay · Singapore · © OpenStreetMap / OpenFreeMap</small>
+          </div>
+          <button class="drone-exit" id="drone-exit" type="button">Exit <kbd>Esc</kbd></button>
         </div>
-        <button class="drone-exit" id="drone-exit" type="button">Exit <kbd>Esc</kbd></button>
+        <div class="drone-bottom">
+          <div class="drone-controls">${mode.controls}</div>
+          <div class="drone-readout">${mode.readout}</div>
+        </div>
       </div>
-      <div class="drone-bottom">
-        <div class="drone-controls">
-          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> pitch / roll</span>
-          <span><kbd>Q</kbd><kbd>E</kbd> yaw</span>
-          <span><kbd>Space</kbd><kbd>Shift</kbd> altitude</span>
-          <span><kbd>R</kbd> reset</span>
-          <span><kbd>C</kbd> camera</span>
-        </div>
-        <div class="drone-readout">
-          <div><span>ALT</span><strong id="drone-alt">--</strong><em>m</em></div>
-          <div><span>SPD</span><strong id="drone-spd">--</strong><em>km/h</em></div>
-        </div>
-      </div>
+      <div class="drone-toast" id="drone-toast" role="status"></div>
     </div>
-    <div class="drone-toast" id="drone-toast" role="status"></div>
-  </div>
-`
+  `
+}
 
 function disposeScene(scene: THREE.Scene): void {
   scene.traverse((object) => {
@@ -80,17 +181,49 @@ function positionToLngLat(x: number, z: number): [number, number] {
   return [ORIGIN.lng + x / M_PER_DEG_LNG, ORIGIN.lat - z / M_PER_DEG_LAT]
 }
 
-/** Opens the full-screen drone simulator. Returns immediately; Esc closes it. */
-export function startDroneSim(onClose?: () => void): void {
+function createVehicle(kind: SimKind): Vehicle {
+  if (kind === 'drone') return new DroneFlight()
+  if (kind === 'dog') {
+    return new SurfaceVehicle({
+      spawn: { x: 95, y: 0, z: -60 },
+      maxSpeed: 8,
+      acceleration: 22,
+      drag: 2.8,
+      turnRate: 2.8,
+      lateralFactor: 0.55,
+    })
+  }
+  return new SurfaceVehicle({
+    spawn: { x: -100, y: 0, z: -260 },
+    maxSpeed: 14,
+    acceleration: 9,
+    drag: 0.65,
+    turnRate: 0.95,
+    lateralFactor: 0.35,
+  })
+}
+
+function createModel(kind: SimKind): {
+  group: THREE.Group
+  update(dt: number, speed: number): void
+} {
+  if (kind === 'drone') return createDrone()
+  if (kind === 'dog') return createDog()
+  return createBoat()
+}
+
+/** Opens the full-screen simulator for the requested vehicle. */
+export function startSim(kind: SimKind, onClose?: () => void): void {
   if (active) {
     onClose?.()
     return
   }
 
+  const mode = MODES[kind]
   const previousFocus = document.activeElement as HTMLElement | null
   const overlay = document.createElement('div')
-  overlay.className = 'drone-sim'
-  overlay.innerHTML = OVERLAY_HTML
+  overlay.className = `drone-sim is-${kind}`
+  overlay.innerHTML = overlayHtml(mode)
   document.body.appendChild(overlay)
 
   const mapElement = overlay.querySelector<HTMLElement>('#drone-map')
@@ -101,7 +234,7 @@ export function startDroneSim(onClose?: () => void): void {
     return
   }
 
-  const flight = new DroneFlight()
+  const vehicle = createVehicle(kind)
   const keys: FlightKeys = {
     forward: false,
     back: false,
@@ -119,9 +252,11 @@ export function startDroneSim(onClose?: () => void): void {
     KeyD: 'right',
     KeyQ: 'yawLeft',
     KeyE: 'yawRight',
-    Space: 'up',
-    ShiftLeft: 'down',
-    ShiftRight: 'down',
+  }
+  if (kind === 'drone') {
+    keyMap.Space = 'up'
+    keyMap.ShiftLeft = 'down'
+    keyMap.ShiftRight = 'down'
   }
 
   let cameraMode: 'chase' | 'fpv' = 'chase'
@@ -130,8 +265,9 @@ export function startDroneSim(onClose?: () => void): void {
   let mapLoaded = false
 
   const toastEl = overlay.querySelector<HTMLElement>('#drone-toast')
-  const altEl = overlay.querySelector<HTMLElement>('#drone-alt')
-  const spdEl = overlay.querySelector<HTMLElement>('#drone-spd')
+  const altEl = overlay.querySelector<HTMLElement>('#sim-alt')
+  const spdEl = overlay.querySelector<HTMLElement>('#sim-spd')
+  const hdgEl = overlay.querySelector<HTMLElement>('#sim-hdg')
   const exitButton = overlay.querySelector<HTMLButtonElement>('#drone-exit')
   const viewEl = overlay.querySelector<HTMLElement>('.drone-view')
 
@@ -167,16 +303,39 @@ export function startDroneSim(onClose?: () => void): void {
   }
 
   let collider: BuildingCollider | null = null
+  let bakedWater: WaterCollider | null = null
+  let lastColliderBuild = 0
   fetch(`${import.meta.env.BASE_URL}drone/singapore.json`)
     .then((response) => (response.ok ? response.json() : null))
-    .then((data: { buildings?: number[][] } | null) => {
-      if (!closed && data?.buildings) {
+    .then((data: { buildings?: number[][]; water?: number[][] } | null) => {
+      if (closed || !data) return
+      if (data.buildings) {
         collider = createBuildingCollider({ buildings: data.buildings })
+      }
+      if (data.water) {
+        bakedWater = createWaterCollider({ water: data.water })
       }
     })
     .catch(() => {
       // Collision is best-effort; the map still works without it.
     })
+
+  /** Rebuild collision from the exact building tiles MapLibre is drawing. */
+  const rebuildMapCollider = (): void => {
+    if (!map || !mapLoaded) return
+    try {
+      const features = map.querySourceFeatures('openmaptiles', {
+        sourceLayer: 'building',
+      })
+      if (features.length === 0) return
+      collider = createFeatureCollider(features, (lng, lat) => [
+        (lng - ORIGIN.lng) * M_PER_DEG_LNG,
+        -(lat - ORIGIN.lat) * M_PER_DEG_LAT,
+      ])
+    } catch {
+      // The source cache can be mid-update; keep the previous collider.
+    }
+  }
 
   let map: maplibregl.Map | null = null
   try {
@@ -184,8 +343,8 @@ export function startDroneSim(onClose?: () => void): void {
       container: mapElement,
       style: 'https://tiles.openfreemap.org/styles/liberty',
       center: [ORIGIN.lng, ORIGIN.lat],
-      zoom: 16.8,
-      pitch: 64,
+      zoom: mode.chase.zoom,
+      pitch: mode.chase.pitch,
       bearing: 0,
       attributionControl: false,
       interactive: false,
@@ -208,10 +367,24 @@ export function startDroneSim(onClose?: () => void): void {
         if (layer.type === 'fill-extrusion') {
           map.setPaintProperty(layer.id, 'fill-extrusion-opacity', 1)
         }
+        if (layer.type === 'fill') {
+          const paint = (layer.paint ?? {}) as Record<string, unknown>
+          if ('fill-pattern' in paint) {
+            // Fine sprite patterns alias badly at the steep chase-camera
+            // pitch. Swap them for flat colours.
+            map.setPaintProperty(layer.id, 'fill-pattern', null)
+            map.setPaintProperty(
+              layer.id,
+              'fill-color',
+              layer.id === 'landcover_wetland' ? '#16302c' : '#1b222b',
+            )
+          }
+        }
       }
       if (map.getLayer('background')) {
         map.setPaintProperty('background', 'background-color', '#0b1524')
       }
+      rebuildMapCollider()
     })
   }
 
@@ -235,20 +408,22 @@ export function startDroneSim(onClose?: () => void): void {
     0.1,
     200,
   )
-  camera.position.set(0, 1.62, 9.5)
-  camera.lookAt(0, 1.24, 0)
+  const [camX, camY, camZ] = mode.camera.position
+  const [lookX, lookY, lookZ] = mode.camera.look
+  camera.position.set(camX, camY, camZ)
+  camera.lookAt(lookX, lookY, lookZ)
 
-  const drone = createDrone()
-  scene.add(drone.group)
+  const model = createModel(kind)
+  scene.add(model.group)
 
   const hemisphere = new THREE.HemisphereLight(0xbfd8ff, 0x1a2230, 1.7)
   const key = new THREE.DirectionalLight(0xffb36b, 3)
   key.position.set(-7, 11, 9)
   const rim = new THREE.DirectionalLight(0x4d7cff, 1.4)
   rim.position.set(8, 4, -7)
-  const droneFill = new THREE.PointLight(0xffe0b0, 14, 26, 2)
-  droneFill.position.set(2.5, 5, 7)
-  scene.add(hemisphere, key, rim, droneFill)
+  const fill = new THREE.PointLight(0xffe0b0, 14, 26, 2)
+  fill.position.set(2.5, 5, 7)
+  scene.add(hemisphere, key, rim, fill)
 
   const close = (): void => {
     if (closed) return
@@ -262,7 +437,8 @@ export function startDroneSim(onClose?: () => void): void {
     exitButton?.removeEventListener('click', close)
     if (toastTimer !== null) window.clearTimeout(toastTimer)
     if (shakeTimer !== null) window.clearTimeout(shakeTimer)
-    stopDroneHum()
+    if (kind === 'drone') stopDroneHum()
+    else stopSurfaceHum()
     disposeScene(scene)
     renderer.dispose()
     renderer.forceContextLoss()
@@ -282,8 +458,8 @@ export function startDroneSim(onClose?: () => void): void {
     }
     if (event.code === 'KeyR') {
       event.preventDefault()
-      flight.reset()
-      toast('Drone reset')
+      vehicle.reset()
+      toast(kind === 'drone' ? 'Drone reset' : kind === 'dog' ? 'Dog reset' : 'Boat reset')
       return
     }
     if (event.code === 'KeyC') {
@@ -329,121 +505,208 @@ export function startDroneSim(onClose?: () => void): void {
   const updateHud = (): void => {
     hudFrame = (hudFrame + 1) % 3
     if (hudFrame !== 0) return
-    if (altEl) altEl.textContent = String(Math.round(flight.altitude))
-    if (spdEl) spdEl.textContent = String(Math.round(flight.speed * 3.6))
+    if (altEl) altEl.textContent = String(Math.round(vehicle.altitude))
+    if (spdEl) spdEl.textContent = String(Math.round(vehicle.speed * 3.6))
+    if (hdgEl) {
+      const heading =
+        ((((vehicle.yaw * 180) / Math.PI) % 360) + 360) % 360
+      hdgEl.textContent = String(Math.round(heading) % 360).padStart(3, '0')
+    }
   }
 
-  let smoothedPitch = 64
-  let smoothedZoom = 16.8
+  /** True when the point sits inside a baked OSM water polygon. */
+  const isWaterAt = (x: number, z: number): boolean => {
+    return bakedWater?.isWater(x, z) ?? false
+  }
+
+  /** The dog is blocked by water and by building volumes at body height. */
+  const dogBlockedAt = (x: number, z: number): boolean => {
+    if (isWaterAt(x, z)) return true
+    return collider?.isSolidAt(x, z, DOG_HEIGHT) ?? false
+  }
+
+  /** The boat may only travel where there is water. */
+  const boatBlockedAt = (x: number, z: number): boolean => {
+    return !isWaterAt(x, z)
+  }
+
+  /** The drone is blocked by any building volume its body overlaps. */
+  const droneBlockedAt = (x: number, z: number): boolean => {
+    if (!collider) return false
+    const y = vehicle.position.y
+    return (
+      collider.isSolidAt(x, z, y - DRONE_CLEARANCE) ||
+      collider.isSolidAt(x, z, y) ||
+      collider.isSolidAt(x, z, y + DRONE_CLEARANCE)
+    )
+  }
+
+  const blockedAt = (x: number, z: number): boolean => {
+    const test =
+      kind === 'drone'
+        ? droneBlockedAt
+        : kind === 'dog'
+          ? dogBlockedAt
+          : boatBlockedAt
+    if (test(x, z)) return true
+    const radius = mode.radius
+    for (let i = 0; i < 12; i++) {
+      const angle = (i / 12) * Math.PI * 2
+      if (
+        test(
+          x + Math.cos(angle) * radius,
+          z + Math.sin(angle) * radius,
+        )
+      ) {
+        return true
+      }
+    }
+    return false
+  }
+
+  /** Reverts the blocked axis so the vehicle slides along the obstacle. */
+  const resolveBlock = (prevX: number, prevZ: number): void => {
+    const impact = Math.hypot(vehicle.velocity.x, vehicle.velocity.z)
+    const canKeepX = !blockedAt(vehicle.position.x, prevZ)
+    const canKeepZ = !blockedAt(prevX, vehicle.position.z)
+    if (canKeepX) {
+      vehicle.position.z = prevZ
+      vehicle.velocity.z = 0
+    } else if (canKeepZ) {
+      vehicle.position.x = prevX
+      vehicle.velocity.x = 0
+    } else {
+      vehicle.position.x = prevX
+      vehicle.position.z = prevZ
+      vehicle.velocity.x = 0
+      vehicle.velocity.z = 0
+    }
+    triggerImpact(impact)
+  }
+
+  let smoothedPitch = mode.chase.pitch
+  let smoothedZoom = mode.chase.zoom
   const droneEuler = new THREE.Euler(0, 0, 0, 'YXZ')
+  const originNdc = new THREE.Vector3()
   const clock = { last: performance.now() }
+  let elapsed = 0
   const tick = (): void => {
     frame = requestAnimationFrame(tick)
     const now = performance.now()
     const dt = Math.min((now - clock.last) / 1000, 0.05)
     clock.last = now
+    elapsed += dt
 
-    const prevX = flight.position.x
-    const prevY = flight.position.y
-    const prevZ = flight.position.z
-    const prevVy = flight.velocity.y
+    if (mapLoaded && now - lastColliderBuild > MAP_COLLIDER_INTERVAL) {
+      lastColliderBuild = now
+      rebuildMapCollider()
+    }
 
-    flight.update(dt, keys)
+    const prevX = vehicle.position.x
+    const prevY = vehicle.position.y
+    const prevZ = vehicle.position.z
+    const prevVy = vehicle.velocity.y
+
+    vehicle.update(dt, keys)
 
     if (impactCooldown > 0) impactCooldown = Math.max(0, impactCooldown - dt)
 
-    // Hitting the ground.
-    if (
-      flight.position.y <= MIN_ALTITUDE + 0.001 &&
-      prevY > MIN_ALTITUDE + 0.001 &&
-      prevVy < 0
-    ) {
-      triggerImpact(-prevVy)
-    }
-
-    if (collider) {
-      const activeCollider = collider
-      const radius = DRONE_RADIUS
-      const nearbyHeight = (x: number, z: number): number =>
-        Math.max(
-          activeCollider.heightAt(x, z),
-          activeCollider.heightAt(x + radius, z),
-          activeCollider.heightAt(x - radius, z),
-          activeCollider.heightAt(x, z + radius),
-          activeCollider.heightAt(x, z - radius),
-        )
-      const isBlocked = (x: number, z: number): boolean => {
-        const height = nearbyHeight(x, z)
-        return height > 0 && flight.position.y < height + DRONE_CLEARANCE
-      }
-
-      const centerHeight = activeCollider.heightAt(
-        flight.position.x,
-        flight.position.z,
-      )
+    if (kind === 'drone') {
+      // Hitting the ground.
       if (
-        centerHeight > 0 &&
-        prevY >= centerHeight + DRONE_CLEARANCE &&
-        flight.position.y < centerHeight + DRONE_CLEARANCE
+        vehicle.position.y <= MIN_ALTITUDE + 0.001 &&
+        prevY > MIN_ALTITUDE + 0.001 &&
+        prevVy < 0
       ) {
-        // Descending onto a roof: rest on it instead of sinking through.
-        flight.position.y = centerHeight + DRONE_CLEARANCE
-        const landing = Math.abs(flight.velocity.y)
-        if (flight.velocity.y < 0) flight.velocity.y = 0
-        triggerImpact(landing)
-      } else if (isBlocked(flight.position.x, flight.position.z)) {
-        // Hit a wall: slide along whichever axis is still free.
-        const impact = Math.hypot(flight.velocity.x, flight.velocity.z)
-        const canKeepX = !isBlocked(flight.position.x, prevZ)
-        const canKeepZ = !isBlocked(prevX, flight.position.z)
-        if (canKeepX) {
-          flight.position.z = prevZ
-          flight.velocity.z = 0
-        } else if (canKeepZ) {
-          flight.position.x = prevX
-          flight.velocity.x = 0
-        } else {
-          flight.position.x = prevX
-          flight.position.z = prevZ
-          flight.velocity.x = 0
-          flight.velocity.z = 0
-        }
-        triggerImpact(impact)
+        triggerImpact(-prevVy)
       }
+
+      if (collider) {
+        const centerHeight = collider.heightAt(
+          vehicle.position.x,
+          vehicle.position.z,
+        )
+        if (
+          centerHeight > 0 &&
+          prevY >= centerHeight + DRONE_CLEARANCE &&
+          vehicle.position.y < centerHeight + DRONE_CLEARANCE
+        ) {
+          // Descending onto a roof: rest on it instead of sinking through.
+          vehicle.position.y = centerHeight + DRONE_CLEARANCE
+          const landing = Math.abs(vehicle.velocity.y)
+          if (vehicle.velocity.y < 0) vehicle.velocity.y = 0
+          triggerImpact(landing)
+        } else if (blockedAt(vehicle.position.x, vehicle.position.z)) {
+          resolveBlock(prevX, prevZ)
+          // After horizontal resolution, if still inside building volume, push up to roof.
+          const newHeight = collider.heightAt(vehicle.position.x, vehicle.position.z)
+          if (newHeight > 0 && vehicle.position.y < newHeight + DRONE_CLEARANCE) {
+            vehicle.position.y = newHeight + DRONE_CLEARANCE
+            if (vehicle.velocity.y < 0) vehicle.velocity.y = 0
+          }
+        }
+      }
+    } else if (blockedAt(vehicle.position.x, vehicle.position.z)) {
+      resolveBlock(prevX, prevZ)
     }
 
-    // The drone always stays nose-forward on screen; yaw turns the world.
-    droneEuler.set(flight.pitch, 0, flight.roll, 'YXZ')
-    drone.group.quaternion.setFromEuler(droneEuler)
-    drone.update(dt, flight.speed)
+    if (kind === 'drone') {
+      const drone = vehicle as DroneFlight
+      // The drone always stays nose-forward on screen; yaw turns the world.
+      droneEuler.set(drone.pitch, 0, drone.roll, 'YXZ')
+      model.group.quaternion.setFromEuler(droneEuler)
+    } else {
+      // Model default forward is +Z, but movement forward is -Z at yaw=0.
+      // Rotate by PI so the model faces the movement direction.
+      model.group.rotation.set(0, vehicle.yaw + Math.PI, 0)
+      const baseY = kind === 'dog' ? 2.05 : 3.9
+      const bob =
+        kind === 'dog'
+          ? Math.sin(elapsed * 6) * 0.012 * Math.min(1, vehicle.speed / 4)
+          : Math.sin(elapsed * 1.7) * 0.05
+      camera.position.y = baseY + bob
+      if (kind === 'boat') {
+        camera.position.x = Math.sin(elapsed * 1.2) * 0.05
+      }
+      camera.lookAt(lookX, lookY, lookZ)
+    }
+    model.update(dt, vehicle.speed)
 
     if (map && mapLoaded) {
-      const center = positionToLngLat(flight.position.x, flight.position.z)
-      const targetPitch =
-        cameraMode === 'fpv'
-          ? 80
-          : 64 + Math.min(5, flight.speed * 0.12)
+      const center = positionToLngLat(vehicle.position.x, vehicle.position.z)
+      const isFpv = cameraMode === 'fpv'
+      let screenOffset: number
+      if (kind === 'drone') {
+        screenOffset =
+          window.innerHeight *
+          (isFpv ? FPV_SCREEN_OFFSET : DRONE_SCREEN_OFFSET)
+      } else if (isFpv) {
+        screenOffset = 0
+      } else {
+        // Pin the map's centre to the model's ground contact on screen.
+        camera.updateMatrixWorld()
+        originNdc.set(0, 0, 0).project(camera)
+        screenOffset = (-originNdc.y * window.innerHeight) / 2
+      }
+
+      const targetPitch = isFpv
+        ? mode.fpv.pitch
+        : mode.chase.pitch + Math.min(5, vehicle.speed * 0.12)
       const targetZoom =
-        THREE.MathUtils.clamp(
-          18.8 - Math.log2(flight.altitude / 35),
-          14.2,
-          18.8,
-        ) + (cameraMode === 'fpv' ? 0.35 : 0)
-      smoothedPitch = THREE.MathUtils.damp(
-        smoothedPitch,
-        targetPitch,
-        4,
-        dt,
-      )
+        kind === 'drone'
+          ? THREE.MathUtils.clamp(
+              18.8 - Math.log2(vehicle.altitude / 35),
+              14.2,
+              18.8,
+            ) + (isFpv ? mode.fpv.zoomBoost : 0)
+          : mode.chase.zoom + (isFpv ? mode.fpv.zoomBoost : 0)
+      smoothedPitch = THREE.MathUtils.damp(smoothedPitch, targetPitch, 4, dt)
       smoothedZoom = THREE.MathUtils.damp(smoothedZoom, targetZoom, 4, dt)
-      // The map center is the drone's ground point, so bearing rotates the
-      // world around the drone. The offset pins that point to the drone model.
-      const screenOffset =
-        window.innerHeight *
-        (cameraMode === 'fpv' ? FPV_SCREEN_OFFSET : DRONE_SCREEN_OFFSET)
+      // The map center is the vehicle's ground point, so bearing rotates the
+      // world around the vehicle.
       map.easeTo({
         center,
-        bearing: (-flight.yaw * 180) / Math.PI,
+        bearing: (-vehicle.yaw * 180) / Math.PI,
         pitch: smoothedPitch,
         zoom: smoothedZoom,
         offset: [0, screenOffset],
@@ -451,18 +714,40 @@ export function startDroneSim(onClose?: () => void): void {
       })
     }
 
-    setDroneHum(flight.speed)
+    if (kind === 'drone') setDroneHum(vehicle.speed)
+    else setSurfaceHum(vehicle.speed)
     updateHud()
     renderer.render(scene, camera)
   }
 
   active = close
-  startDroneHum()
+  if (import.meta.env.DEV) {
+    ;(window as unknown as { __simDebug?: unknown }).__simDebug = {
+      kind,
+      vehicle,
+      map,
+      collider,
+      isWaterAt,
+      blockedAt,
+      heightAt: (x: number, z: number) => collider?.heightAt(x, z) ?? 0,
+      baseAt: (x: number, z: number) => collider?.baseAt(x, z) ?? 0,
+      isSolidAt: (x: number, z: number, y: number) =>
+        collider?.isSolidAt(x, z, y) ?? false,
+      rebuildMapCollider,
+      camera,
+      positionToLngLat,
+    }
+  }
+  if (kind === 'drone') startDroneHum()
+  else startSurfaceHum(kind as SurfaceHumKind)
   toast('Loading Singapore…', 6000)
   setTimeout(() => {
-    if (!closed) {
-      toast('WASD to fly · Space/Shift for altitude · Esc to exit', 4200)
-    }
+    if (!closed) toast(mode.hint, 4200)
   }, 1800)
   tick()
+}
+
+/** Backwards-compatible entry point for the drone-only launcher. */
+export function startDroneSim(onClose?: () => void): void {
+  startSim('drone', onClose)
 }

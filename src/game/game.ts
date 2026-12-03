@@ -68,7 +68,7 @@ export class Game {
   private sixTapAt = 0
   private secretBuffer = ''
   private secretAt = 0
-  private droneOpen = false
+  private simOpen = false
   private inGame = false
   private allowUnload = false
   private skipConfirmTimer: number | null = null
@@ -82,13 +82,14 @@ export class Game {
     window.addEventListener('beforeunload', this.handleBeforeUnload)
     document.addEventListener('keydown', this.handleSecretKeys)
     startShakeDetector(() => {
-      if (!this.droneOpen) triggerSixtySeven()
+      if (!this.simOpen) triggerSixtySeven()
     })
   }
 
-  // Secret keys: "6" then "7" for the 67 egg, or type "drone" for the simulator.
+  // Secret keys: "6" then "7" for the 67 egg, or type "drone", "dog" or
+  // "boat" for the simulator.
   private readonly handleSecretKeys = (event: KeyboardEvent): void => {
-    if (this.droneOpen) return
+    if (this.simOpen) return
     if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return
     const target = event.target as HTMLElement | null
     if (
@@ -116,23 +117,29 @@ export class Game {
     this.secretBuffer = (this.secretBuffer + event.key.toLowerCase()).slice(-8)
     if (this.secretBuffer.endsWith('drone')) {
       this.secretBuffer = ''
-      this.openDroneSim()
+      this.openSim('drone')
+    } else if (this.secretBuffer.endsWith('dog')) {
+      this.secretBuffer = ''
+      this.openSim('dog')
+    } else if (this.secretBuffer.endsWith('boat')) {
+      this.secretBuffer = ''
+      this.openSim('boat')
     }
   }
 
-  private openDroneSim(): void {
-    if (this.droneOpen) return
-    this.droneOpen = true
+  private openSim(kind: 'drone' | 'dog' | 'boat'): void {
+    if (this.simOpen) return
+    this.simOpen = true
     playSound('whoosh')
     void import('../drone/droneSim')
-      .then(({ startDroneSim }) => {
-        startDroneSim(() => {
-          this.droneOpen = false
+      .then(({ startSim }) => {
+        startSim(kind, () => {
+          this.simOpen = false
         })
       })
       .catch(() => {
-        this.droneOpen = false
-        toast('Drone mode could not load.')
+        this.simOpen = false
+        toast('Simulator could not load.')
       })
   }
 
