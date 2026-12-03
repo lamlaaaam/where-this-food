@@ -2818,12 +2818,16 @@ input {
   will-change: transform;
 }
 
-.sixty-seven-left {
+.sixty-seven-right {
   animation-delay: -0.42s;
+  transform-origin: 25% 72%;
 }
 
-.sixty-seven-right .sixty-seven-palm {
+.sixty-seven-palm {
   display: block;
+}
+
+.sixty-seven-left .sixty-seven-palm {
   transform: scaleX(-1);
 }
 
