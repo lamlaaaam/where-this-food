@@ -29,8 +29,8 @@ export function triggerSixtySeven(): void {
   overlay.className = 'sixty-seven'
   overlay.setAttribute('aria-hidden', 'true')
   overlay.innerHTML = `
-    <span class="sixty-seven-hand sixty-seven-left"><span class="sixty-seven-palm">🖐️</span></span>
-    <span class="sixty-seven-hand sixty-seven-right"><span class="sixty-seven-palm">🖐️</span></span>
+    <span class="sixty-seven-hand sixty-seven-left"><span class="sixty-seven-palm">🫴</span></span>
+    <span class="sixty-seven-hand sixty-seven-right"><span class="sixty-seven-palm">🫴</span></span>
   `
   document.body.appendChild(overlay)
 
