@@ -1,0 +1,289 @@
+{
+  "source": "daily",
+  "date": "2026-12-06",
+  "seed": "2026-12-06",
+  "places": [
+    {
+      "placeId": "ChIJu2Xyl0AR2jERqiJV3y1HsKU",
+      "name": "Ying Chinese Restaurant @ SICC Bukit",
+      "address": "240 Sime Rd, Singapore 288303",
+      "location": {
+        "lat": 1.341446,
+        "lng": 103.80999890000001
+      },
+      "rating": 4.7,
+      "userRatingsTotal": 67,
+      "countryCode": "SG",
+      "types": [
+        "chinese_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-06-01-01.jpg",
+        "photos/2026-12-06-01-02.jpg",
+        "photos/2026-12-06-01-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Mommy Dragon",
+          "rating": 5,
+          "text": "Teochew dishes here are thoughtfully prepared and intricately put together. Visualise:\n\nDinner menu\n\n1. Seafood soup steamed for hours in a winter melon gourd until the melon is soft ( advanced order needed).\n\n2. Sweet Soy Cod Fish (without bones) served with a thin sheet of Cheong Fun.\n\n3. Biting into a hand made spongy Longevity Bun the size of a fist.\n\nHighly recommended to make reservations 2 weeks to 1 month in advance, especially if you are eyeing one of its private rooms.\n\nLunch menu\n\nLess oily and very delicious and refined looking dim sum. The fried turnip cake is slightly crisped  on the outside and very soft and flavourful.  Pan fried black pepper duck bun is another killer. I have not tasted black pepper duck buns this good. Stewed Teo chew duck and tofu and Or Ni dessert are the restaurant's signature items. They stand out too. This post shouts out the good but not yet famous, and the good and famous.\n\nBook 1 week ahead if you are planning a weekend dim sum lunch with your friends or extended family.",
+          "relativeTime": "2 weeks ago"
+        },
+        {
+          "author": "Michelin Inspector",
+          "rating": 5,
+          "text": "I am a Teochew and came here because of the authentic Teochew food! We had the delicious bamboo clams and the best dish of the night was the braised Teochew duck 🦆 reserve for a nice quiet spot to celebrate with the family.",
+          "relativeTime": "5 months ago"
+        },
+        {
+          "author": "Jeremy Khoo",
+          "rating": 5,
+          "text": "Celebrated Kong Kong’s birthday here last weekend with the family. For a Saturday morning it was completely empty so we had the restaurant all to ourselves. We ordered a range of timsum, braised duck, truffle beef cubes and of course birthday noodles. All were excellent, especially the melt in your mouth beef cubes and tender duck slices. Service was also exceptional and the staff waited on us hand and foot and even gave us a tour of the function rooms for future visits. Will definitely come again for dinner one day.",
+          "relativeTime": "a year ago"
+        },
+        {
+          "author": "Elna Tan",
+          "rating": 5,
+          "text": "Amazing food here, absolutely love the tofu in the braised duck, the thinly sliced squid with tanghoon is just out of the world with its texture and familiar (bamboo clam dish), the crunch of the oyster omelette is seriously脆香到一個不行！ the teochew style fish is truly perfect with the freshness and seasoning.",
+          "relativeTime": "a year ago"
+        },
+        {
+          "author": "PJK",
+          "rating": 5,
+          "text": "Ying at SICC is a fantastic addition to the club’s dining scene. The setting is elegant and comfortable, making it a perfect spot for a refined lunch or a quiet dinner.\nThe menu offers an excellent range of authentic Teochew specialties and Cantonese dim sum. The braised duck is a standout, perfectly tender and full of flavour, as is the signature Orh Nee for dessert. Service is consistently polished and attentive, reflecting the high standards of the club. A top tier choice for high quality Chinese cuisine in a beautiful, relaxed setting.",
+          "relativeTime": "7 months ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJS5IVbvwa2jERDxPwmWkRghI",
+      "name": "McDonald's West Coast Park",
+      "address": "71 W Coast Hwy, Singapore 126844",
+      "location": {
+        "lat": 1.2975443,
+        "lng": 103.76335840000002
+      },
+      "rating": 4.3,
+      "userRatingsTotal": 5839,
+      "countryCode": "SG",
+      "types": [
+        "fast_food_restaurant",
+        "breakfast_restaurant",
+        "halal_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-06-02-01.jpg",
+        "photos/2026-12-06-02-02.jpg",
+        "photos/2026-12-06-02-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "ElHuevoPre",
+          "rating": 5,
+          "text": "A really big and beautiful 24-hour McDonald’s inside West Coast Park. It’s designed to look like a wooden house, with floor-to-ceiling windows that make the whole place bright and airy.\n\nYou can order using the self-service kiosks, scan the QR code at your table to order, or ask the staff for assistance. The staff are very friendly.\n\nI ordered the Buttermilk Crispy Chicken Burger, a Singapore-exclusive item, and it was amazingly delicious, even better than I expected! It comes with a large piece of fried chicken, honey mustard sauce, juicy pineapple that adds a sweet and tangy flavour, large pieces of lettuce, and purple cabbage. The bun has a lovely milky aroma. It’s well-balanced, delicious, and absolutely fantastic! I highly recommend this burger.",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Yap Hoe BENG",
+          "rating": 5,
+          "text": "Oct 26, McDonald situated right at West Coast park a Center piece of eatery here. They have air or non air conditionals, a children party room. A fairly large McDonald, one of the largest here beside the other one build Japanese Garden. A good place to walk around before or after a meal. A relaxing place to be. Morning should be cooler. Recommend .",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Saran Shyam",
+          "rating": 1,
+          "text": "Horrible delivery experience. I ordered my food quite late tonight and usually they would deliver on time but it’s from a different McDonald’s location but this time for some reason I got it from West Coast Park and they deliver it nearly a kilometer away from where I live and they took zero accountability for their actions and they would not even share the delivery drivers picture that he sent confirming the order we had to search around our block for nearly 40 minutes before we found a food on our own with zero support from the customer service.",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Loki",
+          "rating": 5,
+          "text": "A fantastic McDonald’s outlet that blends fast food with nature. Located right inside West Coast Park, this branch of McDonald’s is a great rest stop after spending time walking, cycling, or enjoying the playgrounds in the park\n\nWhat makes this outlet special is the mix of indoor air-conditioned seating and spacious outdoor dining areas surrounded by greenery. Sitting outside feels almost like dining in a garden — it’s common to spot birds and even squirrels wandering nearby, which adds to the relaxed park atmosphere\n\nThe restaurant itself is modern and well maintained, with plenty of seating and self-ordering kiosks. The outdoor pavilion seating is especially nice if you want to enjoy the breeze and shade from the surrounding trees\n\nDo note that weekends can get quite crowded, as many park visitors stop by here for a drink, ice cream, or meal after their activities. Despite the crowds, the atmosphere remains lively and family-friendly",
+          "relativeTime": "9 months ago"
+        },
+        {
+          "author": "Benedict Correya",
+          "rating": 3,
+          "text": "McDonald’s at West Coast Park is a spacious outlet and a great spot to grab a bite after enjoying the park. The food was good and consistent with what you'd expect from McDonald’s, and there was ample seating available, making it ideal for families and groups.\n\nHowever, the cleanliness could be improved — some tables weren’t cleared promptly, and the floors felt a bit sticky during our visit. The air conditioning also didn’t seem strong enough, making the place feel quite warm inside, especially on a hot day. Overall, a decent spot for a quick meal, but the dining environment could use better upkeep.",
+          "relativeTime": "a year ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJc5uDlnYU2jERdUy55sMeSqo",
+      "name": "Shami Banana Leaf",
+      "address": "349 Sembawang Rd, Singapore 758356",
+      "location": {
+        "lat": 1.425906,
+        "lng": 103.82574699999999
+      },
+      "rating": 4.1,
+      "userRatingsTotal": 1522,
+      "countryCode": "SG",
+      "types": [
+        "indian_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-06-03-01.jpg",
+        "photos/2026-12-06-03-02.jpg",
+        "photos/2026-12-06-03-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Wayne Toh Bun Chin",
+          "rating": 4,
+          "text": "Visited Shami Banana Leaf, I'd say it's above average in my personal opinion. As always, everyone has their own preferences and taste when it comes to food. Especially I'm not an Indian who truly knows what's the definite authentic taste for indian cuisine. But I'll provide my review to my best ability haha.\n\nWe ordered the curry fish head, briyani rice, several side dishes, butter chicken, and tandoori chicken. Overall, everything was packed with flavour without being overwhelming.\n\nI love their curry fish head alot. But the biggest surprise for me was the butter chicken. It had a subtle wok hei aroma (what we Chinese often call \"wok hei\"), which added an unexpected depth to the dish. The tandoori chicken also impressed me. I usually avoid ordering tandoori because it's often dry at many restaurants, but Shami's version changed my mind. It was juicy, well-marinated, and definitely restored my trust in ordering tandoori chicken again.\n\nThe restaurant has a very cosy, homey atmosphere that makes you feel comfortable. Since we visited on a Sunday, service was a little slower for our table, though it was understandable given how busy the place was. One thing to note is that you'll likely leave smelling of spices, so if you don't mind that, it's definitely worth a visit.\n\nOverall, I'd gladly return for another meal, especially for the butter chicken, tandoori chicken, and curry fish head.",
+          "relativeTime": "4 months ago"
+        },
+        {
+          "author": "Luo TJ",
+          "rating": 5,
+          "text": "Been here multiple time and the food is consistently great!!\nThe lamb dosai is very special.\nThe appam nailed it!!\nMy friends love their briyani too!",
+          "relativeTime": "in the last week"
+        },
+        {
+          "author": "Alan Phua",
+          "rating": 5,
+          "text": "A Yishun Culinary Institution.\n\nPreviously always patronised the Northpoint outlet and have passed by the original sembawang outlet for many years but usually due to parking or the lack of need to be around the area, have never tried it until this year.\n\nHowever I have been eating at the northpoint outlet since shifting to yishun more than 20 years ago.\n\nThis original outlet is the OG, spacious and friendly, helpful staff, the moment you walk in you'll be hit with the aroma of briyani, masala and the tandoori grill.\n\nHave only ordered the chicken briyani set and it never ever disappoints, the thick, luscious gravy, delicious fluffy and lightly spiced briyani rice...I always end up ordering a second rice portion because it's just too good.\n\nThe staff are friendly, accommodating and very kind,assisting me with gravy top ups and rice refills when requested.\n\nThis place is also a popular spot for family dinners and gatherings as I routinely see big groups of diners during dinner time.\n\nOverall, Shami truly deserves it's reputation for its briyani.\n\nA true Yishun Culinary gem!",
+          "relativeTime": "5 months ago"
+        },
+        {
+          "author": "Marc Singh",
+          "rating": 5,
+          "text": "had a chicken masala briyani and it was absolutely delicious! the rice alone was moist and very flavorful. the chicken masala was excellent. will definitely be back to try the other dishes.",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "Chris Choo",
+          "rating": 1,
+          "text": "On November 21, 2026, we ordered the fish head curry asking for less spicy and some dry mutton cubes via phone for takeaway. Both dishes were so spicy that we believe only those who can handle very spicy food would patronise this restaurant. The fish head is also not fresh like it has been left overnights and the meat is tough.",
+          "relativeTime": "a week ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJ--SL2o0a2jERtOpNIBfE8Uk",
+      "name": "McDonald's Clementi Ave 3",
+      "address": "Blk 451 Clementi Ave 3, #01-309, Singapore 120451",
+      "location": {
+        "lat": 1.3124072999999998,
+        "lng": 103.76567539999999
+      },
+      "rating": 3.3,
+      "userRatingsTotal": 1011,
+      "countryCode": "SG",
+      "types": [
+        "fast_food_restaurant",
+        "halal_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-06-04-01.jpg",
+        "photos/2026-12-06-04-02.jpg",
+        "photos/2026-12-06-04-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Benjamin Ang",
+          "rating": 2,
+          "text": "I ordered mcdelivery for supper and requested for more garlic chilli but wasn’t given. The initial curry sauce was not in the bag. The food was made with no effort. If I knew it was gonna be like this, I would rather not order.",
+          "relativeTime": "3 months ago"
+        },
+        {
+          "author": "Kuttoi 7470",
+          "rating": 1,
+          "text": "Very disappointing experience at McDonald’s Clementi Ave 3 today. I placed my order at around 7:42 PM and waited for my food. At around 8:00 PM, I went to the counter to check on my order, but nobody seemed interested in listening or assisting me.I checked again at around 8:10 PM. Since my food was still not ready, I asked for a refund. Only then did the staff realise that they had actually missed my order.What was even more disappointing was that there was no apology and no explanation given for the mistake or the long wait. I had to approach the staff multiple times before they even realised what had happened.",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "Elston Foo",
+          "rating": 2,
+          "text": "This branch is very consistent. They have left out an item from my order every time.\n\nI now check my items before eating or leaving. This is the routine. When I report a missing item, the staff member goes into the back. I receive a mumble and a shrug. I go then to a second staff member to clarify my order.\n\nThe item is eventually provided. I have changed for you, McDonald’s Clementi Ave 3.\n\nGood luck, for those ordering McDelivery. I wish you complete orders.",
+          "relativeTime": "3 weeks ago"
+        },
+        {
+          "author": "Michelle Ling",
+          "rating": 5,
+          "text": "I placed my order wrongly and the manager Juwaidi was so patient and understanding. He went the extra mile and helped remake my order which he didn’t have to do at all. I really appreciate the kindness he gave, really amazing staff here at this outlet",
+          "relativeTime": "3 weeks ago"
+        },
+        {
+          "author": "Jaycee Cai (J)",
+          "rating": 1,
+          "text": "I’ve lost count of how many times I’ve had to complain this outlet to their HQ. From missing party banners with zero accountability (telling me to pick it up after my event) to consistently forgetting condiments or items in packed orders, the service is dismal. Anything you can name, they can miss out - from food, shaker fries powder, chili, curry, spoon for corn, nuggets!\n\nMy latest experience with their delivery app order was the final straw. I pre-ordered the night before for a morning delivery. When it didn't arrive on time, I called and was told the rider had already left and would reach 20 minutes later. And 25 minutes later, I called back only to be told by someone else that the rider had just left, with the excuse that they were short-staffed at 9:15 AM on a weekday. After waiting a full hour, I had to leave for an appointment before the food even arrived.\n\nLegit one of the worst outlet. Their official MCD app should really remove them as the default outlet for mcdelivery. Horrific!",
+          "relativeTime": "a month ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJx5nbr7kP2jERXb9izYnS1Jc",
+      "name": "中河小镇 penjuru",
+      "address": "42A Penjuru Rd, #02 00, Singapore 609164",
+      "location": {
+        "lat": 1.3056983,
+        "lng": 103.7315587
+      },
+      "rating": 4.1,
+      "userRatingsTotal": 215,
+      "countryCode": "SG",
+      "types": [
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-06-05-01.jpg",
+        "photos/2026-12-06-05-02.jpg",
+        "photos/2026-12-06-05-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "kvindou",
+          "rating": 4,
+          "text": "Cook food is not bad but not the bbq meats. Bbq meats seems like over cook and doesn't have enough taste. But the bbq 韭菜suprisingly is the best I ever eaten. Tsing Tao beer is very cheap, only $4 per bottle. Price for food is counted cheap too. Overall still ok.",
+          "relativeTime": "3 years ago"
+        },
+        {
+          "author": "Yizhou Wu",
+          "rating": 4,
+          "text": "First review\nExcellence.\n\nPSA main gate closed during weekends, enter through smaller gate\n\nReally authentic stuff\nThe braised goose is authentic, and the execution is excellent. Can't recommend it enough apart from the location\n\nStir fried duck blood and chives great execution, sauce was balanced in sweetness and saltiness. Might be oily for some\n\nPortions are huge\nBlanched Spinach good\nDumplings are terrible, very mealy\nPork belly cabbage stew is huge and average\n\nSecond:\n杀猪菜 the +30 fresh pork rlly is fresh\nHowever the overall flavour is average, esp from the sauerkraut\n\nThird:\nFish good, hk style not authentic has birds eye chili, but it works\n\nThe goose isn't as good the second time. It's a lot less intense, and you see there's no goose oil floating on top this time",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "CK",
+          "rating": 2,
+          "text": "Food is mediocre, service personnel never bothered to explain QR code menu does not include items with pictures on the wall. Had to scroll many times on the user unfriendly website still cannot find fried rice to order. First visit ordered from another stall. This time the other stall was closed so had to try to navigate the website. Only when asked, why I cannot find those items did the staff explained that those items with pictures on the wall is not included in QR code web ordering as it is mainly for sales during lunch. Charged 7% service charge for non existent service.",
+          "relativeTime": "4 years ago"
+        },
+        {
+          "author": "Gerard James Rozario",
+          "rating": 5,
+          "text": "First time we tried 1 months back. It was really good. Yesterday again, still good. They increase price to some of their items. Overall very affordable. Real hidden gem in Pioneer North. They sell their own china beer also haha. On yes and we order the the bun, not in pictures but it’s really good too. China food ftw from an Indian hahaha",
+          "relativeTime": "4 years ago"
+        },
+        {
+          "author": "Chan Chuan Lun",
+          "rating": 4,
+          "text": "The whole food court is filled with wooden round tables, doesn't look like a typical food court, like a restaurant or mixed. One side selling tze char, Indian food, hk roasted delights, the other side is North-eastern China food. Looking at the menu board, it has 100 items, and more not on the signage. Not my first visit. But this time I only had a mapo tofu rice, at $4. Pretty rare price.  Authentic taste.",
+          "relativeTime": "3 years ago"
+        }
+      ]
+    }
+  ]
+}
