@@ -1170,7 +1170,13 @@ export class Game {
       breakdown === null
         ? null
         : Number((breakdown.best.distanceMeters / 1000).toFixed(1))
-    if (this.totalScore === 67 || answerDistanceKm === 6.7) this.fireSixtySeven()
+    if (
+      this.totalScore === 67 ||
+      score === 67 ||
+      answerDistanceKm === 6.7
+    ) {
+      this.fireSixtySeven()
+    }
 
     this.previousCombo = this.combo
     if (!skipped && score >= 70) this.combo += 1
