@@ -656,9 +656,10 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
       droneEuler.set(drone.pitch, 0, drone.roll, 'YXZ')
       model.group.quaternion.setFromEuler(droneEuler)
     } else {
-      // Model default forward is +Z, but movement forward is -Z at yaw=0.
-      // Rotate by PI so the model faces the movement direction.
-      model.group.rotation.set(0, vehicle.yaw + Math.PI, 0)
+      // Both models are built facing -Z, which is screen-forward at yaw 0.
+      // Heading is applied by rotating the map bearing, so the model must stay
+      // fixed relative to the camera or it would turn twice.
+      model.group.rotation.set(0, 0, 0)
       const baseY = kind === 'dog' ? 2.05 : 3.9
       const bob =
         kind === 'dog'
@@ -721,23 +722,6 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
   }
 
   active = close
-  if (import.meta.env.DEV) {
-    ;(window as unknown as { __simDebug?: unknown }).__simDebug = {
-      kind,
-      vehicle,
-      map,
-      collider,
-      isWaterAt,
-      blockedAt,
-      heightAt: (x: number, z: number) => collider?.heightAt(x, z) ?? 0,
-      baseAt: (x: number, z: number) => collider?.baseAt(x, z) ?? 0,
-      isSolidAt: (x: number, z: number, y: number) =>
-        collider?.isSolidAt(x, z, y) ?? false,
-      rebuildMapCollider,
-      camera,
-      positionToLngLat,
-    }
-  }
   if (kind === 'drone') startDroneHum()
   else startSurfaceHum(kind as SurfaceHumKind)
   toast('Loading Singapore…', 6000)
