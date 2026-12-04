@@ -216,19 +216,19 @@ function createVehicle(kind: SimKind): Vehicle {
   if (kind === 'dog') {
     return new SurfaceVehicle({
       spawn: { x: 150, y: 0, z: 370 },
-      maxSpeed: 8,
-      acceleration: 22,
+      maxSpeed: 12,
+      acceleration: 34,
       drag: 2.8,
-      turnRate: 2.8,
+      turnRate: 3.6,
       lateralFactor: 0.55,
     })
   }
   return new SurfaceVehicle({
     spawn: { x: -100, y: 0, z: -260 },
-    maxSpeed: 14,
-    acceleration: 9,
-    drag: 0.65,
-    turnRate: 0.95,
+    maxSpeed: 22,
+    acceleration: 14,
+    drag: 0.64,
+    turnRate: 1.3,
     lateralFactor: 0.35,
   })
 }

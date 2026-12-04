@@ -631,14 +631,15 @@ export type SurfaceHumKind = 'dog' | 'boat'
 
 interface SurfaceHum {
   kind: SurfaceHumKind
-  osc: OscillatorNode
-  osc2: OscillatorNode
-  gain: GainNode
+  osc: OscillatorNode | null
+  osc2: OscillatorNode | null
+  gain: GainNode | null
+  nextStep: number
 }
 
 let surfaceHum: SurfaceHum | null = null
 
-/** Servo whine for the robot dog, engine rumble for the boat. */
+/** Footsteps for the robot dog, engine rumble for the boat. */
 export function startSurfaceHum(kind: SurfaceHumKind): void {
   if (muted) return
   const audio = ensureAudio()
@@ -646,62 +647,92 @@ export function startSurfaceHum(kind: SurfaceHumKind): void {
   if (!audio || !output || surfaceHum) return
   void audio.resume()
 
+  if (kind === 'dog') {
+    // The dog has no engine: it is voiced by footsteps in setSurfaceHum()
+    // instead of a continuous tone.
+    surfaceHum = { kind, osc: null, osc2: null, gain: null, nextStep: 0 }
+    return
+  }
+
   const gain = audio.createGain()
   const now = audio.currentTime
   gain.gain.setValueAtTime(0.0001, now)
-  gain.gain.exponentialRampToValueAtTime(
-    kind === 'dog' ? 0.022 : 0.06,
-    now + 0.5,
-  )
+  gain.gain.exponentialRampToValueAtTime(0.06, now + 0.5)
   gain.connect(output)
 
   const filter = audio.createBiquadFilter()
-  filter.type = kind === 'dog' ? 'bandpass' : 'lowpass'
-  filter.frequency.value = kind === 'dog' ? 760 : 240
-  filter.Q.value = kind === 'dog' ? 2.4 : 0.8
+  filter.type = 'lowpass'
+  filter.frequency.value = 240
+  filter.Q.value = 0.8
   filter.connect(gain)
 
   const osc = audio.createOscillator()
   osc.type = 'sawtooth'
-  osc.frequency.value = kind === 'dog' ? 240 : 54
+  osc.frequency.value = 54
   osc.connect(filter)
   osc.start()
 
   const osc2 = audio.createOscillator()
   osc2.type = 'triangle'
-  osc2.frequency.value = kind === 'dog' ? 480 : 108
+  osc2.frequency.value = 108
   const mix = audio.createGain()
-  mix.gain.value = kind === 'dog' ? 0.38 : 0.55
+  mix.gain.value = 0.55
   osc2.connect(mix)
   mix.connect(filter)
   osc2.start()
 
-  surfaceHum = { kind, osc, osc2, gain }
+  surfaceHum = { kind, osc, osc2, gain, nextStep: 0 }
+}
+
+/** A pair of soft mechanical footfalls, timed like a trot. */
+function dogFootfalls(now: number, norm: number): void {
+  const level = 0.03 + norm * 0.035
+  noisePop(now, level, 430 + Math.random() * 90, 0.045)
+  noisePop(now + 0.05, level * 0.85, 340 + Math.random() * 80, 0.04)
+  tone(
+    {
+      freq: 96 + Math.random() * 18,
+      type: 'sine',
+      duration: 0.08,
+      gain: level * 0.7,
+      slideTo: 58,
+    },
+    now,
+  )
 }
 
 export function setSurfaceHum(speed: number): void {
   if (!surfaceHum) return
-  const { kind, osc, osc2, gain } = surfaceHum
-  const now = osc.context.currentTime
-  const norm = Math.min(1, Math.max(0, speed / (kind === 'dog' ? 8 : 14)))
-  if (kind === 'dog') {
-    osc.frequency.setTargetAtTime(236 + norm * 150, now, 0.12)
-    osc2.frequency.setTargetAtTime(472 + norm * 300, now, 0.12)
-  } else {
-    osc.frequency.setTargetAtTime(52 + norm * 26, now, 0.18)
-    osc2.frequency.setTargetAtTime(104 + norm * 52, now, 0.18)
+  const audio = context
+  if (!audio) return
+  const now = audio.currentTime
+
+  if (surfaceHum.kind === 'dog') {
+    if (speed < 0.25) {
+      surfaceHum.nextStep = now
+      return
+    }
+    if (now < surfaceHum.nextStep) return
+    // Cadence rises with speed: a slow walk at rest, a fast trot at full pace.
+    const norm = Math.min(1, speed / 12)
+    surfaceHum.nextStep = now + 0.46 - norm * 0.28
+    dogFootfalls(now, norm)
+    return
   }
-  gain.gain.setTargetAtTime(
-    muted ? 0.0001 : kind === 'dog' ? 0.022 : 0.06,
-    now,
-    0.12,
-  )
+
+  const { osc, osc2, gain } = surfaceHum
+  if (!osc || !osc2 || !gain) return
+  const norm = Math.min(1, Math.max(0, speed / 22))
+  osc.frequency.setTargetAtTime(52 + norm * 26, now, 0.18)
+  osc2.frequency.setTargetAtTime(104 + norm * 52, now, 0.18)
+  gain.gain.setTargetAtTime(muted ? 0.0001 : 0.06, now, 0.12)
 }
 
 export function stopSurfaceHum(): void {
   if (!surfaceHum) return
   const { osc, osc2, gain } = surfaceHum
   surfaceHum = null
+  if (!osc || !osc2 || !gain) return
   const now = osc.context.currentTime
   gain.gain.cancelScheduledValues(now)
   gain.gain.setTargetAtTime(0.0001, now, 0.08)

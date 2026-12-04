@@ -11,15 +11,15 @@ export interface FlightKeys {
   down: boolean
 }
 
-const MAX_TILT = THREE.MathUtils.degToRad(26)
-const YAW_RATE = 1.6
+const MAX_TILT = THREE.MathUtils.degToRad(30)
+const YAW_RATE = 2.1
 const HOVER_THRUST = 9.8
 const LIFT_THRUST = 7
 const HORIZONTAL_DRAG = 0.28
-const HORIZONTAL_THRUST_BOOST = 2.1
+const HORIZONTAL_THRUST_BOOST = 2.5
 const VERTICAL_DRAG = 1.1
-const MAX_HORIZONTAL_SPEED = 44
-const MAX_VERTICAL_SPEED = 14
+const MAX_HORIZONTAL_SPEED = 62
+const MAX_VERTICAL_SPEED = 20
 export const MIN_ALTITUDE = 2.6
 const MAX_ALTITUDE = 500
 export const BOUNDS = 1800
