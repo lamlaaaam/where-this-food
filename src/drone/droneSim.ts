@@ -63,9 +63,31 @@ interface ModeConfig {
   camera: {
     position: [number, number, number]
     look: [number, number, number]
+    fov: number
   }
   chase: { pitch: number; zoom: number }
   fpv: { pitch: number; zoomBoost: number }
+}
+
+/** MapLibre's default vertical field of view, in degrees. */
+const MAP_FOV = 36.87
+
+/**
+ * Places a chase camera behind `look` at the same downward angle as the map's
+ * pitch. Matching the map's perspective keeps the model's feet planted on the
+ * ground plane instead of floating over nearby roofs when the world rotates.
+ */
+function pitchedCamera(
+  look: [number, number, number],
+  distance: number,
+  mapPitch: number,
+): [number, number, number] {
+  const down = THREE.MathUtils.degToRad(90 - mapPitch)
+  return [
+    look[0],
+    look[1] + Math.sin(down) * distance,
+    look[2] + Math.cos(down) * distance,
+  ]
 }
 
 const MODES: Record<SimKind, ModeConfig> = {
@@ -85,7 +107,7 @@ const MODES: Record<SimKind, ModeConfig> = {
     `,
     hint: 'WASD to fly · Space/Shift for altitude · Esc to exit',
     radius: DRONE_RADIUS,
-    camera: { position: [0, 1.62, 9.5], look: [0, 1.24, 0] },
+    camera: { position: [0, 1.62, 9.5], look: [0, 1.24, 0], fov: 45 },
     chase: { pitch: 64, zoom: 16.8 },
     fpv: { pitch: 80, zoomBoost: 0.35 },
   },
@@ -104,7 +126,11 @@ const MODES: Record<SimKind, ModeConfig> = {
     `,
     hint: 'WASD to walk · Q/E to turn · Esc to exit',
     radius: 0.52,
-    camera: { position: [0, 2.05, 4.4], look: [0, 0.8, 0] },
+    camera: {
+      position: pitchedCamera([0, 0.8, 0], 4.57, 58),
+      look: [0, 0.8, 0],
+      fov: MAP_FOV,
+    },
     chase: { pitch: 58, zoom: 18.2 },
     fpv: { pitch: 77, zoomBoost: 0.55 },
   },
@@ -123,7 +149,11 @@ const MODES: Record<SimKind, ModeConfig> = {
     `,
     hint: 'WASD to drive · Q/E to steer · Esc to exit',
     radius: 2,
-    camera: { position: [0, 3.9, 10.4], look: [0, 1.15, 0] },
+    camera: {
+      position: pitchedCamera([0, 1.15, 0], 10.76, 62),
+      look: [0, 1.15, 0],
+      fov: MAP_FOV,
+    },
     chase: { pitch: 62, zoom: 17.6 },
     fpv: { pitch: 78, zoomBoost: 0.45 },
   },
@@ -185,7 +215,7 @@ function createVehicle(kind: SimKind): Vehicle {
   if (kind === 'drone') return new DroneFlight()
   if (kind === 'dog') {
     return new SurfaceVehicle({
-      spawn: { x: 95, y: 0, z: -60 },
+      spawn: { x: 150, y: 0, z: 370 },
       maxSpeed: 8,
       acceleration: 22,
       drag: 2.8,
@@ -403,7 +433,7 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
 
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(
-    45,
+    mode.camera.fov,
     window.innerWidth / window.innerHeight,
     0.1,
     200,
@@ -660,7 +690,7 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
       // Heading is applied by rotating the map bearing, so the model must stay
       // fixed relative to the camera or it would turn twice.
       model.group.rotation.set(0, 0, 0)
-      const baseY = kind === 'dog' ? 2.05 : 3.9
+      const baseY = mode.camera.position[1]
       const bob =
         kind === 'dog'
           ? Math.sin(elapsed * 6) * 0.012 * Math.min(1, vehicle.speed / 4)
