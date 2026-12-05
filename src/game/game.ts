@@ -36,7 +36,7 @@ import { triggerSixtySeven } from '../ui/sixtySeven'
 import { startShakeDetector } from '../ui/shake'
 import { msUntilNextPuzzle, puzzleNumber, singaporeDate } from './date'
 import { buildShareText, shareResults } from './share'
-import { averageScore, gameTotalDistribution, hasAttemptedDate, loadStats, markAttemptedDate, recordGame } from './stats'
+import { averageScore, gameTotalDistribution, hasAttemptedDate, loadStats, loadSummary, markAttemptedDate, recordGame, saveSummary } from './stats'
 import { ACHIEVEMENTS, announceAchievements, loadUnlocked } from './achievements'
 
 export class Game {
@@ -565,6 +565,7 @@ export class Game {
     this.setHomeVisible(false)
     const screen = this.screen()
     const attempted = hasAttemptedDate(this.puzzleDate)
+    const savedSummary = loadSummary(this.puzzleDate)
     screen.innerHTML = `
       <section class="menu">
         <div class="menu-glow"></div>
@@ -718,6 +719,7 @@ export class Game {
           </ul>
           <div class="menu-actions">
             <button class="btn primary large" id="start-game" type="button">${attempted ? 'Play again' : 'Start game'} <span>→</span></button>
+            ${attempted && savedSummary ? '<button class="btn ghost" id="view-final-score" type="button">Final score</button>' : ''}
             <button class="btn ghost" id="menu-achievements" type="button">Achievements</button>
             <button class="btn ghost" id="menu-stats" type="button">Stats</button>
           </div>
@@ -733,8 +735,23 @@ export class Game {
     if (totalValue) delete totalValue.dataset.value
 
     document.getElementById('start-game')?.addEventListener('click', () => this.startGame())
+    document
+      .getElementById('view-final-score')
+      ?.addEventListener('click', () => this.showSavedSummary())
     document.getElementById('menu-achievements')?.addEventListener('click', () => this.showAchievementsModal())
     document.getElementById('menu-stats')?.addEventListener('click', () => this.showStatsModal())
+  }
+
+  /** Reopens today's completed final-score page without replaying the run. */
+  private showSavedSummary(): void {
+    const saved = loadSummary(this.puzzleDate)
+    if (!saved) return
+    playSound('click')
+    this.roundScores = saved.rounds
+    this.totalScore = saved.totalScore
+    this.firstAttempt = false
+    this.achievementsEligible = false
+    this.renderSummary(true)
   }
 
   private async startGame(): Promise<void> {
@@ -1488,7 +1505,7 @@ export class Game {
     })
   }
 
-  private renderSummary(): void {
+  private renderSummary(replay = false): void {
     this.setPlayingLayout(false)
     this.inGame = false
     this.setHomeVisible(true)
@@ -1496,9 +1513,17 @@ export class Game {
     const maxTotal = CONFIG.totalRounds * CONFIG.maxRoundScore
     // Replays still show the running stats, but only the first attempt of the
     // day is recorded.
-    const stats = this.firstAttempt
-      ? recordGame(this.puzzleDate, this.totalScore)
-      : loadStats()
+    const stats =
+      !replay && this.firstAttempt
+        ? recordGame(this.puzzleDate, this.totalScore)
+        : loadStats()
+    if (!replay && this.firstAttempt) {
+      saveSummary({
+        date: this.puzzleDate,
+        totalScore: this.totalScore,
+        rounds: this.roundScores,
+      })
+    }
     const message =
       this.totalScore >= 450
         ? 'Hawker legend. You know this island by heart, can.'
@@ -1546,13 +1571,13 @@ export class Game {
     this.setText('hud-round', `${CONFIG.totalRounds} / ${CONFIG.totalRounds}`)
     this.setText('hud-total-value', String(this.totalScore))
     this.setText('hud-total-max', `/${maxTotal}`)
-    if (this.totalScore === 67) this.fireSixtySeven(true)
+    if (!replay && this.totalScore === 67) this.fireSixtySeven(true)
     this.announce(`Game complete. Final score ${this.totalScore} out of ${maxTotal}.`)
 
     animateOdometer(document.querySelector<HTMLElement>('.final-score-value'), this.totalScore, 1100)
     pulse(document.querySelector<HTMLElement>('.summary-card'), 'celebrate')
 
-    if (this.totalScore >= 200) {
+    if (!replay && this.totalScore >= 200) {
       const legendary = this.totalScore >= 450
       playSound(legendary ? 'fanfare' : 'success')
       bloom(
@@ -1601,8 +1626,10 @@ export class Game {
         haptic(20)
       }
     } else {
-      playSound('result')
-      haptic(12)
+      if (!replay) {
+        playSound('result')
+        haptic(12)
+      }
     }
 
     const earned: string[] = ['first-game']
@@ -1632,7 +1659,7 @@ export class Game {
     if (stats.currentStreak >= 7) earned.push('streak-7')
     if (stats.currentStreak >= 14) earned.push('streak-14')
     if (stats.currentStreak >= 30) earned.push('streak-30')
-    if (this.achievementsEligible) {
+    if (!replay && this.achievementsEligible) {
       window.setTimeout(() => announceAchievements(earned), 900)
     }
 

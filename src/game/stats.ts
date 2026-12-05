@@ -1,4 +1,5 @@
 import { CONFIG } from '../config'
+import type { RoundScore } from '../types'
 
 export interface GameStats {
   gamesPlayed: number
@@ -13,6 +14,7 @@ export interface GameStats {
 const STATS_KEY = 'wtf-stats-v1'
 const PLAYED_KEY = 'wtf-played-v1'
 const ATTEMPT_KEY = 'wtf-attempts-v1'
+const SUMMARY_KEY = 'wtf-summary-v1'
 
 function emptyStats(): GameStats {
   return {
@@ -133,6 +135,53 @@ export function recordGame(date: string, totalScore: number): GameStats {
   markPlayedDate(date)
   saveStats(stats)
   return stats
+}
+
+export interface SavedSummary {
+  date: string
+  totalScore: number
+  rounds: RoundScore[]
+}
+
+function isRoundScore(value: unknown): value is RoundScore {
+  if (!value || typeof value !== 'object') return false
+  const round = value as Partial<RoundScore>
+  return (
+    typeof round.round === 'number' &&
+    typeof round.score === 'number' &&
+    typeof round.placeName === 'string' &&
+    typeof round.hintsUsed === 'number' &&
+    typeof round.location === 'object' &&
+    round.location !== null &&
+    typeof round.location.lat === 'number' &&
+    typeof round.location.lng === 'number'
+  )
+}
+
+/** The completed run kept for today's final-score page. */
+export function loadSummary(date: string): SavedSummary | null {
+  try {
+    const raw = localStorage.getItem(SUMMARY_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw) as Partial<SavedSummary>
+    if (parsed.date !== date) return null
+    if (typeof parsed.totalScore !== 'number' || !Array.isArray(parsed.rounds)) {
+      return null
+    }
+    const rounds = parsed.rounds.filter(isRoundScore)
+    if (rounds.length !== CONFIG.totalRounds) return null
+    return { date, totalScore: parsed.totalScore, rounds }
+  } catch {
+    return null
+  }
+}
+
+export function saveSummary(summary: SavedSummary): void {
+  try {
+    localStorage.setItem(SUMMARY_KEY, JSON.stringify(summary))
+  } catch {
+    // ignore storage failures
+  }
 }
 
 export function averageScore(stats: GameStats): number {
