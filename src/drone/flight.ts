@@ -22,8 +22,24 @@ const MAX_HORIZONTAL_SPEED = 62
 const MAX_VERTICAL_SPEED = 20
 export const MIN_ALTITUDE = 2.6
 const MAX_ALTITUDE = 500
-export const BOUNDS = 1800
+const BOUNDS = 1800
 const SPAWN = new THREE.Vector3(0, 150, 120)
+
+/** Keeps a vehicle inside the baked city bounds, stopping it at the edge. */
+export function clampToBounds(
+  position: THREE.Vector3,
+  velocity: THREE.Vector3,
+  bounds = BOUNDS,
+): void {
+  if (Math.abs(position.x) > bounds) {
+    position.x = THREE.MathUtils.clamp(position.x, -bounds, bounds)
+    velocity.x = 0
+  }
+  if (Math.abs(position.z) > bounds) {
+    position.z = THREE.MathUtils.clamp(position.z, -bounds, bounds)
+    velocity.z = 0
+  }
+}
 
 /**
  * Arcade drone flight model. The drone hovers when level; tilting it redirects
@@ -112,13 +128,6 @@ export class DroneFlight {
       if (this.velocity.y > 0) this.velocity.y = 0
     }
 
-    if (Math.abs(this.position.x) > BOUNDS) {
-      this.position.x = THREE.MathUtils.clamp(this.position.x, -BOUNDS, BOUNDS)
-      this.velocity.x = 0
-    }
-    if (Math.abs(this.position.z) > BOUNDS) {
-      this.position.z = THREE.MathUtils.clamp(this.position.z, -BOUNDS, BOUNDS)
-      this.velocity.z = 0
-    }
+    clampToBounds(this.position, this.velocity)
   }
 }

@@ -2,7 +2,6 @@
   color-scheme: dark;
   /* Singapore kopitiam at night: flag red, hawker-sign gold, Peranakan teal. */
   --bg: #0b0908;
-  --bg-soft: #14100d;
   --panel: rgba(255, 255, 255, 0.045);
   --panel-strong: rgba(255, 255, 255, 0.08);
   --border: rgba(255, 255, 255, 0.1);
@@ -903,18 +902,6 @@ input {
   line-height: 1.5;
 }
 
-.menu-footer {
-  margin: 18px 0 0;
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.menu-footer strong {
-  color: var(--gold);
-}
-
 /* ---------- Play layout ---------- */
 
 .play {
@@ -1018,22 +1005,6 @@ input {
 
 .hints-note strong {
   color: var(--gold);
-}
-
-.panel-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.panel-head h2 {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 /* ---------- Daily puzzle fallback warning ---------- */
@@ -1504,24 +1475,6 @@ input {
 
 .map-footer .btn {
   flex: 0 0 auto;
-}
-
-.map-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  max-width: 220px;
-  color: #10161d;
-  font-family: inherit;
-}
-
-.map-info strong {
-  font-size: 13px;
-}
-
-.map-info span {
-  font-size: 11px;
-  line-height: 1.4;
 }
 
 .map-distance-label {
@@ -3331,10 +3284,6 @@ input {
   height: 100%;
   pointer-events: none;
   touch-action: none;
-}
-
-.drone-canvas.is-hidden {
-  display: none;
 }
 
 .drone-tint {

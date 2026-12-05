@@ -25,7 +25,7 @@ export function buildShareText(date: string, totalScore: number, rounds: RoundSc
   return `Where This Food #${num} ${totalScore}/${maxTotal}\n${grid}\n${details}`
 }
 
-export async function copyShareText(text: string): Promise<boolean> {
+async function copyShareText(text: string): Promise<boolean> {
   try {
     if (navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(text)
@@ -50,7 +50,7 @@ export async function copyShareText(text: string): Promise<boolean> {
   }
 }
 
-export type ShareOutcome = 'shared' | 'copied' | 'cancelled' | 'failed'
+type ShareOutcome = 'shared' | 'copied' | 'cancelled' | 'failed'
 
 /**
  * Uses the native share sheet when the browser offers one (mostly phones),

@@ -1,7 +1,7 @@
 import * as THREE from 'three'
-import { BOUNDS, type FlightKeys } from './flight'
+import { clampToBounds, type FlightKeys } from './flight'
 
-export interface SurfaceOptions {
+interface SurfaceOptions {
   spawn: { x: number; z: number; y?: number }
   maxSpeed: number
   acceleration: number
@@ -86,13 +86,6 @@ export class SurfaceVehicle {
     this.position.addScaledVector(this.velocity, dt)
     this.position.y = this.spawn.y
 
-    if (Math.abs(this.position.x) > BOUNDS) {
-      this.position.x = THREE.MathUtils.clamp(this.position.x, -BOUNDS, BOUNDS)
-      this.velocity.x = 0
-    }
-    if (Math.abs(this.position.z) > BOUNDS) {
-      this.position.z = THREE.MathUtils.clamp(this.position.z, -BOUNDS, BOUNDS)
-      this.velocity.z = 0
-    }
+    clampToBounds(this.position, this.velocity)
   }
 }

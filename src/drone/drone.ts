@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 
-export interface DroneModel {
+interface DroneModel {
   group: THREE.Group
   update(dt: number, speed: number): void
 }

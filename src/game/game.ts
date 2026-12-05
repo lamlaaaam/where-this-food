@@ -30,14 +30,77 @@ import {
   shake,
   wipe,
 } from '../ui/effects'
-import { getVolume, isMuted, playSound, setVolume } from '../ui/sound'
+import { getVolume, isMuted, playSound, setVolume, type SoundName } from '../ui/sound'
 import { isMusicEnabled, setMusicEnabled } from '../ui/music'
 import { triggerSixtySeven } from '../ui/sixtySeven'
 import { startShakeDetector } from '../ui/shake'
 import { msUntilNextPuzzle, puzzleNumber, singaporeDate } from './date'
 import { buildShareText, shareResults } from './share'
-import { averageScore, gameTotalDistribution, hasAttemptedDate, loadStats, loadSummary, markAttemptedDate, recordGame, saveSummary, type SavedSummary } from './stats'
+import {
+  averageScore,
+  gameTotalDistribution,
+  hasAttemptedDate,
+  loadStats,
+  loadSummary,
+  markAttemptedDate,
+  recordGame,
+  saveSummary,
+  type SavedAnswer,
+  type SavedSummary,
+} from './stats'
 import { ACHIEVEMENTS, announceAchievements, loadUnlocked } from './achievements'
+import type { SimKind } from '../drone/droneSim'
+
+const SIM_SECRETS: readonly SimKind[] = ['drone', 'dog', 'boat']
+
+function setupError(error?: string): string {
+  return error ? `<p class="setup-error">${escapeHtml(error)}</p>` : ''
+}
+
+type ResultTier = 'skip' | 'perfect' | 'good' | 'ok' | 'terrible'
+
+const RESULT_TIERS: Record<
+  ResultTier,
+  { title: string; badge: string; cardClass: string; sound: SoundName }
+> = {
+  skip: { title: 'Round skipped', badge: '→', cardClass: 'bad', sound: 'skip' },
+  perfect: {
+    title: 'Shiok! Pin-perfect',
+    badge: '✓',
+    cardClass: 'good perfect',
+    sound: 'perfect',
+  },
+  good: {
+    title: 'Wah, you know this place!',
+    badge: '★',
+    cardClass: 'good',
+    sound: 'cheer',
+  },
+  ok: { title: 'Not bad lah', badge: '👍', cardClass: 'ok', sound: 'applause' },
+  terrible: {
+    title: 'Wah lau, so far!',
+    badge: '👎',
+    cardClass: 'bad',
+    sound: 'boo',
+  },
+}
+
+function resultTier(breakdown: RoundBreakdown | null, skipped: boolean): ResultTier {
+  if (skipped || !breakdown) return 'skip'
+  if (breakdown.best.distanceMeters <= CONFIG.perfectDistanceMeters) return 'perfect'
+  if (breakdown.score >= 70) return 'good'
+  if (breakdown.score >= 25) return 'ok'
+  return 'terrible'
+}
+
+function summaryMessage(totalScore: number): string {
+  if (totalScore >= 450) return 'Hawker legend. You know this island by heart, can.'
+  if (totalScore >= 350) return 'Shiok ah! Serious foodie energy.'
+  if (totalScore >= 200) {
+    return 'Solid lah — a few more laps around the island and you are unstoppable.'
+  }
+  return 'Alamak. Every food journey starts somewhere — come back tomorrow!'
+}
 
 export class Game {
   private readonly root: HTMLElement
@@ -115,19 +178,14 @@ export class Game {
     if (now - this.secretAt > 2000) this.secretBuffer = ''
     this.secretAt = now
     this.secretBuffer = (this.secretBuffer + event.key.toLowerCase()).slice(-8)
-    if (this.secretBuffer.endsWith('drone')) {
+    const sim = SIM_SECRETS.find((word) => this.secretBuffer.endsWith(word))
+    if (sim) {
       this.secretBuffer = ''
-      this.openSim('drone')
-    } else if (this.secretBuffer.endsWith('dog')) {
-      this.secretBuffer = ''
-      this.openSim('dog')
-    } else if (this.secretBuffer.endsWith('boat')) {
-      this.secretBuffer = ''
-      this.openSim('boat')
+      this.openSim(sim)
     }
   }
 
-  private openSim(kind: 'drone' | 'dog' | 'boat'): void {
+  private openSim(kind: SimKind): void {
     if (this.simOpen) return
     this.simOpen = true
     playSound('whoosh')
@@ -243,19 +301,20 @@ export class Game {
   }
 
   private async fetchPuzzle(url: string): Promise<DailyPuzzle> {
+    const label = url.split('/').pop() ?? 'puzzle'
     const response = await fetch(url, { cache: 'no-store' })
     if (!response.ok) {
-      throw new Error(`Could not load ${url.split('/').pop()} (HTTP ${response.status}).`)
+      throw new Error(`Could not load ${label} (HTTP ${response.status}).`)
     }
 
     let puzzle: DailyPuzzle
     try {
       puzzle = (await response.json()) as DailyPuzzle
     } catch {
-      throw new Error(`${url.split('/').pop()} is not valid JSON.`)
+      throw new Error(`${label} is not valid JSON.`)
     }
 
-    this.validatePuzzle(puzzle, url.split('/').pop() ?? 'puzzle')
+    this.validatePuzzle(puzzle, label)
     return puzzle
   }
 
@@ -326,10 +385,7 @@ export class Game {
           <span class="brand-mark large">WTF</span>
           <h1>Where This Food</h1>
           <p class="lede">Add your Google Maps API key to <code>.env</code> and restart the app.</p>
-          ${error
-        ? `<p class="setup-error">${escapeHtml(error)}</p>`
-        : ''
-      }
+          ${setupError(error)}
           <pre class="env-example">VITE_GOOGLE_MAPS_API_KEY=your_key_here</pre>
           <p class="fineprint">
             Enable the Maps JavaScript API and Places API (New), then restrict the key by HTTP
@@ -356,10 +412,7 @@ export class Game {
           <span class="brand-mark large">WTF</span>
           <h1>Game configuration error</h1>
           <p class="lede">This build is missing its Google Maps configuration.</p>
-          ${error
-        ? `<p class="setup-error">${escapeHtml(error)}</p>`
-        : ''
-      }
+          ${setupError(error)}
           <p class="fineprint">Please check back later. No action is needed from players.</p>
         </div>
       </div>
@@ -688,13 +741,14 @@ export class Game {
           <span style="--x: 96%; --s: 2px; --t: 25s; --d: -4s; --drift: -16px"></span>
         </div>
         <div class="menu-card">
-          ${this.usingDefaultPuzzle
-        ? `<div class="menu-warning">
+          ${
+            this.usingDefaultPuzzle
+              ? `<div class="menu-warning">
                   <strong>⚠️ Daily puzzle generation failed</strong>
                   <span>You are playing a default generated puzzle from ${escapeHtml(this.puzzleDate)}. Today's shared puzzle could not be loaded.</span>
                 </div>`
-        : ''
-      }
+              : ''
+          }
           <h1>Where <em>This</em> Food?</h1>
           <p class="menu-tagline">One island. Five mystery food spots.</p>
           <p class="lede">
@@ -755,6 +809,14 @@ export class Game {
     this.renderSummary(true, !saved.complete)
   }
 
+  /** Every answer for the day, including rounds that were never played. */
+  private savedAnswers(): SavedAnswer[] {
+    return this.dailyPlaces.map((place) => ({
+      placeName: place.name,
+      location: { ...place.location },
+    }))
+  }
+
   /** Persists the in-progress first attempt so its answers stay viewable. */
   private saveProgress(): void {
     if (!this.firstAttempt) return
@@ -763,10 +825,7 @@ export class Game {
       totalScore: this.totalScore,
       rounds: this.roundScores,
       complete: false,
-      answers: this.dailyPlaces.map((place) => ({
-        placeName: place.name,
-        location: { ...place.location },
-      })),
+      answers: this.savedAnswers(),
     })
   }
 
@@ -1288,47 +1347,8 @@ export class Game {
     document.getElementById('result-modal')?.remove()
 
     const isLast = this.roundIndex === CONFIG.totalRounds - 1
-    const score = breakdown?.score ?? 0
-    const perfect =
-      breakdown !== null && breakdown.best.distanceMeters <= CONFIG.perfectDistanceMeters
-    const tier: 'skip' | 'perfect' | 'good' | 'ok' | 'terrible' =
-      skipped || !breakdown
-        ? 'skip'
-        : perfect
-          ? 'perfect'
-          : score >= 70
-            ? 'good'
-            : score >= 25
-              ? 'ok'
-              : 'terrible'
-    const title =
-      tier === 'skip'
-        ? 'Round skipped'
-        : tier === 'perfect'
-          ? 'Shiok! Pin-perfect'
-          : tier === 'good'
-            ? 'Wah, you know this place!'
-            : tier === 'ok'
-              ? 'Not bad lah'
-              : 'Wah lau, so far!'
-    const badge =
-      tier === 'skip'
-        ? '→'
-        : tier === 'perfect'
-          ? '✓'
-          : tier === 'good'
-            ? '★'
-            : tier === 'ok'
-              ? '👍'
-              : '👎'
-    const cardClass =
-      tier === 'perfect'
-        ? 'good perfect'
-        : tier === 'good'
-          ? 'good'
-          : tier === 'ok'
-            ? 'ok'
-            : 'bad'
+    const tier = resultTier(breakdown, skipped)
+    const { title, badge, cardClass, sound } = RESULT_TIERS[tier]
     const lead = skipped ? 'You skipped. The answer was' : 'The answer was'
     const note = skipped
       ? 'Skipping scores 0 and forfeits the unused-hint bonus. The green pin shows the answer.'
@@ -1392,20 +1412,7 @@ export class Game {
     }
 
     const modalElement = document.getElementById('result-modal')
-    const trapFocus = (event: KeyboardEvent): void => {
-      if (event.key !== 'Tab' || !modalElement) return
-      const focusables = [...modalElement.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')]
-      if (focusables.length === 0) return
-      const first = focusables[0]
-      const last = focusables[focusables.length - 1]
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault()
-        last.focus()
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault()
-        first.focus()
-      }
-    }
+    const trapFocus = (event: KeyboardEvent): void => trapTabKey(modalElement, event)
     document.addEventListener('keydown', trapFocus)
 
     const card = document.querySelector<HTMLElement>('#result-modal .modal')
@@ -1504,11 +1511,7 @@ export class Game {
       }
     }
 
-    if (tier === 'skip') playSound('skip')
-    else if (tier === 'perfect') playSound('perfect')
-    else if (tier === 'good') playSound('cheer')
-    else if (tier === 'ok') playSound('applause')
-    else playSound('boo')
+    playSound(sound)
 
     if (this.combo >= 2 && (tier === 'good' || tier === 'perfect')) {
       window.setTimeout(() => playSound('combo', this.combo + 2), 260)
@@ -1550,33 +1553,25 @@ export class Game {
     const screen = this.screen()
     const maxTotal = CONFIG.totalRounds * CONFIG.maxRoundScore
     const finalScore = incomplete ? 0 : this.totalScore
-    // Replays still show the running stats, but only the first attempt of the
-    // day is recorded.
+    // Replays and abandoned runs still show the running stats, but only the
+    // player's first completed attempt of the day is recorded.
+    const official = !replay && !incomplete
     const stats =
-      !replay && !incomplete && this.firstAttempt
+      official && this.firstAttempt
         ? recordGame(this.puzzleDate, this.totalScore)
         : loadStats()
-    if (!replay && !incomplete && this.firstAttempt) {
+    if (official && this.firstAttempt) {
       saveSummary({
         date: this.puzzleDate,
         totalScore: this.totalScore,
         rounds: this.roundScores,
         complete: true,
-        answers: this.dailyPlaces.map((place) => ({
-          placeName: place.name,
-          location: { ...place.location },
-        })),
+        answers: this.savedAnswers(),
       })
     }
     const message = incomplete
       ? 'Incomplete attempt — you left before finishing, so it scores 0. Here are the answers for the day.'
-      : this.totalScore >= 450
-        ? 'Hawker legend. You know this island by heart, can.'
-        : this.totalScore >= 350
-          ? 'Shiok ah! Serious foodie energy.'
-          : this.totalScore >= 200
-            ? 'Solid lah — a few more laps around the island and you are unstoppable.'
-            : 'Alamak. Every food journey starts somewhere — come back tomorrow!'
+      : summaryMessage(this.totalScore)
 
     screen.innerHTML = `
       <section class="summary">
@@ -1623,7 +1618,7 @@ export class Game {
     this.setText('hud-round', `${CONFIG.totalRounds} / ${CONFIG.totalRounds}`)
     this.setText('hud-total-value', String(finalScore))
     this.setText('hud-total-max', `/${maxTotal}`)
-    if (!replay && !incomplete && this.totalScore === 67) this.fireSixtySeven(true)
+    if (official && this.totalScore === 67) this.fireSixtySeven(true)
     this.announce(
       incomplete
         ? `Incomplete attempt. Final score 0 out of ${maxTotal}.`
@@ -1633,7 +1628,7 @@ export class Game {
     animateOdometer(document.querySelector<HTMLElement>('.final-score-value'), finalScore, 1100)
     pulse(document.querySelector<HTMLElement>('.summary-card'), 'celebrate')
 
-    if (!replay && !incomplete && this.totalScore >= 200) {
+    if (official && this.totalScore >= 200) {
       const legendary = this.totalScore >= 450
       playSound(legendary ? 'fanfare' : 'success')
       bloom(
@@ -1682,7 +1677,7 @@ export class Game {
         haptic(20)
       }
     } else {
-      if (!replay && !incomplete) {
+      if (official) {
         playSound('result')
         haptic(12)
       }
@@ -1715,7 +1710,7 @@ export class Game {
     if (stats.currentStreak >= 7) earned.push('streak-7')
     if (stats.currentStreak >= 14) earned.push('streak-14')
     if (stats.currentStreak >= 30) earned.push('streak-30')
-    if (!replay && !incomplete && this.achievementsEligible) {
+    if (official && this.achievementsEligible) {
       window.setTimeout(() => announceAchievements(earned), 900)
     }
 
@@ -1729,14 +1724,14 @@ export class Game {
       if (result === 'cancelled') return
       const ok = result !== 'failed'
       playSound(ok ? 'success' : 'error')
-      const message =
+      const shareMessage =
         result === 'shared'
           ? 'Results shared.'
           : result === 'copied'
             ? 'Results copied to clipboard.'
             : 'Could not share results.'
-      toast(message)
-      this.announce(message)
+      toast(shareMessage)
+      this.announce(shareMessage)
     })
     document
       .getElementById('summary-achievements')
@@ -1977,7 +1972,8 @@ export class Game {
       if (e.target === modal) close()
     })
     document.getElementById('lightbox-close')?.addEventListener('click', close)
-      ; (document.getElementById('lightbox-close') as HTMLButtonElement | null)?.focus()
+    const closeButton = document.getElementById('lightbox-close') as HTMLButtonElement | null
+    closeButton?.focus()
   }
 
   private showModal(title: string, bodyHtml: string): () => void {
@@ -2010,19 +2006,7 @@ export class Game {
         close()
         return
       }
-      if (e.key === 'Tab' && modal) {
-        const focusables = modal.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')
-        if (focusables.length === 0) return
-        const first = focusables[0]
-        const last = focusables[focusables.length - 1]
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault()
-          last.focus()
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault()
-          first.focus()
-        }
-      }
+      trapTabKey(modal, e)
     }
     document.addEventListener('keydown', onKey)
     modal?.addEventListener('click', (e) => {
@@ -2038,6 +2022,25 @@ function nextFrame(): Promise<void> {
   return new Promise((resolve) => {
     window.requestAnimationFrame(() => resolve())
   })
+}
+
+const FOCUSABLE_SELECTOR =
+  'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+
+/** Keeps Tab focus cycling inside an open modal. */
+function trapTabKey(modal: HTMLElement | null, event: KeyboardEvent): void {
+  if (event.key !== 'Tab' || !modal) return
+  const focusables = [...modal.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)]
+  if (focusables.length === 0) return
+  const first = focusables[0]
+  const last = focusables[focusables.length - 1]
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault()
+    last.focus()
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault()
+    first.focus()
+  }
 }
 
 function soundIcon(muted: boolean): string {

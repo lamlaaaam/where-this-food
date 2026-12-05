@@ -89,20 +89,23 @@ export function setMusicEnabled(value: boolean): void {
   }
 
   const ctx = ensureAudioContext()
-  if (ctx && bus) {
-    const target = value && !document.hidden ? MUSIC_LEVEL : 0
-    bus.gain.cancelScheduledValues(ctx.currentTime)
-    bus.gain.setTargetAtTime(target, ctx.currentTime, 0.25)
-  }
+  if (ctx) fadeMusic(ctx, 0.25)
   if (value) {
     nextBarTime = 0
     startTicking()
   }
 }
 
-export function toggleMusic(): boolean {
-  setMusicEnabled(!enabled)
-  return enabled
+/** Target gain for the music bus given the enabled/visibility state. */
+function musicTarget(): number {
+  return enabled && !document.hidden ? MUSIC_LEVEL : 0
+}
+
+/** Fades the music bus to the level implied by the enabled/visibility state. */
+function fadeMusic(ctx: AudioContext, ramp: number): void {
+  if (!bus) return
+  bus.gain.cancelScheduledValues(ctx.currentTime)
+  bus.gain.setTargetAtTime(musicTarget(), ctx.currentTime, ramp)
 }
 
 /** Starts the loop as soon as the browser permits audio (and on the first gesture otherwise). */
@@ -129,11 +132,7 @@ export function startMusic(): void {
 
   document.addEventListener('visibilitychange', () => {
     const ctx = ensureAudioContext()
-    if (ctx && bus) {
-      const target = enabled && !document.hidden ? MUSIC_LEVEL : 0
-      bus.gain.cancelScheduledValues(ctx.currentTime)
-      bus.gain.setTargetAtTime(target, ctx.currentTime, 0.2)
-    }
+    if (ctx) fadeMusic(ctx, 0.2)
     if (!document.hidden) {
       nextBarTime = 0
       startTicking()
@@ -171,7 +170,7 @@ function buildBus(ctx: AudioContext): void {
   if (!master) return
 
   bus = ctx.createGain()
-  const target = enabled && !document.hidden ? MUSIC_LEVEL : 0
+  const target = musicTarget()
   bus.gain.setValueAtTime(0.0001, ctx.currentTime)
   bus.gain.exponentialRampToValueAtTime(Math.max(0.0001, target), ctx.currentTime + (target ? 3 : 0.05))
   bus.connect(master)

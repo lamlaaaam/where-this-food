@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 
-export interface BoatModel {
+interface BoatModel {
   group: THREE.Group
   update(dt: number, speed: number): void
 }
@@ -194,16 +194,14 @@ export function createBoat(): BoatModel {
   visual.add(lowerUnit)
 
   const foamTexture = createFoamTexture()
-  const wash = new THREE.Mesh(
-    new THREE.PlaneGeometry(2.1, 4.4),
-    new THREE.MeshBasicMaterial({
-      map: foamTexture,
-      transparent: true,
-      opacity: 0.22,
-      depthWrite: false,
-      color: 0xdff3ff,
-    }),
-  )
+  const washMaterial = new THREE.MeshBasicMaterial({
+    map: foamTexture,
+    transparent: true,
+    opacity: 0.22,
+    depthWrite: false,
+    color: 0xdff3ff,
+  })
+  const wash = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 4.4), washMaterial)
   wash.rotation.x = -Math.PI / 2
   wash.position.y = 0.03
   visual.add(wash)
@@ -244,7 +242,7 @@ export function createBoat(): BoatModel {
       visual.rotation.z = Math.sin(elapsed * 1.1) * 0.018
       visual.rotation.x = -0.025 - norm * 0.03 + Math.sin(elapsed * 1.9) * 0.012
       washOpacity = THREE.MathUtils.damp(washOpacity, 0.14 + norm * 0.2, 4, dt)
-      ;(wash.material as THREE.MeshBasicMaterial).opacity = washOpacity
+      washMaterial.opacity = washOpacity
 
       const length = 1.5 + norm * 8
       for (const wake of wakes) {

@@ -20,16 +20,11 @@ import {
   startSurfaceHum,
   stopDroneHum,
   stopSurfaceHum,
-  type SurfaceHumKind,
 } from '../ui/sound'
 
 export type SimKind = 'drone' | 'dog' | 'boat'
 
 let active: (() => void) | null = null
-
-export function isSimOpen(): boolean {
-  return active !== null
-}
 
 const ORIGIN = { lat: 1.281, lng: 103.858 }
 const M_PER_DEG_LAT = 110540
@@ -53,7 +48,6 @@ interface Vehicle {
 }
 
 interface ModeConfig {
-  kind: SimKind
   label: string
   controls: string
   readout: string
@@ -92,7 +86,6 @@ function pitchedCamera(
 
 const MODES: Record<SimKind, ModeConfig> = {
   drone: {
-    kind: 'drone',
     label: 'Drone',
     controls: `
       <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> pitch / roll</span>
@@ -112,7 +105,6 @@ const MODES: Record<SimKind, ModeConfig> = {
     fpv: { pitch: 80, zoomBoost: 0.35 },
   },
   dog: {
-    kind: 'dog',
     label: 'Dog',
     controls: `
       <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</span>
@@ -135,7 +127,6 @@ const MODES: Record<SimKind, ModeConfig> = {
     fpv: { pitch: 77, zoomBoost: 0.55 },
   },
   boat: {
-    kind: 'boat',
     label: 'Boat',
     controls: `
       <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> throttle / drift</span>
@@ -489,7 +480,7 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
     if (event.code === 'KeyR') {
       event.preventDefault()
       vehicle.reset()
-      toast(kind === 'drone' ? 'Drone reset' : kind === 'dog' ? 'Dog reset' : 'Boat reset')
+      toast(`${mode.label} reset`)
       return
     }
     if (event.code === 'KeyC') {
@@ -571,13 +562,14 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
     )
   }
 
+  const blockedTests: Record<SimKind, (x: number, z: number) => boolean> = {
+    drone: droneBlockedAt,
+    dog: dogBlockedAt,
+    boat: boatBlockedAt,
+  }
+
   const blockedAt = (x: number, z: number): boolean => {
-    const test =
-      kind === 'drone'
-        ? droneBlockedAt
-        : kind === 'dog'
-          ? dogBlockedAt
-          : boatBlockedAt
+    const test = blockedTests[kind]
     if (test(x, z)) return true
     const radius = mode.radius
     for (let i = 0; i < 12; i++) {
@@ -753,15 +745,10 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
 
   active = close
   if (kind === 'drone') startDroneHum()
-  else startSurfaceHum(kind as SurfaceHumKind)
+  else startSurfaceHum(kind)
   toast('Loading Singapore…', 6000)
-  setTimeout(() => {
+  window.setTimeout(() => {
     if (!closed) toast(mode.hint, 4200)
   }, 1800)
   tick()
-}
-
-/** Backwards-compatible entry point for the drone-only launcher. */
-export function startDroneSim(onClose?: () => void): void {
-  startSim('drone', onClose)
 }

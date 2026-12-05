@@ -165,7 +165,7 @@ function tick(time: number): void {
   }
 }
 
-export interface BurstOptions {
+interface BurstOptions {
   x: number
   y: number
   count?: number
@@ -223,7 +223,7 @@ export function burst(options: BurstOptions): void {
   if (!frame) frame = requestAnimationFrame(tick)
 }
 
-export interface RainOptions {
+interface RainOptions {
   count?: number
   colors?: readonly string[]
   speed?: number
@@ -269,40 +269,41 @@ export function rain(options: RainOptions = {}): void {
   if (!frame) frame = requestAnimationFrame(tick)
 }
 
+/**
+ * Creates a one-shot effect element that removes itself when its animation
+ * ends, with a timeout as a safety net for reduced/blocked animations.
+ */
+function mountEffect(className: string, timeoutMs: number): HTMLDivElement {
+  const element = document.createElement('div')
+  element.className = className
+  document.body.appendChild(element)
+  element.addEventListener('animationend', () => element.remove(), { once: true })
+  window.setTimeout(() => element.remove(), timeoutMs)
+  return element
+}
+
 export function bloom(x: number, y: number, color = '#ff7a1a', size = 320): void {
   if (prefersReducedMotion()) return
-  const element = document.createElement('div')
-  element.className = 'fx-bloom'
+  const element = mountEffect('fx-bloom', 1400)
   element.style.left = `${x}px`
   element.style.top = `${y}px`
   element.style.setProperty('--bloom-size', `${size}px`)
   element.style.setProperty('--bloom-color', color)
-  document.body.appendChild(element)
-  element.addEventListener('animationend', () => element.remove(), { once: true })
-  window.setTimeout(() => element.remove(), 1400)
 }
 
 export function flash(color = 'rgba(255, 190, 110, 0.32)', durationMs = 600): void {
   if (prefersReducedMotion()) return
-  const element = document.createElement('div')
-  element.className = 'fx-flash'
+  const element = mountEffect('fx-flash', durationMs + 400)
   element.style.setProperty('--flash-color', color)
   element.style.setProperty('--flash-duration', `${durationMs}ms`)
-  document.body.appendChild(element)
-  element.addEventListener('animationend', () => element.remove(), { once: true })
-  window.setTimeout(() => element.remove(), durationMs + 400)
 }
 
 export function floatScore(text: string, x: number, y: number): void {
   if (prefersReducedMotion()) return
-  const element = document.createElement('div')
-  element.className = 'score-float'
+  const element = mountEffect('score-float', 1400)
   element.textContent = text
   element.style.left = `${x}px`
   element.style.top = `${y}px`
-  document.body.appendChild(element)
-  element.addEventListener('animationend', () => element.remove(), { once: true })
-  window.setTimeout(() => element.remove(), 1400)
 }
 
 /** Re-triggers a one-shot CSS animation class on an element. */
@@ -325,16 +326,21 @@ export function shake(element: HTMLElement | null): void {
   pulse(element, 'fx-shake')
 }
 
-const numberAnimations = new WeakMap<HTMLElement, number>()
+const valueAnimations = new WeakMap<HTMLElement, number>()
 
-export function animateNumber(element: HTMLElement | null, to: number, duration = 650): void {
-  if (!element) return
-
-  const previous = numberAnimations.get(element)
+/** Shared eased count-up driver; callers decide how each frame is drawn. */
+function animateValue(
+  element: HTMLElement,
+  to: number,
+  duration: number,
+  render: (value: number, progress: number, time: number) => void,
+): void {
+  const previous = valueAnimations.get(element)
   if (previous) cancelAnimationFrame(previous)
 
   if (prefersReducedMotion()) {
     element.textContent = String(to)
+    element.dataset.value = String(to)
     return
   }
 
@@ -345,29 +351,32 @@ export function animateNumber(element: HTMLElement | null, to: number, duration 
   const step = (time: number): void => {
     const progress = Math.min(1, (time - start) / duration)
     const eased = 1 - Math.pow(1 - progress, 3)
-    element.textContent = String(Math.round(from + (to - from) * eased))
+    render(Math.round(from + (to - from) * eased), progress, time)
     if (progress < 1) {
-      numberAnimations.set(element, requestAnimationFrame(step))
+      valueAnimations.set(element, requestAnimationFrame(step))
     } else {
       element.textContent = String(to)
-      numberAnimations.delete(element)
+      valueAnimations.delete(element)
     }
   }
 
-  numberAnimations.set(element, requestAnimationFrame(step))
+  valueAnimations.set(element, requestAnimationFrame(step))
+}
+
+export function animateNumber(element: HTMLElement | null, to: number, duration = 650): void {
+  if (!element) return
+  animateValue(element, to, duration, (value) => {
+    element.textContent = String(value)
+  })
 }
 
 /** Expanding ring at a point on the screen, used when a pin is dropped. */
 export function ripple(x: number, y: number, color = 'rgba(255, 122, 26, 0.85)'): void {
   if (prefersReducedMotion()) return
-  const element = document.createElement('div')
-  element.className = 'fx-ripple'
+  const element = mountEffect('fx-ripple', 1000)
   element.style.left = `${x}px`
   element.style.top = `${y}px`
   element.style.setProperty('--ripple-color', color)
-  document.body.appendChild(element)
-  element.addEventListener('animationend', () => element.remove(), { once: true })
-  window.setTimeout(() => element.remove(), 1000)
 }
 
 /** Short haptic buzz, ignored on devices without vibration support. */
@@ -381,7 +390,7 @@ export function haptic(pattern: number | number[]): void {
   }
 }
 
-export interface FireworkOptions {
+interface FireworkOptions {
   count?: number
   colors?: readonly string[]
 }
@@ -422,8 +431,6 @@ export function finaleBars(durationMs = 1700): void {
   window.setTimeout(() => element.remove(), durationMs + 500)
 }
 
-const odometerAnimations = new WeakMap<HTMLElement, number>()
-
 /**
  * Slot-machine style odometer: digits wobble and then snap into place.
  * Uses plain text so gradient text styles keep working.
@@ -431,46 +438,19 @@ const odometerAnimations = new WeakMap<HTMLElement, number>()
 export function animateOdometer(element: HTMLElement | null, to: number, duration = 900): void {
   if (!element) return
 
-  const previous = odometerAnimations.get(element)
-  if (previous) cancelAnimationFrame(previous)
-
-  if (prefersReducedMotion()) {
-    element.textContent = String(to)
-    element.dataset.value = String(to)
-    return
-  }
-
-  const from = Number(element.dataset.value ?? element.textContent ?? 0) || 0
-  element.dataset.value = String(to)
-  const start = performance.now()
   let lastDraw = 0
-
-  const step = (time: number): void => {
-    const progress = Math.min(1, (time - start) / duration)
-    if (time - lastDraw > 45 || progress === 1) {
-      lastDraw = time
-      const eased = 1 - Math.pow(1 - progress, 3)
-      const value = Math.round(from + (to - from) * eased)
-      const digits = String(value)
-      const settledFrom = digits.length - Math.floor(progress * digits.length)
-
-      element.textContent = digits
-        .split('')
-        .map((digit, index) =>
-          index >= settledFrom ? digit : String(Math.floor(Math.random() * 10)),
-        )
-        .join('')
-    }
-
-    if (progress < 1) {
-      odometerAnimations.set(element, requestAnimationFrame(step))
-    } else {
-      element.textContent = String(to)
-      odometerAnimations.delete(element)
-    }
-  }
-
-  odometerAnimations.set(element, requestAnimationFrame(step))
+  animateValue(element, to, duration, (value, progress, time) => {
+    if (time - lastDraw <= 45 && progress !== 1) return
+    lastDraw = time
+    const digits = String(value)
+    const settledFrom = digits.length - Math.floor(progress * digits.length)
+    element.textContent = digits
+      .split('')
+      .map((digit, index) =>
+        index >= settledFrom ? digit : String(Math.floor(Math.random() * 10)),
+      )
+      .join('')
+  })
 }
 
 /** Full-screen wipe used between rounds. Runs the callback mid-wipe. */

@@ -1,8 +1,6 @@
 export interface BuildingCollider {
   /** Tallest building top containing the point, or 0 for open ground. */
   heightAt(x: number, z: number): number
-  /** Lowest building base containing the point, or 0 for open ground. */
-  baseAt(x: number, z: number): number
   /** True when the point sits inside a building volume at this altitude. */
   isSolidAt(x: number, z: number, y: number): boolean
 }
@@ -16,36 +14,40 @@ interface CityData {
   buildings: number[][]
 }
 
+interface Bounds {
+  minX: number
+  maxX: number
+  minZ: number
+  maxZ: number
+}
+
 const CELL_SIZE = 40
 
-/**
- * Spatial index over the baked OSM building footprints. The same world-space
- * data that shaped the city is used to keep the drone from flying through it.
- * Buildings are stored as `[height, x1, z1, x2, z2, ...]`.
- */
-export function createBuildingCollider(data: CityData): BuildingCollider {
-  const cells = new Map<string, number[]>()
-  const bounds: Array<[number, number, number, number]> = []
-  const buildings = data.buildings
+/** Bounding box of a flat `[x1, z1, x2, z2, ...]` ring. */
+function flatBounds(flat: number[], offset = 0): Bounds {
+  let minX = Infinity
+  let maxX = -Infinity
+  let minZ = Infinity
+  let maxZ = -Infinity
+  for (let i = offset; i < flat.length; i += 2) {
+    const x = flat[i]
+    const z = flat[i + 1]
+    if (x < minX) minX = x
+    if (x > maxX) maxX = x
+    if (z < minZ) minZ = z
+    if (z > maxZ) maxZ = z
+  }
+  return { minX, maxX, minZ, maxZ }
+}
 
-  for (let i = 0; i < buildings.length; i++) {
-    const flat = buildings[i]
-    if (!flat || flat.length < 7) continue
-
-    let minX = Infinity
-    let maxX = -Infinity
-    let minZ = Infinity
-    let maxZ = -Infinity
-    for (let p = 1; p < flat.length; p += 2) {
-      const x = flat[p]
-      const z = flat[p + 1]
-      if (x < minX) minX = x
-      if (x > maxX) maxX = x
-      if (z < minZ) minZ = z
-      if (z > maxZ) maxZ = z
-    }
-    bounds[i] = [minX, maxX, minZ, maxZ]
-
+/** Buckets items into a square grid so point lookups only test nearby shapes. */
+function buildGrid<T>(
+  items: readonly T[],
+  boundsOf: (item: T) => Bounds,
+): Map<string, T[]> {
+  const cells = new Map<string, T[]>()
+  for (const item of items) {
+    const { minX, maxX, minZ, maxZ } = boundsOf(item)
     const x0 = Math.floor(minX / CELL_SIZE)
     const x1 = Math.floor(maxX / CELL_SIZE)
     const z0 = Math.floor(minZ / CELL_SIZE)
@@ -58,33 +60,55 @@ export function createBuildingCollider(data: CityData): BuildingCollider {
           bucket = []
           cells.set(key, bucket)
         }
-        bucket.push(i)
+        bucket.push(item)
       }
     }
   }
+  return cells
+}
+
+function gridAt<T>(
+  cells: Map<string, T[]>,
+  x: number,
+  z: number,
+): T[] | undefined {
+  return cells.get(`${Math.floor(x / CELL_SIZE)}:${Math.floor(z / CELL_SIZE)}`)
+}
+
+/**
+ * Spatial index over the baked OSM building footprints. The same world-space
+ * data that shaped the city is used to keep the drone from flying through it.
+ * Buildings are stored as `[height, x1, z1, x2, z2, ...]`.
+ */
+export function createBuildingCollider(data: CityData): BuildingCollider {
+  const buildings = data.buildings
+  const bounds = buildings.map((flat) =>
+    flat.length >= 7 ? flatBounds(flat, 1) : null,
+  )
+  const valid = buildings
+    .map((_, index) => index)
+    .filter((index) => bounds[index] !== null)
+  const cells = buildGrid(valid, (index) => bounds[index]!)
 
   const heightAt = (x: number, z: number): number => {
-    const bucket = cells.get(
-      `${Math.floor(x / CELL_SIZE)}:${Math.floor(z / CELL_SIZE)}`,
-    )
+    const bucket = gridAt(cells, x, z)
     if (!bucket) return 0
 
     let height = 0
     for (const index of bucket) {
       const flat = buildings[index]
-      if (flat[0] <= height) continue
-      const [minX, maxX, minZ, maxZ] = bounds[index]
-      if (x < minX || x > maxX || z < minZ || z > maxZ) continue
-      if (flat[0] > height && pointInPolygon(x, z, flat)) {
-        height = flat[0]
+      const box = bounds[index]
+      if (!box || flat[0] <= height) continue
+      if (x < box.minX || x > box.maxX || z < box.minZ || z > box.maxZ) {
+        continue
       }
+      if (pointInPolygon(x, z, flat)) height = flat[0]
     }
     return height
   }
 
   return {
     heightAt,
-    baseAt: (x, z) => (heightAt(x, z) > 0 ? 0 : 0),
     isSolidAt: (x, z, y) => y >= 0 && y < heightAt(x, z),
   }
 }
@@ -122,15 +146,11 @@ export interface FeatureLike {
   properties: Record<string, unknown> | null
 }
 
-interface WorldPolygon {
+interface WorldPolygon extends Bounds {
   minHeight: number
   maxHeight: number
   outer: number[]
   holes: number[][]
-  minX: number
-  maxX: number
-  minZ: number
-  maxZ: number
 }
 
 /**
@@ -182,53 +202,19 @@ export function createFeatureCollider(
         .map((ring) => projectRing(ring))
         .filter((ring) => ring.length >= 6)
 
-      let minX = Infinity
-      let maxX = -Infinity
-      let minZ = Infinity
-      let maxZ = -Infinity
-      for (let i = 0; i < outer.length; i += 2) {
-        const x = outer[i]
-        const z = outer[i + 1]
-        if (x < minX) minX = x
-        if (x > maxX) maxX = x
-        if (z < minZ) minZ = z
-        if (z > maxZ) maxZ = z
-      }
-
       polygons.push({
         minHeight,
         maxHeight,
         outer,
         holes,
-        minX,
-        maxX,
-        minZ,
-        maxZ,
+        ...flatBounds(outer),
       })
     }
   }
 
-  const cells = new Map<string, WorldPolygon[]>()
-  for (const polygon of polygons) {
-    const x0 = Math.floor(polygon.minX / CELL_SIZE)
-    const x1 = Math.floor(polygon.maxX / CELL_SIZE)
-    const z0 = Math.floor(polygon.minZ / CELL_SIZE)
-    const z1 = Math.floor(polygon.maxZ / CELL_SIZE)
-    for (let cx = x0; cx <= x1; cx++) {
-      for (let cz = z0; cz <= z1; cz++) {
-        const key = `${cx}:${cz}`
-        let bucket = cells.get(key)
-        if (!bucket) {
-          bucket = []
-          cells.set(key, bucket)
-        }
-        bucket.push(polygon)
-      }
-    }
-  }
-
+  const cells = buildGrid(polygons, (polygon) => polygon)
   const bucketAt = (x: number, z: number): WorldPolygon[] | undefined =>
-    cells.get(`${Math.floor(x / CELL_SIZE)}:${Math.floor(z / CELL_SIZE)}`)
+    gridAt(cells, x, z)
 
   const contains = (polygon: WorldPolygon, x: number, z: number): boolean => {
     if (
@@ -258,17 +244,6 @@ export function createFeatureCollider(
       }
       return height
     },
-    baseAt(x: number, z: number): number {
-      const bucket = bucketAt(x, z)
-      if (!bucket) return 0
-      let base = Infinity
-      for (const polygon of bucket) {
-        if (polygon.minHeight < base && contains(polygon, x, z)) {
-          base = polygon.minHeight
-        }
-      }
-      return Number.isFinite(base) ? base : 0
-    },
     isSolidAt(x: number, z: number, y: number): boolean {
       const bucket = bucketAt(x, z)
       if (!bucket) return false
@@ -291,21 +266,7 @@ export function createFeatureCollider(
  * and the boat on the water.
  */
 export function createWaterCollider(data: { water: number[][] }): WaterCollider {
-  const entries = data.water.map((flat) => {
-    let minX = Infinity
-    let maxX = -Infinity
-    let minZ = Infinity
-    let maxZ = -Infinity
-    for (let i = 0; i < flat.length; i += 2) {
-      const x = flat[i]
-      const z = flat[i + 1]
-      if (x < minX) minX = x
-      if (x > maxX) maxX = x
-      if (z < minZ) minZ = z
-      if (z > maxZ) maxZ = z
-    }
-    return { flat, minX, maxX, minZ, maxZ }
-  })
+  const entries = data.water.map((flat) => ({ flat, ...flatBounds(flat) }))
   return {
     isWater(x: number, z: number): boolean {
       for (const entry of entries) {

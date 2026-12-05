@@ -1,6 +1,6 @@
 import { CONFIG } from '../config'
 
-export interface AttemptInput {
+interface AttemptInput {
   distanceMeters: number
 }
 

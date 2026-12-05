@@ -1,7 +1,7 @@
 import { haptic } from '../ui/effects'
 import { playSound } from '../ui/sound'
 
-export interface Achievement {
+interface Achievement {
   id: string
   name: string
   description: string

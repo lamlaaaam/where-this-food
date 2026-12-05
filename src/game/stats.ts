@@ -1,7 +1,7 @@
 import { CONFIG } from '../config'
 import type { RoundScore } from '../types'
 
-export interface GameStats {
+interface GameStats {
   gamesPlayed: number
   currentStreak: number
   maxStreak: number
@@ -96,7 +96,7 @@ function addDate(key: string, date: string): void {
   }
 }
 
-export function hasPlayedDate(date: string): boolean {
+function hasPlayedDate(date: string): boolean {
   return readDates(PLAYED_KEY).includes(date)
 }
 

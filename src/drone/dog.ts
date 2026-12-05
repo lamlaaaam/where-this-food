@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 
-export interface DogModel {
+interface DogModel {
   group: THREE.Group
   update(dt: number, speed: number): void
 }

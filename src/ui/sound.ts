@@ -617,17 +617,22 @@ export function setDroneHum(speed: number): void {
   droneHum.gain.gain.setTargetAtTime(muted ? 0.0001 : 0.05, now, 0.1)
 }
 
+/** Fades a continuous hum out and stops its oscillators. */
+function fadeOutHum(gain: GainNode, oscillators: OscillatorNode[]): void {
+  const now = oscillators[0].context.currentTime
+  gain.gain.cancelScheduledValues(now)
+  gain.gain.setTargetAtTime(0.0001, now, 0.08)
+  for (const osc of oscillators) osc.stop(now + 0.5)
+}
+
 export function stopDroneHum(): void {
   if (!droneHum) return
   const { osc, gain } = droneHum
   droneHum = null
-  const now = osc.context.currentTime
-  gain.gain.cancelScheduledValues(now)
-  gain.gain.setTargetAtTime(0.0001, now, 0.08)
-  osc.stop(now + 0.5)
+  fadeOutHum(gain, [osc])
 }
 
-export type SurfaceHumKind = 'dog' | 'boat'
+type SurfaceHumKind = 'dog' | 'boat'
 
 interface SurfaceHum {
   kind: SurfaceHumKind
@@ -733,9 +738,5 @@ export function stopSurfaceHum(): void {
   const { osc, osc2, gain } = surfaceHum
   surfaceHum = null
   if (!osc || !osc2 || !gain) return
-  const now = osc.context.currentTime
-  gain.gain.cancelScheduledValues(now)
-  gain.gain.setTargetAtTime(0.0001, now, 0.08)
-  osc.stop(now + 0.5)
-  osc2.stop(now + 0.5)
+  fadeOutHum(gain, [osc, osc2])
 }

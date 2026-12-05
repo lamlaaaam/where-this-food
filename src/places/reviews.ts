@@ -1,6 +1,6 @@
 import type { ReviewData } from '../types'
 
-export interface StarReview {
+interface StarReview {
   star: number
   review: ReviewData
 }
@@ -130,7 +130,7 @@ function isLowSignalReview(text: string): boolean {
  * Masks phrases that would give the answer away. The replacement is always the
  * same width (`***`) so the redaction does not leak the original word length.
  */
-export function redactReviewText(text: string, place: { name: string; address?: string }): string {
+function redactReviewText(text: string, place: { name: string; address?: string }): string {
   const phrases = leakPhrases(place).sort((a, b) => b.length - a.length)
   let redacted = text
   for (const phrase of phrases) {
