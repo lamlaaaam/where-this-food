@@ -1824,6 +1824,15 @@ input {
   color: var(--bad);
 }
 
+.round-row.not-played {
+  border-style: dashed;
+  opacity: 0.72;
+}
+
+.round-row.not-played .round-score {
+  color: var(--muted);
+}
+
 /* ---------- Setup ---------- */
 
 .setup {

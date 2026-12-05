@@ -44,6 +44,8 @@ export interface RoundScore {
   score: number
   placeName: string
   skipped?: boolean
+  /** True when the round was never played because the attempt was abandoned. */
+  notPlayed?: boolean
   hintsUsed: number
   bestDistanceMeters: number | null
   location: google.maps.LatLngLiteral

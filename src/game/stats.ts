@@ -137,10 +137,17 @@ export function recordGame(date: string, totalScore: number): GameStats {
   return stats
 }
 
+export interface SavedAnswer {
+  placeName: string
+  location: google.maps.LatLngLiteral
+}
+
 export interface SavedSummary {
   date: string
   totalScore: number
   rounds: RoundScore[]
+  complete: boolean
+  answers: SavedAnswer[]
 }
 
 function isRoundScore(value: unknown): value is RoundScore {
@@ -158,7 +165,26 @@ function isRoundScore(value: unknown): value is RoundScore {
   )
 }
 
-/** The completed run kept for today's final-score page. */
+function isSavedAnswer(value: unknown): value is SavedAnswer {
+  if (!value || typeof value !== 'object') return false
+  const answer = value as Partial<SavedAnswer>
+  return (
+    typeof answer.placeName === 'string' &&
+    typeof answer.location === 'object' &&
+    answer.location !== null &&
+    typeof answer.location.lat === 'number' &&
+    typeof answer.location.lng === 'number'
+  )
+}
+
+function answersFromRounds(rounds: RoundScore[]): SavedAnswer[] {
+  return rounds.map((round) => ({
+    placeName: round.placeName,
+    location: { ...round.location },
+  }))
+}
+
+/** The run kept for today's final-score page, complete or abandoned. */
 export function loadSummary(date: string): SavedSummary | null {
   try {
     const raw = localStorage.getItem(SUMMARY_KEY)
@@ -169,8 +195,26 @@ export function loadSummary(date: string): SavedSummary | null {
       return null
     }
     const rounds = parsed.rounds.filter(isRoundScore)
-    if (rounds.length !== CONFIG.totalRounds) return null
-    return { date, totalScore: parsed.totalScore, rounds }
+    const answers = Array.isArray(parsed.answers)
+      ? parsed.answers.filter(isSavedAnswer)
+      : answersFromRounds(rounds)
+    // Summaries saved before incomplete-attempt support have no flag; a full
+    // set of rounds means that run was completed.
+    const complete =
+      parsed.complete === true ||
+      (parsed.complete === undefined && rounds.length === CONFIG.totalRounds)
+    if (complete) {
+      if (rounds.length !== CONFIG.totalRounds) return null
+      return {
+        date,
+        totalScore: parsed.totalScore,
+        rounds,
+        complete: true,
+        answers: answers.length === CONFIG.totalRounds ? answers : answersFromRounds(rounds),
+      }
+    }
+    if (answers.length !== CONFIG.totalRounds) return null
+    return { date, totalScore: parsed.totalScore, rounds, complete: false, answers }
   } catch {
     return null
   }

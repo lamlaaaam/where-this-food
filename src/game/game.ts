@@ -36,7 +36,7 @@ import { triggerSixtySeven } from '../ui/sixtySeven'
 import { startShakeDetector } from '../ui/shake'
 import { msUntilNextPuzzle, puzzleNumber, singaporeDate } from './date'
 import { buildShareText, shareResults } from './share'
-import { averageScore, gameTotalDistribution, hasAttemptedDate, loadStats, loadSummary, markAttemptedDate, recordGame, saveSummary } from './stats'
+import { averageScore, gameTotalDistribution, hasAttemptedDate, loadStats, loadSummary, markAttemptedDate, recordGame, saveSummary, type SavedSummary } from './stats'
 import { ACHIEVEMENTS, announceAchievements, loadUnlocked } from './achievements'
 
 export class Game {
@@ -563,6 +563,7 @@ export class Game {
     this.setPlayingLayout(false)
     this.inGame = false
     this.setHomeVisible(false)
+    window.scrollTo(0, 0)
     const screen = this.screen()
     const attempted = hasAttemptedDate(this.puzzleDate)
     const savedSummary = loadSummary(this.puzzleDate)
@@ -742,16 +743,50 @@ export class Game {
     document.getElementById('menu-stats')?.addEventListener('click', () => this.showStatsModal())
   }
 
-  /** Reopens today's completed final-score page without replaying the run. */
+  /** Reopens today's final-score page without replaying the run. */
   private showSavedSummary(): void {
     const saved = loadSummary(this.puzzleDate)
     if (!saved) return
     playSound('click')
-    this.roundScores = saved.rounds
+    this.roundScores = this.summaryRounds(saved)
     this.totalScore = saved.totalScore
     this.firstAttempt = false
     this.achievementsEligible = false
-    this.renderSummary(true)
+    this.renderSummary(true, !saved.complete)
+  }
+
+  /** Persists the in-progress first attempt so its answers stay viewable. */
+  private saveProgress(): void {
+    if (!this.firstAttempt) return
+    saveSummary({
+      date: this.puzzleDate,
+      totalScore: this.totalScore,
+      rounds: this.roundScores,
+      complete: false,
+      answers: this.dailyPlaces.map((place) => ({
+        placeName: place.name,
+        location: { ...place.location },
+      })),
+    })
+  }
+
+  /** Expands an abandoned run to all five answers, marking the unplayed ones. */
+  private summaryRounds(saved: SavedSummary): RoundScore[] {
+    if (saved.complete) return saved.rounds
+    const played = new Map(saved.rounds.map((round) => [round.round, round]))
+    return saved.answers.map((answer, index) => {
+      const round = played.get(index + 1)
+      if (round) return round
+      return {
+        round: index + 1,
+        score: 0,
+        placeName: answer.placeName,
+        hintsUsed: 0,
+        bestDistanceMeters: null,
+        location: { ...answer.location },
+        notPlayed: true,
+      }
+    })
   }
 
   private async startGame(): Promise<void> {
@@ -790,6 +825,7 @@ export class Game {
     this.lastRoundScore = null
     this.sixtySevenFired = false
     this.photosRevealed.clear()
+    this.saveProgress()
     void this.startRound()
   }
 
@@ -1217,6 +1253,7 @@ export class Game {
       location: { ...place.location },
     })
     this.lastRoundScore = skipped ? null : score
+    this.saveProgress()
 
     const earned: string[] = []
     if (breakdown) {
@@ -1505,27 +1542,35 @@ export class Game {
     })
   }
 
-  private renderSummary(replay = false): void {
+  private renderSummary(replay = false, incomplete = false): void {
     this.setPlayingLayout(false)
     this.inGame = false
     this.setHomeVisible(true)
+    window.scrollTo(0, 0)
     const screen = this.screen()
     const maxTotal = CONFIG.totalRounds * CONFIG.maxRoundScore
+    const finalScore = incomplete ? 0 : this.totalScore
     // Replays still show the running stats, but only the first attempt of the
     // day is recorded.
     const stats =
-      !replay && this.firstAttempt
+      !replay && !incomplete && this.firstAttempt
         ? recordGame(this.puzzleDate, this.totalScore)
         : loadStats()
-    if (!replay && this.firstAttempt) {
+    if (!replay && !incomplete && this.firstAttempt) {
       saveSummary({
         date: this.puzzleDate,
         totalScore: this.totalScore,
         rounds: this.roundScores,
+        complete: true,
+        answers: this.dailyPlaces.map((place) => ({
+          placeName: place.name,
+          location: { ...place.location },
+        })),
       })
     }
-    const message =
-      this.totalScore >= 450
+    const message = incomplete
+      ? 'Incomplete attempt — you left before finishing, so it scores 0. Here are the answers for the day.'
+      : this.totalScore >= 450
         ? 'Hawker legend. You know this island by heart, can.'
         : this.totalScore >= 350
           ? 'Shiok ah! Serious foodie energy.'
@@ -1541,25 +1586,32 @@ export class Game {
           <p class="summary-message">${escapeHtml(message)}</p>
           <div class="summary-actions">
             <button class="btn primary large" id="summary-play-again" type="button">Play again</button>
-            <button class="btn ghost" id="share-results" type="button">Share results</button>
+            ${incomplete ? '' : '<button class="btn ghost" id="share-results" type="button">Share results</button>'}
             <button class="btn ghost" id="summary-achievements" type="button">Achievements</button>
             <button class="btn ghost" id="summary-stats" type="button">Stats</button>
           </div>
           <div class="round-list">
             ${this.roundScores
-        .map(
-          (round) => `
-                  <div class="round-row ${!round.skipped && round.score >= 50 ? 'good' : 'bad'}">
-                    <span class="round-num">R${round.round}</span>
-                    <span class="round-name">${escapeHtml(round.placeName)}</span>
-                    <span class="round-meta">${round.skipped
+        .map((round) => {
+          const tone = round.notPlayed
+            ? 'not-played'
+            : !round.skipped && round.score >= 50
+              ? 'good'
+              : 'bad'
+          const meta = round.notPlayed
+            ? 'Not played'
+            : round.skipped
               ? 'Skipped'
               : `${formatDistance(round.bestDistanceMeters ?? 0)} · ${round.hintsUsed} hint${round.hintsUsed === 1 ? '' : 's'}`
-            }</span>
-                    <span class="round-score">${round.score}</span>
+          return `
+                  <div class="round-row ${tone}">
+                    <span class="round-num">R${round.round}</span>
+                    <span class="round-name">${escapeHtml(round.placeName)}</span>
+                    <span class="round-meta">${meta}</span>
+                    <span class="round-score">${round.notPlayed ? '—' : round.score}</span>
                   </div>
-                `,
-        )
+                `
+        })
         .join('')}
           </div>
           ${this.journeyMap()}
@@ -1569,15 +1621,19 @@ export class Game {
     `
 
     this.setText('hud-round', `${CONFIG.totalRounds} / ${CONFIG.totalRounds}`)
-    this.setText('hud-total-value', String(this.totalScore))
+    this.setText('hud-total-value', String(finalScore))
     this.setText('hud-total-max', `/${maxTotal}`)
-    if (!replay && this.totalScore === 67) this.fireSixtySeven(true)
-    this.announce(`Game complete. Final score ${this.totalScore} out of ${maxTotal}.`)
+    if (!replay && !incomplete && this.totalScore === 67) this.fireSixtySeven(true)
+    this.announce(
+      incomplete
+        ? `Incomplete attempt. Final score 0 out of ${maxTotal}.`
+        : `Game complete. Final score ${this.totalScore} out of ${maxTotal}.`,
+    )
 
-    animateOdometer(document.querySelector<HTMLElement>('.final-score-value'), this.totalScore, 1100)
+    animateOdometer(document.querySelector<HTMLElement>('.final-score-value'), finalScore, 1100)
     pulse(document.querySelector<HTMLElement>('.summary-card'), 'celebrate')
 
-    if (!replay && this.totalScore >= 200) {
+    if (!replay && !incomplete && this.totalScore >= 200) {
       const legendary = this.totalScore >= 450
       playSound(legendary ? 'fanfare' : 'success')
       bloom(
@@ -1626,7 +1682,7 @@ export class Game {
         haptic(20)
       }
     } else {
-      if (!replay) {
+      if (!replay && !incomplete) {
         playSound('result')
         haptic(12)
       }
@@ -1659,7 +1715,7 @@ export class Game {
     if (stats.currentStreak >= 7) earned.push('streak-7')
     if (stats.currentStreak >= 14) earned.push('streak-14')
     if (stats.currentStreak >= 30) earned.push('streak-30')
-    if (!replay && this.achievementsEligible) {
+    if (!replay && !incomplete && this.achievementsEligible) {
       window.setTimeout(() => announceAchievements(earned), 900)
     }
 
@@ -1668,7 +1724,7 @@ export class Game {
       void this.startGame()
     })
     document.getElementById('share-results')?.addEventListener('click', async () => {
-      const text = buildShareText(this.puzzleDate, this.totalScore, this.roundScores)
+      const text = buildShareText(this.puzzleDate, finalScore, this.roundScores)
       const result = await shareResults(text)
       if (result === 'cancelled') return
       const ok = result !== 'failed'
@@ -1719,7 +1775,7 @@ export class Game {
     const route = points.map((point) => `${point.x.toFixed(1)},${point.y.toFixed(1)}`).join(' ')
     const pins = points
       .map(({ x, y, round, index }) => {
-        const tone = round.skipped
+        const tone = round.notPlayed || round.skipped
           ? 'skip'
           : round.score >= 70
             ? 'good'
@@ -1809,7 +1865,7 @@ export class Game {
 
     const close = this.showModal(
       'Quit game?',
-      `<p>You are on round ${Math.min(this.roundIndex + 1, CONFIG.totalRounds)} of ${CONFIG.totalRounds} with ${this.totalScore} points. Quitting ends this run and it will not be saved.</p>
+      `<p>You are on round ${Math.min(this.roundIndex + 1, CONFIG.totalRounds)} of ${CONFIG.totalRounds} with ${this.totalScore} points. Quitting ends this run and it will not count for stats.</p>
        <div class="modal-actions">
          <button class="btn ghost" id="quit-cancel" type="button">Keep playing</button>
          <button class="btn primary" id="quit-confirm" type="button">Quit game</button>
@@ -1822,6 +1878,7 @@ export class Game {
       this.roundOver = true
       this.loading = false
       this.interaction?.setEnabled(false)
+      this.saveProgress()
       this.renderMenu()
     })
   }
