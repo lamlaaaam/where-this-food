@@ -1,0 +1,286 @@
+{
+  "source": "daily",
+  "date": "2026-12-08",
+  "seed": "2026-12-08",
+  "places": [
+    {
+      "placeId": "ChIJE2kypuQ92jERaeTV1ZVoMFE",
+      "name": "Layers of Sandwich",
+      "address": "Blk 367 Tampines Street 34, Singapore 520367",
+      "location": {
+        "lat": 1.3584219,
+        "lng": 103.9605145
+      },
+      "rating": 4.9,
+      "userRatingsTotal": 54,
+      "countryCode": "SG",
+      "types": [
+        "sandwich_shop",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-08-01-01.jpg",
+        "photos/2026-12-08-01-02.jpg",
+        "photos/2026-12-08-01-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Priyadarshani Pandi selvam",
+          "rating": 5,
+          "text": "One of the best sandwiches I’ve had! Tried their Pistachio Caprese with turkey slices and Green Mediterranean Grilled Chicken. My favourite was definitely the Pistachio Caprese! The bread was incredibly soft, and the pesto had a lovely nutty flavour that paired perfectly with the turkey slices. The price was reasonable for the portion size as well! Also, can we take a moment to appreciate the cute packaging?!🥹",
+          "relativeTime": "a week ago"
+        },
+        {
+          "author": "hilmi haziq",
+          "rating": 5,
+          "text": "Tried their new Mediterranean sandwich and devoured it in just 10 minutes! Loved the freshness of the veggies and how juicy the chicken was. The bread was soft and fluffy, goes well with all the ingredients. It also came with a green sauce that was light and refreshing. I’m a returning customer and already looking forward to trying their next new flavour 😂 Keep up the great work guys!",
+          "relativeTime": "a week ago"
+        },
+        {
+          "author": "meeikah",
+          "rating": 5,
+          "text": "saw their viral “KFC” video on ig & decided to drive all the way here just to try their sandwich. couldn’t even wait till i got home & ended up eating it in the car\n\nreally loved the sweet & savoury sauce with a subtle hint of gochujang. the slaw was so crunchy & refreshing omg…& the kimchi mayo wasn’t too overpowering. everything just went so well together! 😆\n\ni think what makes this HBB a little different is that they use ciabatta bread which was soft & complemented the fillings really well 🥪\n\nalso can we talk about how cute their packaging is HAHAHA really love the thought & effort you guys put into the little details",
+          "relativeTime": "a week ago"
+        },
+        {
+          "author": "saudah Karim",
+          "rating": 5,
+          "text": "The delivery was on time ..the packaging presentable. Taste great.\nOrdered the  Pistachio Caprese with Turkey Slices &\n- Mango Afterglow with Grilled Chicken\nYummy!\nWill definitely order again.",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "Lynn Lyaa",
+          "rating": 5,
+          "text": "A big thank you to Layers of Sandwiches for the wonderful service! 💜\n\nThe sandwiches are absolutely delicious, fresh and satisfying. I truly appreciate how friendly and accommodating you have been, especially in arranging my special request for a daily sandwich subscription.\n\nIt’s such a pleasure supporting a business that not only serves great food but also genuinely takes care of its customers and their individual needs. Thank you for making everything so easy and pleasant. I’m looking forward to enjoying my daily sandwiches! 🥪✨\n\nHighly recommended! ⭐️⭐️⭐️⭐️⭐️",
+          "relativeTime": "2 months ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJY-tGdQAR2jERjsPsPGbzGzc",
+      "name": "Chatters",
+      "address": "302 Tengah Park Ave., #01-01, Singapore 690302",
+      "location": {
+        "lat": 1.3610498000000002,
+        "lng": 103.7387366
+      },
+      "rating": 4.3,
+      "userRatingsTotal": 30,
+      "countryCode": "SG",
+      "types": [
+        "cafe",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-08-02-01.jpg",
+        "photos/2026-12-08-02-02.jpg",
+        "photos/2026-12-08-02-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "TNJ Housing Solutions Pte Ltd",
+          "rating": 4,
+          "text": "Nice place for ice cream with kids corner. Free testing is available and not stingy on it.\n\nPrice itself starting from $4.90, most flavours are $5.70. Depends on individual preference, to me i think ice cream are towards overly sweet than actual flavours but my friend think it’s nice.",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Caldor",
+          "rating": 4,
+          "text": "Finally opened, think their intial poster indicated opening 2-3 weeks back. Just nice, took up the 1 for 1 offer on 1st day and their spread of flavours are actually good, with a good mix of more exotic of unusual flavours. Had the cookie and cream and its pretty creamy and also the sorbet which was well balanced too.\n\nAlso had 2 × half waffles with one scoop of ice cream, 3 toppings and a syrup at $10.90. The waffle was kind suitable for ice cream (not the bread style flat kind), which I felt was quite buttery and went ok with the toppings and ice cream. But even though it took awhile before it came, felt that it was not crispy enough.\n\nStaff were pleasant and enthusiastic, guess thats expected for a new place. Just enough seating for those who prefer to enjoy their desserts and they do have many items in their menus besides ice cream, such as waffles, affogatto, milkshakes and coffee. Definitely worth a visit.",
+          "relativeTime": "5 months ago"
+        },
+        {
+          "author": "Nathanael Tan",
+          "rating": 3,
+          "text": "Coffee was a Fail. Sadly a hot latte milk was not froth properly this a hot coffee became almost room temperature which was a let down otherwise the ice cream was not too bad. Quiet place for a post meal chill only if better options were available aside to ice cream",
+          "relativeTime": "2 weeks ago"
+        },
+        {
+          "author": "Chin Boon Chng",
+          "rating": 5,
+          "text": "Awesome waffle, very generous amount of ice cream (felt like 3 scoops worth!! )",
+          "relativeTime": "2 weeks ago"
+        },
+        {
+          "author": "Mad Zat",
+          "rating": 5,
+          "text": "Loved the waffles! They had such a rich, buttery taste and paired perfectly with the sea salt hokkaido milk gelato. The service crew were also warm and welcoming, which made the whole experience even better. Will definitely be back!",
+          "relativeTime": "4 months ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJXWQIG_MR2jERke0jCg3dxZQ",
+      "name": "Nasi Lemak Ayam Taliwang Choa Chu Kang",
+      "address": "253 Choa Chu Kang Ave 1, Keat Hong Food Centre & Market Stall Nasi Lemak Ayam Taliwang, Singapore 680253",
+      "location": {
+        "lat": 1.3766939000000002,
+        "lng": 103.7446143
+      },
+      "rating": 4.6,
+      "userRatingsTotal": 431,
+      "countryCode": "SG",
+      "types": [
+        "meal_takeaway",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-08-03-01.jpg",
+        "photos/2026-12-08-03-02.jpg",
+        "photos/2026-12-08-03-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Coffee Keenly",
+          "rating": 5,
+          "text": "Nice food. Great Service.\n\nPlace is a bit warm. But there are huge fans.",
+          "relativeTime": "6 months ago"
+        },
+        {
+          "author": "Stanley Tan",
+          "rating": 5,
+          "text": "One of the best Nasi Lemak. I think they fried the chicken wings after u ordered so its always hot,juicy & delicious. Very consistent, everytime its nice! Chilli is nice and they give quite alot. Staffs are very friendly in this store too. And fast in preparing. My kids and family like it. Recommended!",
+          "relativeTime": "a year ago"
+        },
+        {
+          "author": "New Ghost",
+          "rating": 5,
+          "text": "Super Sedap! My go-to whenever I need my nasi lemak fix! Just look at the sambal and green chilli! •salivating• Bergedil is hot and freshly fried as with the sunny side up egg too! The friendly and welcoming lady staff made my ordering experience so much more pleasant! Had a wonderful meal here! Totally well worth their Michelin bib gourmand placing! Thank you so much!",
+          "relativeTime": "10 months ago"
+        },
+        {
+          "author": "yujian",
+          "rating": 1,
+          "text": "Super slow, waited food for more than 30 mins. Isn't it just a nasi lemak where u grab the meat and put tgt on a plate ? How come it can take more than 30 mins? Bear in mind I ordered at 1130am, it's not like they just opened the stall.\n\nSuper dulan with the waiting time, even if it taste good, won't order again 👎",
+          "relativeTime": "3 weeks ago"
+        },
+        {
+          "author": "J",
+          "rating": 2,
+          "text": "Came around 11:30am and the stall looked barely open. Placed my order and was given an oily beeper. Waited for around 20 minutes for my food to be ready. It’s probably slow because there’s only 1 staff working and loads of delivery food orders piling up. Seen a lot of delivery riders come and go but only a few dine in customers picked up their food.\n\nIf you’re not dining in, the plastic utensils are above the high counter, right side of the stall.\n\nOrdered the hainanese chicken chop curry rice. The quality of food is not bad.\n\n-1 star due to the long wait time.\n\nUpdate in 2024. Wait time is still very long. After we placed our orders, Other customers came in after us, found a seat, placed their order, collected our food from other stalls and we were still waiting. And there’s a huge egg shell on my egg. Cooking time is so long but they couldn’t prepare an egg properly.",
+          "relativeTime": "2 years ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJ2wSZ2QkV2jER0dNr1RyW56I",
+      "name": "Chingu @ The Oval",
+      "address": "7 The Oval, Singapore 797865",
+      "location": {
+        "lat": 1.4081511,
+        "lng": 103.86653349999999
+      },
+      "rating": 4.5,
+      "userRatingsTotal": 1312,
+      "countryCode": "SG",
+      "types": [
+        "korean_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-08-04-01.jpg",
+        "photos/2026-12-08-04-02.jpg",
+        "photos/2026-12-08-04-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "DiMoo",
+          "rating": 5,
+          "text": "Had a satisfying Korean feast at Chingu! 🇰🇷 The steak was delicious, the seafood pancake was crispy and packed with flavour, and the Korean steamed egg was soft and fluffy. The bibimbap was hearty and comforting, while the bubbling Korean Army Stew was perfect for sharing.\n\nA great spot for Korean food lovers, whether you’re catching up with friends or enjoying a casual meal together. Loved the variety of dishes and the cosy Korean food vibes. Definitely worth visiting when you’re craving Korean comfort food! 😋🥢",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "andyloe",
+          "rating": 4,
+          "text": "Chingu loffers a comfortable dining experience, with both indoor and outdoor seating, as well as private rooms for group gatherings.\n\nThe highlight is their charcoal BBQ, with set options featuring either pork or a combination of pork and beef. We went for the combination set, and while the beef was pretty decent, the other meats were fairly average. A plus point is that the staff handle the grilling for you, so you can just sit back and enjoy your meal.\n\nWe visited on a Saturday for lunch and were pleasantly surprised that there was no waiting time. Service was prompt, and the food was served quickly.\n\nThe restaurant also has a good selection of alcohol and beers at reasonable prices, making it a nice spot for a casual gathering over food and drinks.\n\nOverall, a pleasant dining experience with a comfortable setting and efficient service, though the quality of the meats could be better.",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Cherie Chua",
+          "rating": 5,
+          "text": "The food was absolutely delicious, and the experience was made even more special by Gabriel’s warm, friendly, and attentive service. He truly went above and beyond to make us feel welcome. Thank you, Gabriel, for making our evening so memorable. We’ll definitely be back! ❤️",
+          "relativeTime": "4 weeks ago"
+        },
+        {
+          "author": "Pit Lee Wong",
+          "rating": 5,
+          "text": "Had a really enjoyable dining experience here! The food was great, but what really stood out was the excellent service from Gabriel. He was exceptionally attentive, friendly and professional throughout our meal, making sure everything was well taken care of.\n\nHis warm and thoughtful service really made the experience even more enjoyable. Great job, Gabriel! 👏 Definitely a great asset to the restaurant. Highly recommended and we’ll definitely be back!",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "Jovis Tan",
+          "rating": 5,
+          "text": "Second visit and Gabriel took great care of us both times! The Meat Lover Platter was 10/10 — fresh, well-marbled cuts grilled to perfection. Service and atmosphere were excellent, and the ventilation was so good we barely smelt of BBQ afterwards. Easily one of the best Korean BBQ experiences. Highly recommend, and definitely coming back!\n\nGabriel even surprised me with a crepe cake for my birthday",
+          "relativeTime": "a month ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJp54JkE0V2jER2IoyN4BVLGE",
+      "name": "Tam Tam Viet Nam Bakery",
+      "address": "110 Yishun Ring Rd, #01-389 Chong Pang Garden, Singapore 760110",
+      "location": {
+        "lat": 1.4337345,
+        "lng": 103.8293121
+      },
+      "rating": 4.2,
+      "userRatingsTotal": 139,
+      "countryCode": "SG",
+      "types": [
+        "vietnamese_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-08-05-01.jpg",
+        "photos/2026-12-08-05-02.jpg",
+        "photos/2026-12-08-05-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Audrey Tan",
+          "rating": 5,
+          "text": "After vicom inspection, was looking for a place nearby to have breakfast and landed on this. I absolutely LOVE banh mi and vietnamese coffee (super strong and tastes delicious to boot) so when I chanced upon this I immediately made a beeline for it. If I lived in yishun, I'd practically be living in this shop. They have bun (thick beehoon) and hutieu (kwayteow) which I will definitely be trying next time I visit ($7 and I saw the lady shoving a whole bunch of ingredients into a takeaway container but maybe it was for herself hahaha with a HUGE packet of soup).\n\nTried the egg banhmi and pork banhmi, all $4.90 and for $2 more you get a combo with iced vietnamese coffee added on. Super worth and was so delicious. Shop is a little small but that's ok. They have a huge selection and are linked to the vietnamese mart next door so they're also selling all sorts of snacks they either make in house or import.\n\nAs you can see, they make their own vietnamese baguettes in house so that's why their banhmi is so crispy and delicious. Definitely come try or order delivery whichever.",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Jonathan Teo",
+          "rating": 5,
+          "text": "Banh mi is better than the famous banh mi in HCMC (Bánh Mì Bà Huynh (Madam Win)). Iced coffee is exactly like the one you taste in vietnam. Perfect combo.",
+          "relativeTime": "a week ago"
+        },
+        {
+          "author": "Pauline N",
+          "rating": 5,
+          "text": "If you’re craving for Vietnamese food and want to grab something quick check out this place. Great options on The COMBO bread. They also have the cold cut meat #1 on the menu with affordable pricing $ 👍🏻. The Beef Noodle Bun Bo Hue had great flavor and the topping of beef, tendon, cha was very generous portion! Kids approved the grilled meat from the com tam! This place served authentic Vietnamese flavors food!  The outdoor sitting is limited/small.",
+          "relativeTime": "6 months ago"
+        },
+        {
+          "author": "Rayner Lim",
+          "rating": 4,
+          "text": "My rating: 4/5\n\n- very cheap compared to other notable banh mi shops\n- acceptable amount of fillings",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "text",
+          "rating": 5,
+          "text": "Delicious, got the chicken banh mi and milk coffee combo for $6.90. Generous filling and affordable price, would definitely be back to try more",
+          "relativeTime": "2 months ago"
+        }
+      ]
+    }
+  ]
+}
