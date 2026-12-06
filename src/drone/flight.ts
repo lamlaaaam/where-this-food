@@ -29,14 +29,13 @@ const SPAWN = new THREE.Vector3(0, 150, 120)
 export function clampToBounds(
   position: THREE.Vector3,
   velocity: THREE.Vector3,
-  bounds = BOUNDS,
 ): void {
-  if (Math.abs(position.x) > bounds) {
-    position.x = THREE.MathUtils.clamp(position.x, -bounds, bounds)
+  if (Math.abs(position.x) > BOUNDS) {
+    position.x = THREE.MathUtils.clamp(position.x, -BOUNDS, BOUNDS)
     velocity.x = 0
   }
-  if (Math.abs(position.z) > bounds) {
-    position.z = THREE.MathUtils.clamp(position.z, -bounds, bounds)
+  if (Math.abs(position.z) > BOUNDS) {
+    position.z = THREE.MathUtils.clamp(position.z, -BOUNDS, BOUNDS)
     velocity.z = 0
   }
 }
