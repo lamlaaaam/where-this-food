@@ -8,16 +8,16 @@ Developed with my best friend - DeepSeek V4.1 Flash, $0 spent :)
 - **One puzzle per day** — everyone gets the same puzzle, resets at 12:00 AM SGT.
 - **5 rounds** — 100 points each, 500 total.
 - **Make your guess** — Drop a pin to make your guess.
-- **5 hints available** — 3 photos, nearby MRT station, and a name hint. Using a hint penalises you.
+- **6 hints available** — 3 photos, cuisine, nearby MRT, and a name hint. Each clue costs points; stronger clues cost more.
 - **Skip round** — Give up? You can skip the round entirely, getting no points.
 - **Achievements** - Twenty badges to collect!
 
 ## Scoring
 
 ```
-distanceScore = 90 × exp(-distance / 2000)    // ~90 at 50 m, 55 at 1 km, 7 at 5 km
-hintBonus     = unusedHints × 2               // forfeited if the pin scores 0
-roundScore    = min(100, distanceScore + hintBonus)
+distanceScore = 100 × exp(-distance / 2350)   // ~98 at 50 m, 65 at 1 km, 12 at 5 km
+hintPenalty   = sum of revealed hint costs    // photo 4, cuisine 3, name 14, MRT 20
+roundScore    = max(0, distanceScore - hintPenalty)
 ```
 
 ## Local development
@@ -58,7 +58,7 @@ src/
   game/
     game.ts              screen flow, rounds, hints, HUD
     achievements.ts      badge definitions, unlocks & toasts
-    scoring.ts           distance/hint bonus formula
+    scoring.ts           distance/hint penalty formula
     hints.ts             hint content from place data
     stats.ts             streak, score history & distribution
     date.ts              SGT date & puzzle number

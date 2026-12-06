@@ -1,5 +1,5 @@
-import { HINT_LABELS, HINT_ORDER, type HintId } from '../config'
-import { formatDistance, nearestPoint, type GeoPoint } from '../data/geo'
+import { HINT_COSTS, HINT_LABELS, HINT_ORDER, type HintId } from '../config'
+import { nearestPoint, type GeoPoint } from '../data/geo'
 import { MRT_STATIONS } from '../data/mrt'
 import type { Hint, PlaceData } from '../types'
 import { escapeHtml } from '../ui/utils'
@@ -7,6 +7,45 @@ import { escapeHtml } from '../ui/utils'
 interface NearbyMrt {
   point: GeoPoint
   distanceMeters: number
+}
+
+const TYPE_LABELS: Record<string, string> = {
+  hawker_centre: 'Hawker centre',
+  food_court: 'Food court',
+  cafe: 'Café',
+  bakery: 'Bakery',
+  bar: 'Bar',
+  pub: 'Pub',
+  dessert_shop: 'Dessert shop',
+  ice_cream_shop: 'Ice cream shop',
+  coffee_shop: 'Coffee shop',
+  sandwich_shop: 'Sandwich shop',
+}
+
+function typeLabel(type: string): string {
+  if (TYPE_LABELS[type]) return TYPE_LABELS[type]
+  if (!type.endsWith('_restaurant')) return ''
+  return type
+    .slice(0, -'_restaurant'.length)
+    .replace(/_/g, ' ')
+    .replace(/\b\w/g, (char) => char.toUpperCase())
+}
+
+function cuisineHint(types: string[]): { content: string } {
+  const label = types.map(typeLabel).find((value) => value.length > 0)
+  if (!label) return { content: '' }
+
+  return {
+    content: `<p class="hint-big">${escapeHtml(label)}</p><p class="hint-sub">Type of place</p>`,
+  }
+}
+
+/** Walks are ~80 m/min, so a band is more useful than a fake-precise metre count. */
+function walkBand(meters: number): string {
+  if (meters < 300) return 'under 4 min walk'
+  if (meters < 600) return '4–8 min walk'
+  if (meters < 1000) return '8–13 min walk'
+  return '13+ min walk'
 }
 
 function maskedAnswer(name: string): string {
@@ -55,6 +94,7 @@ export function buildHints(place: PlaceData): Hint[] {
       unlocked: false,
       available: content.length > 0,
       content,
+      cost: HINT_COSTS[id],
     }
   })
 }
@@ -72,12 +112,14 @@ function buildHint(
       return photoHint(photos[1], 'photo-two')
     case 'photo3':
       return photoHint(photos[2], 'photo-three')
+    case 'cuisine':
+      return cuisineHint(place.types)
     case 'mrt':
       return mrt
         ? {
-            content: `<p class="hint-big">${escapeHtml(mrt.point.name)} MRT</p><p class="hint-sub">${formatDistance(
+            content: `<p class="hint-big">${escapeHtml(mrt.point.name)} MRT</p><p class="hint-sub">${walkBand(
               mrt.distanceMeters,
-            )} away</p>`,
+            )}</p>`,
           }
         : { content: '' }
     case 'maskedAnswer':

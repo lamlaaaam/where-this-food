@@ -1003,10 +1003,6 @@ input {
   line-height: 1.45;
 }
 
-.hints-note strong {
-  color: var(--gold);
-}
-
 /* ---------- Daily puzzle fallback warning ---------- */
 
 .puzzle-warning {

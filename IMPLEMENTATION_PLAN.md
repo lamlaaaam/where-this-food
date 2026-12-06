@@ -21,7 +21,7 @@ once daily by a GitHub Actions script; no game engine — the map is the game bo
 - If both files are missing/invalid, show an error screen. There is no silent demo mode.
 - Map: Google Maps JS API with clickable POIs and a browser-restricted key.
 - Place selection: generated once per day, filtered to Singapore food places with usable reviews.
-- Hints: each unused hint earns +2 points for the round.
+- Hints: each revealed hint deducts its own point cost from the round. Cheap photos and cuisine help early; MRT and name hints cost more.
 - Leaderboard/multiplayer: deferred to a later version.
 
 ## Prerequisites
@@ -98,8 +98,9 @@ The HUD shows the puzzle number, current round, and running total only. The scor
 | Hint | Source |
 | --- | --- |
 | Photo 1 / 2 / 3 | three random photos from `place.photos` |
+| Cuisine | first specific restaurant type from `place.types` |
 | Nearby MRT | closest station by straight-line distance in `data/mrt.ts` |
-| Name hint | ~40% of the place name's letters revealed at random |
+| Name hint | ~40% of the place name's letters revealed |
 
 Google does not label photos as menus or food, so the photo hints use neutral numbers.
 Missing photos disable those hints (no penalty).

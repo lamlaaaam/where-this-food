@@ -37,6 +37,8 @@ export interface Hint {
   unlocked: boolean
   available: boolean
   content: string
+  /** Points deducted from the round score when revealed. */
+  cost: number
 }
 
 export interface RoundScore {

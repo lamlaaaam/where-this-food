@@ -765,7 +765,7 @@ export class Game {
             </li>
             <li>
               <span class="rule-icon">🧠</span>
-              <div><strong>Reveal Hints</strong><p>Stuck? Reveal a hint at the cost of 2 points.</p></div>
+              <div><strong>Reveal Hints</strong><p>Stuck? Spend points on a clue — photos are cheap, MRT and name hints cost more.</p></div>
             </li>
             <li>
               <span class="rule-icon">🔥</span>
@@ -921,7 +921,7 @@ export class Game {
             </div>
           </div>
           <div class="panel-pane" id="pane-hints" role="tabpanel" aria-labelledby="tab-hints" hidden>
-            <p class="hints-note">Revealing a hint costs <strong>2 points</strong></p>
+            <p class="hints-note">Each clue shows its point cost. Photos are cheap; MRT and name hints cost more.</p>
             <div class="hints" id="hints"></div>
           </div>
         </div>
@@ -1132,7 +1132,7 @@ export class Game {
         if (hint.unlocked) {
           action = '<span class="hint-tag">Revealed</span>'
         } else if (hint.available) {
-          action = `<button class="hint-btn" type="button" data-hint="${hint.id}" aria-label="Reveal ${escapeHtml(hint.label)}, costs 2 points">Reveal <span>−2</span></button>`
+          action = `<button class="hint-btn" type="button" data-hint="${hint.id}" aria-label="Reveal ${escapeHtml(hint.label)}, costs ${hint.cost} points">Reveal <span>−${hint.cost}</span></button>`
         } else {
           action = '<span class="hint-tag muted">Not available</span>'
         }
@@ -1266,8 +1266,8 @@ export class Game {
     if (!place) return
 
     const hintsUsed = this.hintsUsed()
-    const unusedHints = this.unusedHints()
-    const breakdown = skipped ? null : computeRoundBreakdown(attempt, unusedHints)
+    const hintPenalty = this.hintPenalty()
+    const breakdown = skipped ? null : computeRoundBreakdown(attempt, hintPenalty)
     const score = breakdown?.score ?? 0
     const previousScore = this.lastRoundScore
 
@@ -1356,7 +1356,7 @@ export class Game {
     const { title, badge, cardClass, sound } = RESULT_TIERS[tier]
     const lead = skipped ? 'You skipped. The answer was' : 'The answer was'
     const note = skipped
-      ? 'Skipping scores 0 and forfeits the unused-hint bonus. The green pin shows the answer.'
+      ? 'Skipping scores 0. The green pin shows the answer.'
       : 'The green pin shows the answer.'
     const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.name)}&query_place_id=${encodeURIComponent(place.placeId)}`
 
@@ -1386,12 +1386,10 @@ export class Game {
         ? `
                 <div class="breakdown">
                   <div><span>Distance</span><span>${formatDistance(breakdown.best.distanceMeters)} · ${breakdown.best.distanceScore} pts</span></div>
-                  <div><span>Unused hints</span><span>${breakdown.unusedHints === 0
-          ? '0'
-          : breakdown.hintBonus > 0
-            ? `${breakdown.unusedHints} × ${CONFIG.unusedHintBonus} = +${breakdown.hintBonus}`
-            : 'No bonus — pin scored 0'
-        }</span></div>
+                  ${breakdown.hintPenalty > 0
+          ? `<div><span>Hints used</span><span>−${breakdown.hintPenalty} pts</span></div>`
+          : ''
+        }
                   <div class="total"><span>Round score</span><span><span class="score-count" data-value="0">0</span> / ${CONFIG.maxRoundScore}</span></div>
                 </div>
               `
@@ -1828,8 +1826,10 @@ export class Game {
     return this.hints.filter((hint) => hint.unlocked).length
   }
 
-  private unusedHints(): number {
-    return this.hints.filter((hint) => hint.available && !hint.unlocked).length
+  private hintPenalty(): number {
+    return this.hints
+      .filter((hint) => hint.unlocked)
+      .reduce((total, hint) => total + hint.cost, 0)
   }
 
   private screen(): HTMLElement {

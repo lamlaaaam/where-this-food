@@ -12,14 +12,13 @@ export interface AttemptScore {
 
 export interface RoundBreakdown {
   best: AttemptScore
-  unusedHints: number
-  hintBonus: number
+  hintPenalty: number
   score: number
 }
 
 /**
  * Distance uses a smooth exponential decay, similar to GeoGuessr. A pin within
- * ~100 m is worth almost the full 90 points; 1 km is about 55; 5 km is about 7.
+ * ~100 m is worth almost the full 100 points; 1 km is about 65; 5 km is about 12.
  */
 export function scoreAttempt(input: AttemptInput): AttemptScore {
   const distanceMeters = Math.max(0, input.distanceMeters)
@@ -36,18 +35,16 @@ export function scoreAttempt(input: AttemptInput): AttemptScore {
 
 export function computeRoundBreakdown(
   best: AttemptScore | null,
-  unusedHints: number,
+  hintPenalty = 0,
 ): RoundBreakdown | null {
   if (!best) return null
 
-  // A pin that is too far away scores 0. In that case the unused-hint bonus is
-  // forfeited too, so a wild guess cannot earn points just by ignoring hints.
-  const hintBonus =
-    best.score > 0 ? Math.max(0, unusedHints) * CONFIG.unusedHintBonus : 0
+  // Hints are paid for out of the round score. A bad pin cannot go below zero,
+  // so revealing everything is never worse than revealing nothing.
+  const penalty = Math.max(0, hintPenalty)
   return {
     best,
-    unusedHints: Math.max(0, unusedHints),
-    hintBonus,
-    score: Math.min(CONFIG.maxRoundScore, best.score + hintBonus),
+    hintPenalty: penalty,
+    score: Math.max(0, Math.min(CONFIG.maxRoundScore, best.score - penalty)),
   }
 }
