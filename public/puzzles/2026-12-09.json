@@ -1,0 +1,296 @@
+{
+  "source": "daily",
+  "date": "2026-12-09",
+  "seed": "2026-12-09",
+  "places": [
+    {
+      "placeId": "ChIJUcnJ4uUZ2jERnugMEfVdTZw",
+      "name": "Pastaro",
+      "address": "36H Dunearn Rd, #02-45 Chancery Court, Singapore 309433",
+      "location": {
+        "lat": 1.3174034,
+        "lng": 103.836163
+      },
+      "rating": 4.3,
+      "userRatingsTotal": 212,
+      "countryCode": "SG",
+      "types": [
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-09-01-01.jpg",
+        "photos/2026-12-09-01-02.jpg",
+        "photos/2026-12-09-01-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "JingJing",
+          "rating": 5,
+          "text": "We had a wonderful dinner at Pastaro and thoroughly enjoyed every dish we ordered. The Charred Napa Cabbage, Carpaccio, Har Jeong Fritter, Mushroom Tempura, Spicy Vongole and Singapore Fried Noodles were all delicious—there  wasn’t a single dish we didn’t enjoy.\n\nThe Har Jeong Fritter and Mushroom Tempura were standouts. Even though they were deep-fried, they were incredibly light, crispy and not greasy at all.\n\nWe ended the meal with the Purin and Strawberry Cheesecake, and both desserts were fantastic—the perfect sweet finish to a great meal.\n\nIt’s rare to find a place where every dish is consistently good. We’ll definitely be back to try more of the menu!",
+          "relativeTime": "4 months ago"
+        },
+        {
+          "author": "gongju song",
+          "rating": 5,
+          "text": "Loved every dish that i had here. Starting with the cabbage + bonito flakes + some buttery gravy(?) i didnt read the menu properly so i just ate it without even knowing what i was eating BUT ANYWAYS THIS WAS SO GOOD omg!!\n\nThe laksa pesto pasta was definitely unique and worth trying together with some other pasta as i can see this being a hit or miss, but it was a hit for me ofc!! However, i LOVED the vongole pasta… wow. It was seasoned perfectly, with that spicy kick together with the fresh clams. This dinner was something else.\n\nAlong with 2 drinks, 2 pastas + 1 side + 1 dessert, everything came up to around $100, but considering the ambience and quality of the food, i think it was definitely worth it. Came here for my bf’s birthday dinner and they even helped us light up candles on the lava cake haha. Great service and really friendly staff too!\n\nWill definitely be back. I really love this place 🤍 found my new fav pasta place and im looking forward to trying other pastas next time☺️",
+          "relativeTime": "3 months ago"
+        },
+        {
+          "author": "Akishugei",
+          "rating": 5,
+          "text": "Friend celebrated my birthday there. All the staff were very helpful and friendly. Food was all very good. I love the texture of the handmade pasta.\nMake space for their Chocolate lava cake for dessert.\nThanks for the wonderful service.",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "S.",
+          "rating": 5,
+          "text": "great pasta, carbonara was exceptional and spicy vongole was good too. napa cabbage was average and we felt portions were a little small for the price. overall it was great quality and service was fantastic as well. would highly recommend.",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "Rex",
+          "rating": 5,
+          "text": "A casual hole in the wall dining place that serves good pasta. The menu is kept small but no matter as everything on it looks inviting. Service was prompt and considered.\n\nLaksa pesto pasta reminded me of those Wild Rocket days. Mentaiko pasta is super kid friendly. The carbonara was delicious and well executed.\n\nWe had 2 out of the 3 desserts on the menu- chocolate lava cake and strawberry cheesecake. While both are traditional, they are well executed and bring the meal to a perfect close. I would have love it if the portions are a little bigger.\n\nIf only the restaurant is a bit more accessible, I would return more often.",
+          "relativeTime": "2 months ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJy-Tc984Z2jERv_Ba6q93ulA",
+      "name": "Granny Taste",
+      "address": "79A Circuit Rd, #01-106, Singapore 371079",
+      "location": {
+        "lat": 1.3252686999999999,
+        "lng": 103.8848207
+      },
+      "rating": 4.4,
+      "userRatingsTotal": 42,
+      "countryCode": "SG",
+      "types": [
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-09-02-01.jpg",
+        "photos/2026-12-09-02-02.jpg",
+        "photos/2026-12-09-02-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "TH Chea",
+          "rating": 5,
+          "text": "CURRY STEALS HEARTS\n\nGranny Taste is a true hidden gem! The fragrant rice is wonderfully soft with a pleasant aroma. Their curry is the star: rich, flavourful, with tender chicken, delicious chicken skin, and perfectly cooked potatoes and the broth is slightly thicker compared to elswhere. Prices are very reasonable, and the friendly uncle and aunty, especially her warm welcoming smile, make every visit special. I'll definitely be back to support this wonderful local business!",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Andre Tzy",
+          "rating": 5,
+          "text": "If you ever miss your grandma’s cooking, come try grandma taste. I always have their vinegar pig trotter and my wife will have the curry chicken thigh. Super solid and goes well with rice. Come try it yourself but they’re close on Sunday, Monday and Thursday.",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "James Ng",
+          "rating": 5,
+          "text": "I ordered the red glutinous wine chicken + vermicelli, it was comforting and easy to enjoy, with light ginger notes that added a pleasant warmth to the broth. The thin vermicelli soaked up the soup nicely, making it especially satisfying. The chicken was tender, but it didn’t carry much of the red wine flavour, giving the impression that it may have been prepared separately rather than simmered in the soup.\n\nThe stall is managed by an old couple, that explained why it called Granny Taste & they are friendly too.",
+          "relativeTime": "11 months ago"
+        },
+        {
+          "author": "Cynthia Ng",
+          "rating": 3,
+          "text": "1st time trying this red wine chicken mee sua as I have a crave for Hock Chew red wine chicken. Compare to the one I always visit in Beach Road area (Seow Choon Hua Restaurant) this is more diluted. It has a lot of ginger but the red wine fermented taste is not that strong, also personally I prefer thicker mee sua. It's okay but pricing is on the slightly higher side.\nGlad I tried it but maybe their other traditional dishes are better, to try next time.",
+          "relativeTime": "7 months ago"
+        },
+        {
+          "author": "Ivan Michael Pung",
+          "rating": 4,
+          "text": "What was advertised right at the front would be the Curry Chicken, Vinegar Pig Trotter and Red Glutinous Wine Chicken.\n\nI chose the Curry Chicken. A bowl of Curry Chicken Thigh + bread = $9. How was it? Curry is good….. not burning spicy sorta curry. It’s thick and saucy, the potato’s were nicely cooked and lovely. The chicken however, would have been even better if it was fresh chicken rather than frozen chicken. Note to myself, I would try the other two options next time round.\n\nOld Couple was really friendly and the stalk was really clean! Spotless clean!",
+          "relativeTime": "2 years ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJs2cWuKUX2jER8l2zvwCKrBs",
+      "name": "MBK Thai Express",
+      "address": "10 Tagore Dr, Level 1, Singapore 787625",
+      "location": {
+        "lat": 1.3878049,
+        "lng": 103.8274773
+      },
+      "rating": 3.9,
+      "userRatingsTotal": 96,
+      "countryCode": "SG",
+      "types": [
+        "thai_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-09-03-01.jpg",
+        "photos/2026-12-09-03-02.jpg",
+        "photos/2026-12-09-03-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Jeremy Khoo",
+          "rating": 4,
+          "text": "Saw this place on Insta and decided to try it out. Only 3 stalls open but quite a wide variety of Thai dishes available including pork trotter rice, beef noodles and cooked dishes. Portions are big, prices are reasonable and taste is authentic. Atmosphere is chill with high airy ceiling, Thai pop music and some Insta props to take pix. Would have given them 5 stars if more stalls were open. Will come back and try the rest.",
+          "relativeTime": "3 years ago"
+        },
+        {
+          "author": "Jiunchyi Chong",
+          "rating": 5,
+          "text": "Love this place ! Friendly staff and bosses. Food is authentic and really good atmosphere. Very cooling place with beautiful decorations. They also sell snacks and kueh from Thailand too. Prices are very reasonable. Will definitely visit again!",
+          "relativeTime": "4 years ago"
+        },
+        {
+          "author": "Alvin Tan",
+          "rating": 1,
+          "text": "I would say it's not awful but totally not AUTHENTIC. Lack of taste and aroma for all the dishes I ordered. Tom yam and the condiments are so sweet! (you can't taste spicy and sour at all) Pork jerky and Moo ping, oh my god, just a normal bbq pork. (flat, no aroma and taste) Pad Thai(prawn) like Chinese char kway teow and the prawn is not fresh cos it's mushy. Thai noodle, tasteless and have to add more condiments to make it more savory. Baked fish also not authentic.  Basically nothing are authentic although cooked by Thailand. Lok lok can give a pass as well. Where is the chilli, lime and fish sauce taste?? Disappointment",
+          "relativeTime": "4 years ago"
+        },
+        {
+          "author": "J “Nobita” O",
+          "rating": 5,
+          "text": "Very nice ambience and Thai songs played. Mini boat noddle price at $1 and the portion is very good compared to other places. The taste is superbly authentic Thai. Talked to the staff there, business has not been good. Please support if you are Thai food lover. Also, have mookata with reasonable portion and price and other authentic Thai food.",
+          "relativeTime": "3 years ago"
+        },
+        {
+          "author": "Val Tan",
+          "rating": 4,
+          "text": "Big bowl of boat noodle for $5.50, has kailan vegetable pork slices and meat ball pretty value for money. Moo Ping was $5 for 3 sticks. Food flavours are more sweet than savoury. Thai Milk Tea was $2.50 each. Overall pretty decent price and food. There’s a variety of Thai dishes here, from Pad Thai to Green Curry with rice. They even have grilled seafood and Mookata here too.\n\nPlace is clean, it’s cooling and it’s well renovated. Came during lunch time and there’s ample seats. Staff here seem to be all Thai, feels like I’m back at Thailand 😄",
+          "relativeTime": "4 years ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJRWZqWwgZ2jERb-hCGEDDHM0",
+      "name": "Chico Loco (Amoy Street)",
+      "address": "102 Amoy St, Singapore 069922",
+      "location": {
+        "lat": 1.2816502,
+        "lng": 103.8473518
+      },
+      "rating": 4.6,
+      "userRatingsTotal": 1469,
+      "countryCode": "SG",
+      "types": [
+        "restaurant",
+        "brunch_restaurant",
+        "catering_service",
+        "cocktail_bar",
+        "meal_takeaway",
+        "chicken_restaurant",
+        "mexican_restaurant",
+        "meal_delivery",
+        "food_delivery",
+        "bar",
+        "food",
+        "point_of_interest",
+        "service",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-09-04-01.jpg",
+        "photos/2026-12-09-04-02.jpg",
+        "photos/2026-12-09-04-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Reo",
+          "rating": 5,
+          "text": "The food was absolutely amazing, the rotisserie chicken was tender and so was the beef brisket. The tacos were heavenly, especially the fish taco, the sauce on it was to die for. The margaritas were delicious as well, and the service was amazing.\n\nOur server was RD and he was very attentive to all our needs, the food arrived quickly and we had a great time. It was my friend's birthday too and they played us a 'happy birthday' song and gave her a free hat along with a birthday card with a Polaroid picture of us.\n\n10/10 would recommend.",
+          "relativeTime": "4 months ago"
+        },
+        {
+          "author": "Ashma",
+          "rating": 5,
+          "text": "What a fantastic gem of a place! Stopped on a whim and was promptly seated and served with a physical menu by Sol. He was really knowledgeable and gave fantastic recommendations in regards to the food and the serving size. I went with his recommendation and had the Baja Fish Tacos and the Pulled Beef Tacos, Green Apple and Prickly Pear mocktail, and Churros for dessert. Every dish was as great as the last one and I leave here a very happy woman. Would 100% recommend!",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "TMX",
+          "rating": 5,
+          "text": "Had a great time at Chico Loco celebrating my friend’s birthday with friends and their 2 kids! 🥳 The fries were sooo good, fish tacos tasty, and the chicken was really tender! 😋 Loved that they even prepared a sweet handwritten birthday card for my friend — such a thoughtful touch! 🥹💕\n\nOnly thing was the music got quite loud later in the evening, so we had to raise our voices a little to chat 😂",
+          "relativeTime": "3 months ago"
+        },
+        {
+          "author": "M",
+          "rating": 5,
+          "text": "This place is a complete vibe with great loaded nachos and pulled beef tacos! The nacho chips were thinner and unlike anything I’ve tried before, real good vehicle for all the toppings. Same for the tacos - I don’t believe I’ve tried a real taco until today.\n\nService was also excellent! Our server went out of his way to make us feel taken care of. Will be back to try the brisket!",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "Clara Lee",
+          "rating": 3,
+          "text": "Visited because we were craving roast chicken, but unfortunately it didn’t quite live up to our expectations.\n\nWe ordered the Roast Chicken and Wagyu Beef Brisket. The chicken was tender and juicy, but not particularly memorable. The beef brisket was on the tough side and wasn’t as tender as we had hoped.\n\nThe meats don’t come with sauce, so we ordered a few separately. The sauces themselves had a slight kick, which was a bit too spicy for our liking.\n\nThe fries were decent, but the corn chips had an aftertaste that we didn’t really enjoy. We also tried the churros, which were okay, though the dipping sauces weren’t to our taste.\n\nOverall, the meal was decent, but nothing really stood out enough for us to return.",
+          "relativeTime": "4 months ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJP1zOtHkX2jERarC4GGPgQSQ",
+      "name": "McDonald's Shell Hougang",
+      "address": "600 Hougang Ave 3, #01-01, Singapore 538846",
+      "location": {
+        "lat": 1.3492383,
+        "lng": 103.8900661
+      },
+      "rating": 3.9,
+      "userRatingsTotal": 988,
+      "countryCode": "SG",
+      "types": [
+        "fast_food_restaurant",
+        "breakfast_restaurant",
+        "halal_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-09-05-01.jpg",
+        "photos/2026-12-09-05-02.jpg",
+        "photos/2026-12-09-05-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Kynxxc Ong",
+          "rating": 1,
+          "text": "Very disappointing experience. I provided my father with a clear photo of the entire order, showing all three separate orders, including the exact items, drink sizes and customisations. As he is not proficient in English, I specifically asked him to show the photo directly to the staff to avoid any communication issues.\n\nDespite this, the order was fulfilled incorrectly in several ways:\n\n* The entire McWings® (4pc) Meal ($8.30) was completely missing.\n* Both McSpicy meals were supposed to come with medium Coke® Original Taste Less Sugar, but both drinks were given in small sizes.\n* One of the McSpicy® with Cheese meals specifically requested Crinkle Cut Fries, but regular fries were provided instead. Both meals came with regular fries.\n\nWhat makes this especially frustrating is that all three orders were clearly displayed in the photo shown to the staff. There was no ambiguity about what had been ordered.\n\nI understand that mistakes can happen, but having multiple errors in a single order, including an entire missing meal, is unacceptable. Customers should not have to deal with missing items, incorrect portions and unfulfilled customisations when the instructions were already clearly provided.\n\nI hope management takes this feedback seriously and looks into the order-handling process at this outlet.",
+          "relativeTime": "2 weeks ago"
+        },
+        {
+          "author": "MH Tham",
+          "rating": 5,
+          "text": "Just order delivery from this outlet. Due to the high turnover, this is top tier McDonalds.\n\nAlso, due to the high volume of delivery orders, you would be very much taken for a ride if you order drive-through. Can go home and take a bath and your car will still be in line. Have kena a few times. Just sit back and relax at home while the food reaches you.\n\nThe fries stuff from this branch is good. Fries are well-salted like old days and not the super tamed version that you get nowadays. Had a surprisingly great quarter pounder, which actually felt like a real cheeseburger from the past, from this branch.",
+          "relativeTime": "11 months ago"
+        },
+        {
+          "author": "Crystal",
+          "rating": 1,
+          "text": "baffled. every single visit to drive through at night, the staff is rude and unprofessional, or should i say, can't be bothered? the funny thing is, they are different staffs, but they all have the same shit attitude. maybe train them better? the don't even know their own products... amazing.",
+          "relativeTime": "a week ago"
+        },
+        {
+          "author": "Pamela Ng",
+          "rating": 5,
+          "text": "This afternoon we decided to do a spontaneous drive-through to pick up lunch. We were greeted by great customer service staff at payment and food collection. But I wanted to give collection counter staff Bobby a special shout out as he was absolutely warm, friendly and all smiles! It is truly a rare gem these days to find young customer service staff who embodies the service attitude with pride! So extra brownie points to this drive-thru outlet  plus the consistent food! ⭐️😊☺️",
+          "relativeTime": "3 months ago"
+        },
+        {
+          "author": "Gary Goh",
+          "rating": 1,
+          "text": "Ordered a meal through grab. No chilli sauce given, no curry sauce for nugget. Worse still, I pay extra for ice milo, but I received Coke\n\nThis happened on 26 Oct morning 1am. Pls check and educated your staff, if not interested to work, stay home. Else do your work well",
+          "relativeTime": "a month ago"
+        }
+      ]
+    }
+  ]
+}
