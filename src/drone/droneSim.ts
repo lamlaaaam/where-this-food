@@ -84,6 +84,11 @@ function pitchedCamera(
   ]
 }
 
+const SURFACE_READOUT = `
+  <div><span>SPD</span><strong id="sim-spd">--</strong><em>km/h</em></div>
+  <div><span>HDG</span><strong id="sim-hdg">--</strong><em>°</em></div>
+`
+
 const MODES: Record<SimKind, ModeConfig> = {
   drone: {
     label: 'Drone',
@@ -112,10 +117,7 @@ const MODES: Record<SimKind, ModeConfig> = {
       <span><kbd>R</kbd> reset</span>
       <span><kbd>C</kbd> camera</span>
     `,
-    readout: `
-      <div><span>SPD</span><strong id="sim-spd">--</strong><em>km/h</em></div>
-      <div><span>HDG</span><strong id="sim-hdg">--</strong><em>°</em></div>
-    `,
+    readout: SURFACE_READOUT,
     hint: 'WASD to walk · Q/E to turn · Esc to exit',
     radius: 0.52,
     camera: {
@@ -134,10 +136,7 @@ const MODES: Record<SimKind, ModeConfig> = {
       <span><kbd>R</kbd> reset</span>
       <span><kbd>C</kbd> camera</span>
     `,
-    readout: `
-      <div><span>SPD</span><strong id="sim-spd">--</strong><em>km/h</em></div>
-      <div><span>HDG</span><strong id="sim-hdg">--</strong><em>°</em></div>
-    `,
+    readout: SURFACE_READOUT,
     hint: 'WASD to drive · Q/E to steer · Esc to exit',
     radius: 2,
     camera: {
@@ -224,10 +223,12 @@ function createVehicle(kind: SimKind): Vehicle {
   })
 }
 
-function createModel(kind: SimKind): {
+interface VehicleModel {
   group: THREE.Group
   update(dt: number, speed: number): void
-} {
+}
+
+function createModel(kind: SimKind): VehicleModel {
   if (kind === 'drone') return createDrone()
   if (kind === 'dog') return createDog()
   return createBoat()
@@ -446,6 +447,15 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
   fill.position.set(2.5, 5, 7)
   scene.add(hemisphere, key, rim, fill)
 
+  const startHum = (): void => {
+    if (kind === 'drone') startDroneHum()
+    else startSurfaceHum(kind)
+  }
+  const stopHum = (): void => {
+    if (kind === 'drone') stopDroneHum()
+    else stopSurfaceHum()
+  }
+
   const close = (): void => {
     if (closed) return
     closed = true
@@ -458,8 +468,7 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
     exitButton?.removeEventListener('click', close)
     if (toastTimer !== null) window.clearTimeout(toastTimer)
     if (shakeTimer !== null) window.clearTimeout(shakeTimer)
-    if (kind === 'drone') stopDroneHum()
-    else stopSurfaceHum()
+    stopHum()
     disposeScene(scene)
     renderer.dispose()
     renderer.forceContextLoss()
@@ -744,8 +753,7 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
   }
 
   active = close
-  if (kind === 'drone') startDroneHum()
-  else startSurfaceHum(kind)
+  startHum()
   toast('Loading Singapore…', 6000)
   window.setTimeout(() => {
     if (!closed) toast(mode.hint, 4200)
