@@ -136,12 +136,12 @@ function pointInPolygon(
   return inside
 }
 
-export interface FeatureGeometry {
+interface FeatureGeometry {
   type: string
   coordinates?: unknown
 }
 
-export interface FeatureLike {
+interface FeatureLike {
   geometry: FeatureGeometry | null
   properties: Record<string, unknown> | null
 }
