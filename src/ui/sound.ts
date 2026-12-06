@@ -531,8 +531,6 @@ export function yellSixSeven(onEnd?: () => void): void {
   const output = master
   if (!audio || !output) return
 
-  void audio.resume()
-
   const play = (buffer: AudioBuffer): void => {
     if (muted) return
     sixSevenSource?.stop()
@@ -584,7 +582,6 @@ export function startDroneHum(): void {
   const audio = ensureAudio()
   const output = master
   if (!audio || !output || droneHum) return
-  void audio.resume()
 
   const gain = audio.createGain()
   const now = audio.currentTime
@@ -650,7 +647,6 @@ export function startSurfaceHum(kind: SurfaceHumKind): void {
   const audio = ensureAudio()
   const output = master
   if (!audio || !output || surfaceHum) return
-  void audio.resume()
 
   if (kind === 'dog') {
     // The dog has no engine: it is voiced by footsteps in setSurfaceHum()
