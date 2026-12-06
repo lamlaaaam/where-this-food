@@ -817,16 +817,21 @@ export class Game {
     }))
   }
 
-  /** Persists the in-progress first attempt so its answers stay viewable. */
-  private saveProgress(): void {
-    if (!this.firstAttempt) return
+  /** Writes today's run, complete or abandoned, for the final-score page. */
+  private persistSummary(complete: boolean): void {
     saveSummary({
       date: this.puzzleDate,
       totalScore: this.totalScore,
       rounds: this.roundScores,
-      complete: false,
+      complete,
       answers: this.savedAnswers(),
     })
+  }
+
+  /** Persists the in-progress first attempt so its answers stay viewable. */
+  private saveProgress(): void {
+    if (!this.firstAttempt) return
+    this.persistSummary(false)
   }
 
   /** Expands an abandoned run to all five answers, marking the unplayed ones. */
@@ -1560,15 +1565,7 @@ export class Game {
       official && this.firstAttempt
         ? recordGame(this.puzzleDate, this.totalScore)
         : loadStats()
-    if (official && this.firstAttempt) {
-      saveSummary({
-        date: this.puzzleDate,
-        totalScore: this.totalScore,
-        rounds: this.roundScores,
-        complete: true,
-        answers: this.savedAnswers(),
-      })
-    }
+    if (official && this.firstAttempt) this.persistSummary(true)
     const message = incomplete
       ? 'Incomplete attempt — you left before finishing, so it scores 0. Here are the answers for the day.'
       : summaryMessage(this.totalScore)
