@@ -1940,61 +1940,17 @@ export class Game {
     this.showModal('Stats', body)
   }
 
-  private openLightbox(src: string, alt: string): void {
-    playSound('click')
-    document.getElementById('lightbox-modal')?.remove()
+  /**
+   * Inserts a modal backdrop and wires Escape, backdrop-click and close-button
+   * dismissal, restoring focus to the previously active element. Returns the
+   * close function so callers can dismiss the modal programmatically.
+   */
+  private mountModal(id: string, closeId: string, markup: string): () => void {
+    document.getElementById(id)?.remove()
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null
-    document.body.insertAdjacentHTML(
-      'beforeend',
-      `
-      <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Photo preview">
-        <div class="modal lightbox-modal">
-          <button class="modal-close" id="lightbox-close" type="button" aria-label="Close photo">×</button>
-          <img class="lightbox-img" src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" />
-        </div>
-      </div>
-      `,
-    )
-    const modal = document.getElementById('lightbox-modal')
-    const close = () => {
-      modal?.remove()
-      document.removeEventListener('keydown', onKey)
-      previous?.focus()
-    }
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault()
-        close()
-      }
-    }
-    document.addEventListener('keydown', onKey)
-    modal?.addEventListener('click', (e) => {
-      if (e.target === modal) close()
-    })
-    document.getElementById('lightbox-close')?.addEventListener('click', close)
-    const closeButton = document.getElementById('lightbox-close') as HTMLButtonElement | null
-    closeButton?.focus()
-  }
-
-  private showModal(title: string, bodyHtml: string): () => void {
-    document.getElementById('app-modal')?.remove()
-    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null
-    document.body.insertAdjacentHTML(
-      'beforeend',
-      `
-      <div class="modal-backdrop" id="app-modal" role="dialog" aria-modal="true" aria-label="${escapeHtml(title)}">
-        <div class="modal info-modal">
-          <div class="modal-head">
-            <h2>${escapeHtml(title)}</h2>
-            <button class="modal-close" id="app-modal-close" type="button" aria-label="Close">×</button>
-          </div>
-          <div class="modal-body">${bodyHtml}</div>
-        </div>
-      </div>
-      `,
-    )
-    const modal = document.getElementById('app-modal') as HTMLElement | null
-    const closeBtn = document.getElementById('app-modal-close') as HTMLButtonElement | null
+    document.body.insertAdjacentHTML('beforeend', markup)
+    const modal = document.getElementById(id) as HTMLElement | null
+    const closeBtn = document.getElementById(closeId) as HTMLButtonElement | null
     const close = () => {
       modal?.remove()
       document.removeEventListener('keydown', onKey)
@@ -2015,6 +1971,40 @@ export class Game {
     closeBtn?.addEventListener('click', close)
     closeBtn?.focus()
     return close
+  }
+
+  private openLightbox(src: string, alt: string): void {
+    playSound('click')
+    this.mountModal(
+      'lightbox-modal',
+      'lightbox-close',
+      `
+      <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Photo preview">
+        <div class="modal lightbox-modal">
+          <button class="modal-close" id="lightbox-close" type="button" aria-label="Close photo">×</button>
+          <img class="lightbox-img" src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" />
+        </div>
+      </div>
+      `,
+    )
+  }
+
+  private showModal(title: string, bodyHtml: string): () => void {
+    return this.mountModal(
+      'app-modal',
+      'app-modal-close',
+      `
+      <div class="modal-backdrop" id="app-modal" role="dialog" aria-modal="true" aria-label="${escapeHtml(title)}">
+        <div class="modal info-modal">
+          <div class="modal-head">
+            <h2>${escapeHtml(title)}</h2>
+            <button class="modal-close" id="app-modal-close" type="button" aria-label="Close">×</button>
+          </div>
+          <div class="modal-body">${bodyHtml}</div>
+        </div>
+      </div>
+      `,
+    )
   }
 }
 
