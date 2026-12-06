@@ -82,14 +82,14 @@ public/
 6. **Summary** after 5 rounds: total /500, per-round rows, "Come back tomorrow".
 
 ## Scoring
-- The guess is scored only by distance; there is no timer or speed component.
+- The guess is scored by distance, minus the cost of any revealed hints; there is no timer or speed component.
 - One pin per round.
 - Formula:
 
 ```
-distanceScore = 90 × exp(-distance / 2000)    // ~90 at 50 m, 55 at 1 km, 7 at 5 km
-hintBonus     = unusedHints × 2               // forfeited when distanceScore is 0
-roundScore    = min(100, distanceScore + hintBonus)
+distanceScore = 100 × exp(-distance / 2350)   // ~98 at 50 m, 65 at 1 km, 12 at 5 km
+hintPenalty   = sum of revealed hint costs    // photo 4, cuisine 3, name 14, MRT 20
+roundScore    = max(0, distanceScore - hintPenalty)
 ```
 
 The HUD shows the puzzle number, current round, and running total only. The score for a round is revealed after the guess is confirmed, so moving the pin never previews points.
