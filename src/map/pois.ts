@@ -30,12 +30,17 @@ const REVEAL_PIN_HEIGHT = 50
 const REVEAL_LABEL_SPACE = 16
 const REVEAL_MAX_ZOOM = 16
 
+interface PinIcon {
+  url: string
+  /** Rendered height in CSS pixels; the width follows the 24x34 artwork. */
+  height: number
+}
+
 /**
- * Teardrop map pin drawn as an inline SVG so it stays crisp at any DPR. Built on
- * demand: google.maps is only available after the API has loaded.
+ * Teardrop map pin drawn as an inline SVG so it stays crisp at any DPR. Safe at
+ * module scope: it only touches DOM/SVG, not the Maps API.
  */
-function pinIcon(fill: string, ring: string, height: number): google.maps.Icon {
-  const width = Math.round((height * 24) / 34)
+function pinIcon(fill: string, ring: string, height: number): PinIcon {
   const svg =
     `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="34" viewBox="0 0 24 34">` +
     `<path d="${PIN_PATH}" fill="${fill}" stroke="${ring}" stroke-width="2"/>` +
@@ -43,22 +48,150 @@ function pinIcon(fill: string, ring: string, height: number): google.maps.Icon {
 
   return {
     url: `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`,
-    scaledSize: new google.maps.Size(width, height),
-    // Anchor the tip of the pin on the chosen coordinate.
-    anchor: new google.maps.Point(width / 2, height - 2),
+    height,
   }
 }
 
-function guessIcon(): google.maps.Icon {
-  return pinIcon('#e8272e', '#fff4ea', 42)
+const GUESS_ICON = pinIcon('#e8272e', '#fff4ea', 42)
+const LOCKED_ICON = pinIcon('#c9181f', '#fff4ea', 36)
+const ANSWER_ICON = pinIcon('#22c55e', '#eafff2', 46)
+
+/**
+ * A pin drawn as a DOM overlay instead of `google.maps.Marker`, which is
+ * deprecated. The interface mirrors the handful of legacy marker calls this
+ * map uses, so the rest of the reveal code is unchanged.
+ */
+interface MapPin {
+  setMap(map: google.maps.Map | null): void
+  setPosition(position: google.maps.LatLngLiteral): void
+  getPosition(): google.maps.LatLng | null
+  setIcon(icon: PinIcon): void
+  setZIndex(zIndex: number): void
+  setTitle(title: string): void
+  bounce(): void
+  stopBounce(): void
 }
 
-function lockedIcon(): google.maps.Icon {
-  return pinIcon('#c9181f', '#fff4ea', 36)
+interface PinOptions {
+  map: google.maps.Map
+  position: google.maps.LatLngLiteral
+  icon: PinIcon
+  zIndex: number
+  title: string
 }
 
-function answerIcon(): google.maps.Icon {
-  return pinIcon('#22c55e', '#eafff2', 46)
+/** Defined lazily: google.maps.OverlayView only exists after the API loads. */
+let PinOverlayClass: (new (options: PinOptions) => MapPin) | null = null
+
+function createMapPin(options: PinOptions): MapPin {
+  if (!PinOverlayClass) {
+    PinOverlayClass = class PinOverlay extends google.maps.OverlayView implements MapPin {
+      private element: HTMLDivElement | null = null
+      private image: HTMLImageElement | null = null
+      private position: google.maps.LatLng
+      private icon: PinIcon
+      private zIndex: number
+      private title: string
+      private bouncing = false
+
+      constructor(pin: PinOptions) {
+        super()
+        this.position = new google.maps.LatLng(pin.position.lat, pin.position.lng)
+        this.icon = pin.icon
+        this.zIndex = pin.zIndex
+        this.title = pin.title
+        super.setMap(pin.map)
+      }
+
+      onAdd(): void {
+        const element = document.createElement('div')
+        element.className = 'map-pin'
+        element.style.zIndex = String(this.zIndex)
+        element.title = this.title
+        element.setAttribute('aria-hidden', 'true')
+
+        const image = document.createElement('img')
+        image.alt = ''
+        image.draggable = false
+        element.appendChild(image)
+
+        this.element = element
+        this.image = image
+        this.paint()
+        if (this.bouncing) element.classList.add('is-bouncing')
+
+        // The overlay pane sits above the tiles and does not receive DOM
+        // events, so a pin never blocks a new guess.
+        this.getPanes()?.overlayLayer?.appendChild(element)
+        this.draw()
+      }
+
+      draw(): void {
+        const element = this.element
+        const projection = this.getProjection()
+        if (!element || !projection) return
+        const point = projection.fromLatLngToDivPixel(this.position)
+        if (!point) return
+        element.style.left = `${point.x}px`
+        element.style.top = `${point.y}px`
+      }
+
+      onRemove(): void {
+        this.element?.remove()
+        this.element = null
+        this.image = null
+      }
+
+      setPosition(position: google.maps.LatLngLiteral): void {
+        this.position = new google.maps.LatLng(position.lat, position.lng)
+        this.draw()
+      }
+
+      getPosition(): google.maps.LatLng | null {
+        return this.position
+      }
+
+      setIcon(icon: PinIcon): void {
+        this.icon = icon
+        this.paint()
+      }
+
+      setZIndex(zIndex: number): void {
+        this.zIndex = zIndex
+        if (this.element) this.element.style.zIndex = String(zIndex)
+      }
+
+      setTitle(title: string): void {
+        this.title = title
+        if (this.element) this.element.title = title
+      }
+
+      bounce(): void {
+        // The element only exists after the map's next draw, which can be later
+        // than the bounce request; onAdd applies the pending flag.
+        this.bouncing = true
+        const element = this.element
+        if (!element) return
+        element.classList.remove('is-bouncing')
+        void element.offsetWidth
+        element.classList.add('is-bouncing')
+      }
+
+      stopBounce(): void {
+        this.bouncing = false
+        this.element?.classList.remove('is-bouncing')
+      }
+
+      private paint(): void {
+        const image = this.image
+        if (!image) return
+        image.src = this.icon.url
+        image.style.width = `${Math.round((this.icon.height * 24) / 34)}px`
+        image.style.height = `${this.icon.height}px`
+      }
+    }
+  }
+  return new PinOverlayClass(options)
 }
 
 /**
@@ -111,9 +244,9 @@ export class MapInteraction {
   private readonly map: google.maps.Map
   private readonly callbacks: MapInteractionCallbacks
   private currentGuess: Guess | null = null
-  private guessMarker: google.maps.Marker | null = null
-  private lockedMarker: google.maps.Marker | null = null
-  private answerMarker: google.maps.Marker | null = null
+  private guessMarker: MapPin | null = null
+  private lockedMarker: MapPin | null = null
+  private answerMarker: MapPin | null = null
   private answerLine: google.maps.Polyline | null = null
   private distanceLabel: google.maps.OverlayView | null = null
   private revealFrame = 0
@@ -142,7 +275,7 @@ export class MapInteraction {
       window.clearTimeout(this.bounceTimer)
       this.bounceTimer = 0
     }
-    this.guessMarker?.setAnimation(null)
+    this.guessMarker?.stopBounce()
     this.guessMarker?.setMap(null)
     this.guessMarker = null
     this.currentGuess = null
@@ -168,12 +301,12 @@ export class MapInteraction {
     const answerPosition = new google.maps.LatLng(place.location.lat, place.location.lng)
     const lockedPosition = this.lockedMarker?.getPosition() ?? null
 
-    this.answerMarker = new google.maps.Marker({
+    this.answerMarker = createMapPin({
       map: this.map,
-      position: answerPosition,
+      position: place.location,
       title: place.name,
       zIndex: 20,
-      icon: answerIcon(),
+      icon: ANSWER_ICON,
     })
 
     // GeoGuessr-style dotted line between the locked pin and the answer. The
@@ -541,18 +674,19 @@ export class MapInteraction {
     this.currentGuess = guess
 
     if (!this.guessMarker) {
-      this.guessMarker = new google.maps.Marker({
+      this.guessMarker = createMapPin({
         map: this.map,
-        zIndex: 15,
+        position: guess.location,
         title: 'Your pin',
-        icon: guessIcon(),
+        zIndex: 15,
+        icon: GUESS_ICON,
       })
     }
     this.guessMarker.setPosition(guess.location)
     if (this.bounceTimer) window.clearTimeout(this.bounceTimer)
-    this.guessMarker.setAnimation(google.maps.Animation.BOUNCE)
+    this.guessMarker.bounce()
     this.bounceTimer = window.setTimeout(() => {
-      this.guessMarker?.setAnimation(null)
+      this.guessMarker?.stopBounce()
       this.bounceTimer = 0
     }, 650)
     this.callbacks.onGuessChange(guess, point)
@@ -566,10 +700,10 @@ export class MapInteraction {
       window.clearTimeout(this.bounceTimer)
       this.bounceTimer = 0
     }
-    this.guessMarker.setAnimation(null)
+    this.guessMarker.stopBounce()
     this.guessMarker.setMap(this.map)
     this.guessMarker.setTitle('Your pin')
-    this.guessMarker.setIcon(lockedIcon())
+    this.guessMarker.setIcon(LOCKED_ICON)
     this.guessMarker.setZIndex(10)
     this.lockedMarker = this.guessMarker
 

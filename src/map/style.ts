@@ -18,6 +18,13 @@ export const DARK_MAP_STYLE: google.maps.MapTypeStyle[] = [
     elementType: 'labels.text.fill',
     stylers: [{ color: '#93877b' }],
   },
+  // Road shields (e.g. the yellow Johor route badges along the top edge) are
+  // the brightest thing on the map after the pins, so drop them.
+  {
+    featureType: 'road',
+    elementType: 'labels.icon',
+    stylers: [{ visibility: 'off' }],
+  },
   {
     featureType: 'poi.park',
     elementType: 'geometry',
