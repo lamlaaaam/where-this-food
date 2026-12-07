@@ -2,6 +2,7 @@ import { CONFIG } from '../config'
 import { formatDistance, haversineMeters } from '../data/geo'
 import type { Guess, PlaceData } from '../types'
 import { playRisingTone } from '../ui/sound'
+import { SINGAPORE_RESTRICTION } from './init'
 import { DARK_MAP_STYLE, DIMMED_MAP_STYLE } from './style'
 
 interface MapInteractionCallbacks {
@@ -11,8 +12,23 @@ interface MapInteractionCallbacks {
   ) => void
 }
 
+/** A rectangle in pixels relative to the map's top-left corner. */
+interface PixelRect {
+  left: number
+  top: number
+  right: number
+  bottom: number
+}
+
 const PIN_PATH =
   'M12 1C5.925 1 1 5.925 1 12c0 7.341 8.315 17.106 10.294 19.294a0.955 0.955 0 0 0 1.412 0C14.685 29.106 23 19.341 23 12 23 5.925 18.075 1 12 1Z'
+
+// Reveal framing reserves room for the pin icons, which hang above the
+// coordinate they mark, plus the floating distance label.
+const REVEAL_PIN_HALF_WIDTH = 18
+const REVEAL_PIN_HEIGHT = 50
+const REVEAL_LABEL_SPACE = 16
+const REVEAL_MAX_ZOOM = 16
 
 /**
  * Teardrop map pin drawn as an inline SVG so it stays crisp at any DPR. Built on
@@ -140,6 +156,9 @@ export class MapInteraction {
     this.clearReveal()
     this.map.setCenter(CONFIG.singaporeCenter)
     this.map.setZoom(11.2)
+    // Reveal framing lifts the restriction so it can zoom out to fit distant
+    // pins; put it back once the next round starts.
+    this.map.setOptions({ restriction: SINGAPORE_RESTRICTION })
   }
 
   revealAnswer(place: PlaceData): void {
@@ -231,72 +250,253 @@ export class MapInteraction {
       }
     }
 
-    // Frame the answer together with the locked pin so nothing is hidden. On
-    // phones the result card is a bottom sheet, so leave room below the map
-    // content for it and keep the line/label in the visible area above.
-    const bounds = new google.maps.LatLngBounds()
-    bounds.extend(answerPosition)
-    if (lockedPosition) bounds.extend(lockedPosition)
-
-    const narrow = window.matchMedia('(max-width: 640px)').matches
-    const mapHeight = this.map.getDiv().clientHeight || 0
-    this.map.fitBounds(
-      bounds,
-      narrow
-        ? {
-            top: 64,
-            right: 24,
-            bottom: Math.max(120, Math.round(mapHeight * 0.45)),
-            left: 24,
-          }
-        : 70,
-    )
-    google.maps.event.addListenerOnce(this.map, 'bounds_changed', () => {
-      if ((this.map.getZoom() ?? 0) > 16) this.map.setZoom(16)
-    })
+    // The result card is measured in showResult(), then frameReveal() fits
+    // both pins into the map area the card does not cover. Framing is delayed
+    // so the card's final layout is known.
   }
 
   /**
-   * Nudges the map so the answer pin stays above a panel that covers part of
-   * the map, like the result sheet on phones.
+   * Fits the guess and answer pins into the part of the map that the result
+   * card does not cover. `fitBounds()` only frames the coordinates, so a pin
+   * whose tip lands on the edge still hangs its icon outside the map, and its
+   * padding is unreliable on short maps. Projecting the pins and choosing the
+   * zoom ourselves keeps the whole pin, plus the distance label, in view.
    */
-  panAnswerIntoView(blocked: DOMRect): void {
-    const position = this.answerMarker?.getPosition()
-    const projection = this.map.getProjection()
-    const center = this.map.getCenter()
-    const zoom = this.map.getZoom()
-    if (!position || !projection || !center || typeof zoom !== 'number') return
+  frameReveal(blocked: DOMRect | null): void {
+    const answer = this.answerMarker?.getPosition()
+    if (!answer) return
+    const points: google.maps.LatLng[] = [answer]
+    const locked = this.lockedMarker?.getPosition()
+    if (locked) points.push(locked)
 
     const mapRect = this.map.getDiv().getBoundingClientRect()
-    const overlapTop = Math.max(blocked.top, mapRect.top)
-    const overlapBottom = Math.min(blocked.bottom, mapRect.bottom)
-    const overlapLeft = Math.max(blocked.left, mapRect.left)
-    const overlapRight = Math.min(blocked.right, mapRect.right)
-    if (overlapBottom <= overlapTop || overlapRight <= overlapLeft) return
+    if (mapRect.width < 2 || mapRect.height < 2) return
 
-    const scale = 2 ** zoom * 256
-    const centerPoint = projection.fromLatLngToPoint(center)
-    const answerPoint = projection.fromLatLngToPoint(position)
-    if (!centerPoint || !answerPoint) return
-    const screenX = mapRect.width / 2 + (answerPoint.x - centerPoint.x) * scale
-    const screenY = mapRect.height / 2 + (answerPoint.y - centerPoint.y) * scale
+    this.fitReveal(points, mapRect, this.revealViewport(mapRect, blocked))
 
-    const margin = 48
-    const safeBottom = overlapTop - mapRect.top - margin
-    let dy = 0
-    if (screenY > safeBottom) dy = screenY - safeBottom
-
-    let dx = 0
-    if (overlapRight - overlapLeft > mapRect.width * 0.6) {
-      if (screenX < margin) dx = screenX - margin
-      else if (screenX > mapRect.width - margin) dx = screenX - (mapRect.width - margin)
+    // Zoom snapping, the strict Singapore restriction and late layout changes
+    // (the result card opening, mobile browser chrome collapsing) can all move
+    // the pins after the first fit. Re-measure once the map has settled and
+    // nudge the pins back into the free slab.
+    const settle = (): void => {
+      if (!this.answerMarker) return
+      const rect = this.map.getDiv().getBoundingClientRect()
+      if (rect.width < 2 || rect.height < 2) return
+      this.alignReveal(points, rect, this.revealViewport(rect, blocked))
     }
+    window.requestAnimationFrame(settle)
+    window.setTimeout(settle, 360)
+  }
 
-    if (dx === 0 && dy === 0) return
-    const nextCenter = projection.fromPointToLatLng(
-      new google.maps.Point(centerPoint.x + dx / scale, centerPoint.y + dy / scale),
+  /**
+   * Largest part of the map left visible by the result card. The card is
+   * always docked to one edge, so cutting it away on that edge keeps far more
+   * map usable than shrinking every side evenly.
+   */
+  private revealViewport(mapRect: DOMRect, blocked: DOMRect | null): PixelRect {
+    const full: PixelRect = {
+      left: 0,
+      top: 0,
+      right: mapRect.width,
+      bottom: mapRect.height,
+    }
+    if (!blocked) return full
+
+    const left = Math.max(blocked.left, mapRect.left) - mapRect.left
+    const top = Math.max(blocked.top, mapRect.top) - mapRect.top
+    const right = Math.min(blocked.right, mapRect.right) - mapRect.left
+    const bottom = Math.min(blocked.bottom, mapRect.bottom) - mapRect.top
+    if (right <= left || bottom <= top) return full
+
+    const gap = 16
+    const candidates: PixelRect[] = [
+      { left: 0, top: 0, right: mapRect.width, bottom: top - gap },
+      { left: 0, top: bottom + gap, right: mapRect.width, bottom: mapRect.height },
+      { left: 0, top: 0, right: left - gap, bottom: mapRect.height },
+      { left: right + gap, top: 0, right: mapRect.width, bottom: mapRect.height },
+    ]
+
+    let best = full
+    let bestArea = 0
+    for (const candidate of candidates) {
+      const width = candidate.right - candidate.left
+      const height = candidate.bottom - candidate.top
+      if (width < 2 || height < 2) continue
+      const area = width * height
+      if (area > bestArea) {
+        best = candidate
+        bestArea = area
+      }
+    }
+    return bestArea > 0 ? best : full
+  }
+
+  /**
+   * Picks the zoom and centre that place both pin tips inside `view`, leaving
+   * room for the pin bodies above them and the distance label. The zoom is
+   * floored because the map snaps to whole levels: rounding up could push a
+   * pin past the reserved edge.
+   */
+  private fitReveal(
+    points: google.maps.LatLng[],
+    mapRect: DOMRect,
+    view: PixelRect,
+  ): void {
+    const projection = this.map.getProjection()
+    const mapBounds = this.map.getBounds()
+    const zoom = this.map.getZoom()
+    if (!projection || !mapBounds || typeof zoom !== 'number') return
+
+    // Calibrate world units per pixel from the current viewport so the maths
+    // does not depend on how the projection normalises its points.
+    const northEast = projection.fromLatLngToPoint(mapBounds.getNorthEast())
+    const southWest = projection.fromLatLngToPoint(mapBounds.getSouthWest())
+    if (!northEast || !southWest) return
+    const unitsPerPxX = (northEast.x - southWest.x) / mapRect.width
+    const unitsPerPxY = (southWest.y - northEast.y) / mapRect.height
+    if (!(unitsPerPxX > 0) || !(unitsPerPxY > 0)) return
+
+    const area = this.revealArea(view)
+    if (!area) return
+
+    const projected = points
+      .map((point) => projection.fromLatLngToPoint(point))
+      .filter((point): point is google.maps.Point => point != null)
+    if (projected.length === 0) return
+
+    const xs = projected.map((point) => point.x)
+    const ys = projected.map((point) => point.y)
+    const minX = Math.min(...xs)
+    const maxX = Math.max(...xs)
+    const minY = Math.min(...ys)
+    const maxY = Math.max(...ys)
+
+    const spanPxX = (maxX - minX) / unitsPerPxX
+    const spanPxY = (maxY - minY) / unitsPerPxY
+    const scaleX = spanPxX > 0.5 ? (area.right - area.left) / spanPxX : Infinity
+    const scaleY = spanPxY > 0.5 ? (area.bottom - area.top) / spanPxY : Infinity
+    const scale = Math.min(scaleX, scaleY)
+    const targetZoom = Number.isFinite(scale)
+      ? Math.min(REVEAL_MAX_ZOOM, Math.max(0, Math.floor(zoom + Math.log2(scale))))
+      : REVEAL_MAX_ZOOM
+
+    // Convert the desired on-screen position of the pins' centre back to a
+    // lat/lng centre at the new zoom.
+    const zoomDelta = targetZoom - zoom
+    const nextUnitsPerPxX = unitsPerPxX / 2 ** zoomDelta
+    const nextUnitsPerPxY = unitsPerPxY / 2 ** zoomDelta
+    const nextCenterX =
+      (minX + maxX) / 2 -
+      (((area.left + area.right) / 2) - mapRect.width / 2) * nextUnitsPerPxX
+    const nextCenterY =
+      (minY + maxY) / 2 -
+      (((area.top + area.bottom) / 2) - mapRect.height / 2) * nextUnitsPerPxY
+    const center = projection.fromPointToLatLng(
+      new google.maps.Point(nextCenterX, nextCenterY),
     )
-    if (nextCenter) this.map.panTo(nextCenter)
+    if (!center) return
+
+    // Zoom out before centring. With strict Singapore bounds the map clamps
+    // the centre while it is still at the old zoom; setting the centre first
+    // can then block the zoom-out and leave the pins at the wrong scale.
+    // Wide, short viewports also cannot zoom out far enough while the
+    // restriction is on, so lift it for the reveal.
+    this.map.setOptions({ restriction: null })
+    this.map.setZoom(targetZoom)
+    this.map.setCenter(center)
+    if (this.map.getZoom() !== targetZoom) {
+      // The zoom-out was blocked while the old centre sat near an edge. Now
+      // that the centre has moved, try the target zoom once more.
+      this.map.setCenter(center)
+      this.map.setZoom(targetZoom)
+    }
+  }
+
+  /**
+   * Screen-space rectangle the pins must fit into: `view` minus room for the
+   * pin icons above their tips and the distance label.
+   */
+  private revealArea(view: PixelRect): PixelRect | null {
+    const left = view.left + REVEAL_PIN_HALF_WIDTH
+    const right = view.right - REVEAL_PIN_HALF_WIDTH
+    const top = view.top + REVEAL_PIN_HEIGHT + REVEAL_LABEL_SPACE
+    const bottom = view.bottom - REVEAL_PIN_HEIGHT
+    if (right - left < 8 || bottom - top < 8) return null
+    return { left, top, right, bottom }
+  }
+
+  /**
+   * Nudges the map centre so the pins sit in the middle of `view`. Panning
+   * instead of refitting keeps the zoom the first pass chose, and corrects
+   * whatever the map restriction or a late layout shift moved.
+   */
+  private alignReveal(
+    points: google.maps.LatLng[],
+    mapRect: DOMRect,
+    view: PixelRect,
+  ): void {
+    const pixels = this.revealPixels(points, mapRect)
+    const projection = this.map.getProjection()
+    const mapBounds = this.map.getBounds()
+    const center = this.map.getCenter()
+    if (!pixels || !projection || !mapBounds || !center) return
+
+    const area = this.revealArea(view)
+    if (!area) return
+
+    const northEast = projection.fromLatLngToPoint(mapBounds.getNorthEast())
+    const southWest = projection.fromLatLngToPoint(mapBounds.getSouthWest())
+    const centerPoint = projection.fromLatLngToPoint(center)
+    if (!northEast || !southWest || !centerPoint) return
+    const unitsPerPxX = (northEast.x - southWest.x) / mapRect.width
+    const unitsPerPxY = (southWest.y - northEast.y) / mapRect.height
+    if (!(unitsPerPxX > 0) || !(unitsPerPxY > 0)) return
+
+    const dx =
+      ((pixels.left + pixels.right) / 2 - (area.left + area.right) / 2) *
+      unitsPerPxX
+    const dy =
+      ((pixels.top + pixels.bottom) / 2 - (area.top + area.bottom) / 2) *
+      unitsPerPxY
+    // Sub-pixel corrections would just be rounded away by the map.
+    if (Math.abs(dx) < unitsPerPxX && Math.abs(dy) < unitsPerPxY) return
+
+    const next = projection.fromPointToLatLng(
+      new google.maps.Point(centerPoint.x + dx, centerPoint.y + dy),
+    )
+    if (next) this.map.setCenter(next)
+  }
+
+  /** Current on-screen pixels of the points, relative to the map's corner. */
+  private revealPixels(
+    points: google.maps.LatLng[],
+    mapRect: DOMRect,
+  ): PixelRect | null {
+    const projection = this.map.getProjection()
+    const mapBounds = this.map.getBounds()
+    if (!projection || !mapBounds) return null
+    const northEast = projection.fromLatLngToPoint(mapBounds.getNorthEast())
+    const southWest = projection.fromLatLngToPoint(mapBounds.getSouthWest())
+    if (!northEast || !southWest) return null
+    const spanX = northEast.x - southWest.x
+    const spanY = southWest.y - northEast.y
+    if (!(spanX > 0) || !(spanY > 0)) return null
+
+    let left = Infinity
+    let right = -Infinity
+    let top = Infinity
+    let bottom = -Infinity
+    for (const point of points) {
+      const projected = projection.fromLatLngToPoint(point)
+      if (!projected) return null
+      const x = ((projected.x - southWest.x) / spanX) * mapRect.width
+      const y = ((projected.y - northEast.y) / spanY) * mapRect.height
+      left = Math.min(left, x)
+      right = Math.max(right, x)
+      top = Math.min(top, y)
+      bottom = Math.max(bottom, y)
+    }
+    return { left, top, right, bottom }
   }
 
   private clearReveal(): void {

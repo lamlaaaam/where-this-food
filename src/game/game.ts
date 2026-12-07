@@ -102,6 +102,20 @@ function summaryMessage(totalScore: number): string {
   return 'Alamak. Every food journey starts somewhere — come back tomorrow!'
 }
 
+/**
+ * The result card's opening animation scales it down, and getBoundingClientRect
+ * includes that transform. Measuring its untransformed size keeps the map frame
+ * accurate while the card is still popping in.
+ */
+function settledRect(element: HTMLElement): DOMRect {
+  const rect = element.getBoundingClientRect()
+  const width = element.offsetWidth || rect.width
+  const height = element.offsetHeight || rect.height
+  const centreX = rect.left + rect.width / 2
+  const centreY = rect.top + rect.height / 2
+  return new DOMRect(centreX - width / 2, centreY - height / 2, width, height)
+}
+
 export class Game {
   private readonly root: HTMLElement
   private apiKey = ''
@@ -1523,8 +1537,20 @@ export class Game {
     }
 
     const nextBtn = document.getElementById('next-round') as HTMLButtonElement | null
-    const cardRect = card?.getBoundingClientRect()
-    if (cardRect) this.interaction?.panAnswerIntoView(cardRect)
+    const mapElement = document.querySelector<HTMLElement>('.map')
+    // Wait one frame so the card and the map have their final size before
+    // framing the pins. The measured map bottom lets the phone layout cap the
+    // result card so it starts below the map instead of covering the pins.
+    window.requestAnimationFrame(() => {
+      if (mapElement) {
+        const mapBottom = Math.round(mapElement.getBoundingClientRect().bottom)
+        document.documentElement.style.setProperty(
+          '--reveal-map-bottom',
+          `${mapBottom}px`,
+        )
+      }
+      this.interaction?.frameReveal(card ? settledRect(card) : null)
+    })
     nextBtn?.focus()
     window.setTimeout(() => {
       const modal = document.getElementById('result-modal')
