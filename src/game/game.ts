@@ -131,6 +131,7 @@ export class Game {
   private map: google.maps.Map | null = null
   private mapElement: HTMLElement | null = null
   private interaction: MapInteraction | null = null
+  private resetPanelTabs: (() => void) | null = null
 
   private currentPlace: PlaceData | null = null
   private hints: Hint[] = []
@@ -915,7 +916,21 @@ export class Game {
 
     this.setPlayingLayout(true)
     const screen = this.screen()
-    screen.innerHTML = `
+
+    // Keep the play shell and the reused map mounted between rounds. Rebuilding
+    // the screen would detach the map container and discard its state (plus
+    // re-bind every listener); reusing it keeps the round transition cheap and
+    // the map element continuously laid out.
+    const reuseShell = !!screen.querySelector('.play') && !!this.mapElement?.isConnected
+    if (reuseShell) {
+      this.resetPanelTabs?.()
+      // The pane keeps its scroll position between rounds; start each round at
+      // the top of the fresh clues.
+      screen.querySelectorAll<HTMLElement>('.panel-pane').forEach((pane) => {
+        pane.scrollTop = 0
+      })
+    } else {
+      screen.innerHTML = `
       <section class="play">
         <div class="panel reviews-panel">
           <div class="panel-tabs" role="tablist" aria-label="Clues">
@@ -959,17 +974,18 @@ export class Game {
         </div>
       </section>
     `
+      document
+        .getElementById('confirm-guess')
+        ?.addEventListener('click', () => this.handleConfirm())
+      document.getElementById('skip-round')?.addEventListener('click', () => this.skipRound())
+      document
+        .getElementById('hints')
+        ?.addEventListener('click', (event) => this.handleHintClick(event))
+      this.setupPanelTabs()
+    }
 
     this.updateHud()
     this.updateComboChip()
-    document
-      .getElementById('confirm-guess')
-      ?.addEventListener('click', () => this.handleConfirm())
-    document.getElementById('skip-round')?.addEventListener('click', () => this.skipRound())
-    document
-      .getElementById('hints')
-      ?.addEventListener('click', (event) => this.handleHintClick(event))
-    this.setupPanelTabs()
 
     await nextFrame()
 
@@ -982,13 +998,18 @@ export class Game {
 
     // Reuse the same Map object across rounds so a full game only triggers one
     // billable map load. Moving its container is enough; just trigger a resize.
+    // (On a kept shell the map is already in place and stays untouched here.)
     const loadingOverlay = document.getElementById('map-loading')
     const clearLoading = (): void => loadingOverlay?.remove()
     let map = this.map
     if (map && this.mapElement) {
-      placeholder.replaceWith(this.mapElement)
-      const reusableMap = map
-      requestAnimationFrame(() => google.maps.event.trigger(reusableMap, 'resize'))
+      // When the shell was kept, the map is already in place and this is the
+      // same node, so do not detach/reinsert it.
+      if (placeholder !== this.mapElement) {
+        placeholder.replaceWith(this.mapElement)
+        // Re-measure now that the container is back in the layout.
+        google.maps.event.trigger(map, 'resize')
+      }
       clearLoading()
     } else {
       this.mapElement = placeholder
@@ -1004,6 +1025,14 @@ export class Game {
       })
     }
     this.interaction.resetForRound()
+    if (map) {
+      // The reveal leaves the map zoomed and panned; restoring the round-start
+      // view straight afterwards can strand Google Maps mid-update, showing
+      // stretched fallback tiles and never fetching the new zoom's tiles until
+      // the player drags. A zero-net pan settles it and forces the refresh.
+      map.panBy(0, 1)
+      map.panBy(0, -1)
+    }
     this.interaction.setEnabled(false)
 
     this.loadRoundPlace()
@@ -1045,15 +1074,20 @@ export class Game {
 
     const starReviews = reviewsForDisplay(place.reviews, place)
 
-    // Show the place's overall average rating from Google.
+    // Show the place's overall average rating from Google. The shell persists
+    // between rounds, so clear any rating left over from the previous place.
     const ratingEl = document.getElementById('place-rating')
-    if (ratingEl && place.rating !== undefined) {
-      const stars = starString(place.rating)
-      ratingEl.hidden = false
-      ratingEl.innerHTML =
-        `<span class="rating-score">${place.rating.toFixed(1)}</span>` +
-        `<span class="rating-stars">${stars}</span>` +
-        `<span class="rating-label">Average rating</span>`
+    if (ratingEl) {
+      ratingEl.hidden = true
+      ratingEl.textContent = ''
+      if (place.rating !== undefined) {
+        const stars = starString(place.rating)
+        ratingEl.hidden = false
+        ratingEl.innerHTML =
+          `<span class="rating-score">${place.rating.toFixed(1)}</span>` +
+          `<span class="rating-stars">${stars}</span>` +
+          `<span class="rating-label">Average rating</span>`
+      }
     }
 
     container.innerHTML = starReviews
@@ -1126,6 +1160,8 @@ export class Game {
         select(next.dataset.pane ?? 'reviews', true)
       })
     })
+
+    this.resetPanelTabs = () => select('reviews')
   }
 
   private renderHints(): void {
@@ -1298,7 +1334,8 @@ export class Game {
     const skip = document.getElementById('skip-round') as HTMLButtonElement | null
     this.resetSkipConfirm()
     if (skip) skip.disabled = true
-    document.getElementById('map-prompt')?.remove()
+    // Hide rather than remove: the play shell persists into the next round.
+    document.getElementById('map-prompt')?.setAttribute('hidden', '')
 
     this.totalScore += score
     const totalEl = document.getElementById('hud-total-value')
