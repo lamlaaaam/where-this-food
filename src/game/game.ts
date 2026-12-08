@@ -780,7 +780,7 @@ export class Game {
             </li>
             <li>
               <span class="rule-icon">🧠</span>
-              <div><strong>Reveal Hints</strong><p>Stuck? Spend points on a clue — photos are cheap, MRT and name hints cost more.</p></div>
+              <div><strong>Reveal Hints</strong><p>Stuck? Spend points on a clue — photos and popularity are cheap; the distance, street, name and MRT clues cost more.</p></div>
             </li>
             <li>
               <span class="rule-icon">🔥</span>
@@ -950,7 +950,7 @@ export class Game {
             </div>
           </div>
           <div class="panel-pane" id="pane-hints" role="tabpanel" aria-labelledby="tab-hints" hidden>
-            <p class="hints-note">Each clue shows its point cost. Photos are cheap; MRT and name hints cost more.</p>
+            <p class="hints-note">Each clue shows its point cost. Photos and popularity are cheap; the distance, street, name and MRT clues cost more.</p>
             <div class="hints" id="hints"></div>
           </div>
         </div>
@@ -1372,13 +1372,49 @@ export class Game {
 
     const earned: string[] = []
     if (breakdown) {
-      if (breakdown.best.distanceMeters <= 100) earned.push('sharp-eye')
-      if (breakdown.best.distanceMeters <= CONFIG.perfectDistanceMeters) earned.push('pin-point')
+      const distance = breakdown.best.distanceMeters
+      if (distance <= 100) earned.push('sharp-eye')
+      if (distance <= CONFIG.perfectDistanceMeters) earned.push('pin-point')
+      if (distance <= 500) earned.push('close-call')
+      if (distance <= 250) earned.push('spot-on')
+      if (distance <= 10) earned.push('psychic')
+      if (distance >= 20000) earned.push('far-flung')
       if (score === CONFIG.maxRoundScore) earned.push('bullseye')
+
+      if (!skipped) {
+        if (score < 10) earned.push('off-day')
+        if (score >= 90 && place.types.includes('cafe')) earned.push('cafe-connoisseur')
+        if (
+          score >= 90 &&
+          place.types.some((type) => type === 'bar' || type === 'bar_and_grill' || type === 'pub')
+        ) {
+          earned.push('night-cap')
+        }
+        const reviews = place.userRatingsTotal
+        if (score >= 90 && reviews !== undefined && reviews > 0 && reviews < 100) {
+          earned.push('hidden-gem')
+        }
+        if (score >= 90 && reviews !== undefined && reviews >= 1000) {
+          earned.push('crowd-pleaser')
+        }
+
+        const usedHints = new Set(
+          this.hints.filter((hint) => hint.unlocked).map((hint) => hint.id),
+        )
+        if (hintsUsed === 1 && score >= 90) earned.push('minimalist')
+        if (score >= 90 && ![...usedHints].some((id) => id.startsWith('photo'))) {
+          earned.push('photo-free')
+        }
+        if (usedHints.has('mrt') && score >= 70) earned.push('mrt-oracle')
+        if (usedHints.has('maskedAnswer') && score >= 80) earned.push('wordplay')
+        if (usedHints.has('cuisine') && score >= 85) earned.push('cuisine-read')
+      }
     }
     if (previousScore !== null && previousScore < 25 && !skipped && score >= 70) {
       earned.push('comeback')
     }
+    const previousRound = this.roundScores[this.roundScores.length - 2]
+    if (previousRound?.skipped && !skipped && score >= 90) earned.push('redemption')
     if (this.combo >= 3) earned.push('hat-trick')
     if (this.combo >= 5) earned.push('combo-5')
     if (earned.length > 0 && this.achievementsEligible) {
@@ -1762,8 +1798,66 @@ export class Game {
       earned.push('pure-instinct')
     }
     if (this.totalScore >= 450) earned.push('hawker-legend')
+
+    // Game-level badges read the rounds once at the summary, when every round
+    // is known. Round-level badges are awarded the moment they happen.
+    const completed = this.roundScores.length === CONFIG.totalRounds
+    const playedRounds = this.roundScores.filter((round) => !round.skipped)
+    const playedScores = playedRounds.map((round) => round.score)
+    const perfectRounds = playedScores.filter(
+      (roundScore) => roundScore === CONFIG.maxRoundScore,
+    ).length
+    const ninetyPlus = playedScores.filter((roundScore) => roundScore >= 90).length
+
+    if (ninetyPlus >= 2) earned.push('double-ninety')
+    if (ninetyPlus >= 3) earned.push('triple-ninety')
+    if (perfectRounds >= 2) earned.push('perfect-pair')
+    if (perfectRounds >= 3) earned.push('perfect-trio')
+    if (playedScores.some((roundScore) => roundScore >= 90) &&
+      playedScores.some((roundScore) => roundScore < 20)) {
+      earned.push('rollercoaster')
+    }
+    if (
+      completed &&
+      playedRounds.length === CONFIG.totalRounds &&
+      playedRounds.every((round) => round.score >= 60)
+    ) {
+      earned.push('solid-core')
+    }
+    if (
+      completed &&
+      playedRounds.length === CONFIG.totalRounds &&
+      playedRounds.every(
+        (round) =>
+          round.bestDistanceMeters !== null && round.bestDistanceMeters <= 1000,
+      )
+    ) {
+      earned.push('all-close')
+    }
+    if (
+      playedRounds.filter(
+        (round) =>
+          round.bestDistanceMeters !== null && round.bestDistanceMeters <= 100,
+      ).length >= 2
+    ) {
+      earned.push('sniper-pair')
+    }
+    if (
+      completed &&
+      this.totalScore >= 350 &&
+      this.roundScores.reduce((total, round) => total + round.hintsUsed, 0) <= 2
+    ) {
+      earned.push('hint-light')
+    }
+    if (completed && this.totalScore >= 100) earned.push('warming-up')
+    if (completed && this.totalScore >= 300) earned.push('properly-fed')
+    if (completed && this.totalScore >= 400) earned.push('full-belly')
+    if (completed && this.totalScore >= 480) earned.push('nearly-flawless')
+
     if (stats.gamesPlayed >= 5) earned.push('regular')
+    if (stats.gamesPlayed >= 10) earned.push('ten-timer')
     if (stats.gamesPlayed >= 25) earned.push('local-legend')
+    if (stats.currentStreak >= 2) earned.push('streak-2')
     if (stats.currentStreak >= 3) earned.push('streak-3')
     if (stats.currentStreak >= 7) earned.push('streak-7')
     if (stats.currentStreak >= 14) earned.push('streak-14')
