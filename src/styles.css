@@ -3920,16 +3920,6 @@ body.slice-open .score-float {
   outline: 24px solid #0b0908;
   touch-action: none;
   user-select: none;
-  animation: slice-fade 0.25s ease both;
-}
-
-@keyframes slice-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
 }
 
 /* shake() from effects.ts adds this class; the generic version only styles
