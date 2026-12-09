@@ -5,7 +5,7 @@
  * exactly the same input path.
  */
 
-import { burst, floatScore, haptic, PALETTE } from '../ui/effects'
+import { burst, flash, floatScore, haptic, PALETTE, shake } from '../ui/effects'
 import { playSound } from '../ui/sound'
 
 interface FoodDef {
@@ -84,7 +84,7 @@ const FOODS: FoodDef[] = [
 
 const BEST_KEY = 'wtf-slice-best-v1'
 const ROUND_SECONDS = 60
-const START_LIVES = 5
+const START_LIVES = 3
 
 interface Item {
   x: number
@@ -128,7 +128,7 @@ interface TrailPoint {
   age: number
 }
 
-type Phase = 'intro' | 'playing' | 'over'
+type Phase = 'playing' | 'over'
 
 let active: (() => void) | null = null
 
@@ -158,17 +158,10 @@ function overlayHtml(best: number): string {
         <div class="slice-stat"><span>Score</span><strong data-slice-score>0</strong></div>
         <div class="slice-stat"><span>Best</span><strong data-slice-best>${best}</strong></div>
         <div class="slice-stat"><span>Time</span><strong data-slice-time>${ROUND_SECONDS}</strong></div>
-        <div class="slice-lives" data-slice-lives aria-label="Misses remaining"></div>
+        <div class="slice-lives" data-slice-lives aria-label="Strikes"></div>
         <button class="slice-exit" data-slice-exit type="button">Exit <kbd>Esc</kbd></button>
       </div>
-      <div class="slice-screen" data-slice-intro>
-        <span class="slice-eyebrow">A secret from the ferris wheel</span>
-        <h2 class="slice-title">Slice Shiok!</h2>
-        <p class="slice-copy">Swipe through the food before it falls — durian, sushi, tacos, fruit, anything goes. Chain a few in one stroke for a bigger score.</p>
-        <p class="slice-copy slice-warn">Watch out for the rotten durians — dark and spiky. Slicing one or missing five foods ends the round.</p>
-        <p class="slice-tip"><span class="slice-mouse">Mouse: click and drag &nbsp;·&nbsp; </span>Touch: swipe</p>
-        <button class="btn primary large" data-slice-start type="button">Start slicing</button>
-      </div>
+      <p class="slice-hud-tip"><span class="slice-mouse">Click and drag &nbsp;·&nbsp; </span>Swipe to slice — avoid the dark rotten durians. Three strikes and you're out.</p>
       <div class="slice-screen" data-slice-over hidden>
         <span class="slice-eyebrow">Service over</span>
         <h2 class="slice-title" data-slice-result-title>Time's up!</h2>
@@ -209,21 +202,18 @@ export function startSliceGame(onClose?: () => void): void {
   const bestEl = overlay.querySelector<HTMLElement>('[data-slice-best]')
   const timeEl = overlay.querySelector<HTMLElement>('[data-slice-time]')
   const livesEl = overlay.querySelector<HTMLElement>('[data-slice-lives]')
-  const introEl = overlay.querySelector<HTMLElement>('[data-slice-intro]')!
   const overEl = overlay.querySelector<HTMLElement>('[data-slice-over]')!
   const overTitleEl = overlay.querySelector<HTMLElement>('[data-slice-result-title]')
   const finalEl = overlay.querySelector<HTMLElement>('[data-slice-final]')
   const finalBestEl = overlay.querySelector<HTMLElement>('[data-slice-final-best]')
-  const startEl = overlay.querySelector<HTMLButtonElement>('[data-slice-start]')
   const replayEl = overlay.querySelector<HTMLButtonElement>('[data-slice-replay]')
   const closeEl = overlay.querySelector<HTMLButtonElement>('[data-slice-close]')
   const exitEl = overlay.querySelector<HTMLButtonElement>('[data-slice-exit]')
 
   let closed = false
-  let phase: Phase = 'intro'
+  let phase: Phase = 'playing'
   let score = 0
   let best = loadBest()
-  let runStartBest = best
   let lives = START_LIVES
   let timeLeft = ROUND_SECONDS
   let elapsed = 0
@@ -234,6 +224,7 @@ export function startSliceGame(onClose?: () => void): void {
   let height = 0
   let pointerActive = false
   let swipeHits = 0
+  let lastSliceAt = 0
   let lastX = 0
   let lastY = 0
 
@@ -243,14 +234,32 @@ export function startSliceGame(onClose?: () => void): void {
   const trail: TrailPoint[] = []
 
   function syncHud(): void {
+    overlay.dataset.combo = String(swipeHits)
     if (scoreEl) scoreEl.textContent = String(score)
     if (bestEl) bestEl.textContent = String(best)
     if (timeEl) timeEl.textContent = String(Math.max(0, Math.ceil(timeLeft)))
     if (livesEl) {
       livesEl.innerHTML = Array.from({ length: START_LIVES }, (_, index) =>
-        `<span class="slice-life ${index < lives ? '' : 'lost'}">●</span>`,
+        `<span class="slice-strike ${index < START_LIVES - lives ? 'used' : ''}" aria-hidden="true">✕</span>`,
       ).join('')
     }
+  }
+
+  /** A dropped food or a rotten durian: flash, shake and add a red strike. */
+  function penalize(rotten: boolean): void {
+    lives -= 1
+    if (rotten) score = Math.max(0, score - 20)
+    flash('rgba(232, 39, 46, 0.55)', 220)
+    shake(overlay)
+    playSound(rotten ? 'error' : 'comboBreak')
+    haptic(rotten ? [30, 50, 30] : 20)
+    swipeHits = 0
+    if (lives <= 0) {
+      syncHud()
+      end('misses')
+      return
+    }
+    syncHud()
   }
 
   function reset(): void {
@@ -260,6 +269,7 @@ export function startSliceGame(onClose?: () => void): void {
     elapsed = 0
     spawnTimer = 0.8
     swipeHits = 0
+    lastSliceAt = 0
     pointerActive = false
     items.length = 0
     halves.length = 0
@@ -270,11 +280,8 @@ export function startSliceGame(onClose?: () => void): void {
 
   function begin(): void {
     reset()
-    runStartBest = best
     phase = 'playing'
-    introEl.hidden = true
     overEl.hidden = true
-    canvas.focus?.()
     playSound('start')
   }
 
@@ -283,7 +290,13 @@ export function startSliceGame(onClose?: () => void): void {
     phase = 'over'
     pointerActive = false
 
-    const isBest = score > runStartBest
+    // Only the final score counts as a best — a rotten durian can knock points
+    // off a run after it has peaked, and that peak should not be recorded.
+    const isBest = score > best
+    if (isBest) {
+      best = score
+      saveBest(best)
+    }
     if (overTitleEl) overTitleEl.textContent = reason === 'time' ? "Time's up!" : 'All gone!'
     if (finalEl) finalEl.textContent = String(score)
     if (finalBestEl) finalBestEl.textContent = String(best)
@@ -513,14 +526,8 @@ export function startSliceGame(onClose?: () => void): void {
       if (item.y - item.r > height && item.vy > 0) {
         items.splice(index, 1)
         if (!item.rotten) {
-          lives -= 1
-          playSound('comboBreak')
-          haptic(12)
-          if (lives <= 0) {
-            end('misses')
-            return
-          }
-          syncHud()
+          penalize(false)
+          if (phase !== 'playing') return
         }
       }
     }
@@ -579,18 +586,17 @@ export function startSliceGame(onClose?: () => void): void {
       if ((closestX - item.x) ** 2 + (closestY - item.y) ** 2 > reach * reach) continue
 
       items.splice(index, 1)
+
+      // A combo is several foods in quick succession, not however many happen
+      // to fall under a button that has been held down for ten seconds.
+      const now = performance.now()
+      if (now - lastSliceAt > 280) swipeHits = 0
+      lastSliceAt = now
       swipeHits += 1
 
       if (item.rotten) {
-        score = Math.max(0, score - 20)
-        lives -= 1
-        playSound('error')
-        haptic([30, 50, 30])
-        if (lives <= 0) {
-          syncHud()
-          end('misses')
-          return
-        }
+        penalize(true)
+        if (phase !== 'playing') return
       } else {
         const points = 10 + Math.min(25, (swipeHits - 1) * 5)
         score += points
@@ -637,12 +643,6 @@ export function startSliceGame(onClose?: () => void): void {
         })
       }
 
-      // Keep the displayed (and stored) best current even if the player quits
-      // before time runs out.
-      if (score > best) {
-        best = score
-        saveBest(best)
-      }
       syncHud()
     }
   }
@@ -658,6 +658,7 @@ export function startSliceGame(onClose?: () => void): void {
     const point = pointerPosition(event)
     pointerActive = true
     swipeHits = 0
+    lastSliceAt = 0
     lastX = point.x
     lastY = point.y
     trail.push({ x: point.x, y: point.y, age: 0 })
@@ -681,6 +682,7 @@ export function startSliceGame(onClose?: () => void): void {
   const onPointerUp = (): void => {
     pointerActive = false
     swipeHits = 0
+    lastSliceAt = 0
   }
 
   const onKeyDown = (event: KeyboardEvent): void => {
@@ -703,7 +705,11 @@ export function startSliceGame(onClose?: () => void): void {
     window.removeEventListener('pointercancel', onPointerUp)
     window.removeEventListener('keydown', onKeyDown, true)
     window.removeEventListener('resize', onResize)
-    startEl?.removeEventListener('click', begin)
+    // A run quit early still counts its final score as a best.
+    if (phase === 'playing' && score > best) {
+      best = score
+      saveBest(best)
+    }
     replayEl?.removeEventListener('click', begin)
     closeEl?.removeEventListener('click', close)
     exitEl?.removeEventListener('click', close)
@@ -720,14 +726,12 @@ export function startSliceGame(onClose?: () => void): void {
   window.addEventListener('pointercancel', onPointerUp)
   window.addEventListener('keydown', onKeyDown, true)
   window.addEventListener('resize', onResize)
-  startEl?.addEventListener('click', begin)
   replayEl?.addEventListener('click', begin)
   closeEl?.addEventListener('click', close)
   exitEl?.addEventListener('click', close)
 
   active = close
   resize()
-  syncHud()
-  startEl?.focus()
+  begin()
   frame = requestAnimationFrame(tick)
 }
