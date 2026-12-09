@@ -84,7 +84,7 @@ const FOODS: FoodDef[] = [
 
 const BEST_KEY = 'wtf-slice-best-v1'
 const ROUND_SECONDS = 60
-const START_LIVES = 3
+const START_LIVES = 5
 
 interface Item {
   x: number
@@ -161,7 +161,7 @@ function overlayHtml(best: number): string {
         <div class="slice-lives" data-slice-lives aria-label="Strikes"></div>
         <button class="slice-exit" data-slice-exit type="button">Exit <kbd>Esc</kbd></button>
       </div>
-      <p class="slice-hud-tip"><span class="slice-mouse">Click and drag &nbsp;·&nbsp; </span>Swipe to slice — avoid the dark rotten durians. Three strikes and you're out.</p>
+      <p class="slice-hud-tip"><span class="slice-mouse">Click and drag &nbsp;·&nbsp; </span>Swipe to slice — avoid the dark rotten durians. Five strikes and you're out.</p>
       <div class="slice-screen" data-slice-over hidden>
         <span class="slice-eyebrow">Service over</span>
         <h2 class="slice-title" data-slice-result-title>Time's up!</h2>
@@ -344,7 +344,10 @@ export function startSliceGame(onClose?: () => void): void {
   }
 
   function spawnWave(): void {
-    const count = 1 + (Math.random() < 0.45 ? 1 : 0) + (elapsed > 18 && Math.random() < 0.3 ? 1 : 0)
+    const count =
+      1 +
+      (Math.random() < 0.45 ? 1 : 0) +
+      (Math.random() < (elapsed > 12 ? 0.4 : 0.25) ? 1 : 0)
     let usedRotten = false
     for (let index = 0; index < count; index += 1) {
       const rotten =
