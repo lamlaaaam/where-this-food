@@ -3915,6 +3915,9 @@ body.slice-open .score-float {
   z-index: 310;
   overflow: hidden;
   background: #0b0908;
+  /* The shake transform moves this overlay; keep an opaque margin outside the
+     viewport so the start page never flashes through at the edges. */
+  outline: 24px solid #0b0908;
   touch-action: none;
   user-select: none;
   animation: slice-fade 0.25s ease both;

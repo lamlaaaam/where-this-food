@@ -83,7 +83,6 @@ const FOODS: FoodDef[] = [
 ]
 
 const BEST_KEY = 'wtf-slice-best-v1'
-const ROUND_SECONDS = 60
 const START_LIVES = 5
 
 interface Item {
@@ -157,14 +156,13 @@ function overlayHtml(best: number): string {
       <div class="slice-hud">
         <div class="slice-stat"><span>Score</span><strong data-slice-score>0</strong></div>
         <div class="slice-stat"><span>Best</span><strong data-slice-best>${best}</strong></div>
-        <div class="slice-stat"><span>Time</span><strong data-slice-time>${ROUND_SECONDS}</strong></div>
         <div class="slice-lives" data-slice-lives aria-label="Strikes"></div>
         <button class="slice-exit" data-slice-exit type="button">Exit <kbd>Esc</kbd></button>
       </div>
       <p class="slice-hud-tip"><span class="slice-mouse">Click and drag &nbsp;·&nbsp; </span>Swipe to slice — avoid the dark rotten durians. Five strikes and you're out.</p>
       <div class="slice-screen" data-slice-over hidden>
         <span class="slice-eyebrow">Service over</span>
-        <h2 class="slice-title" data-slice-result-title>Time's up!</h2>
+        <h2 class="slice-title" data-slice-result-title>Game over!</h2>
         <p class="slice-final" data-slice-final>0</p>
         <p class="slice-copy">Best: <strong data-slice-final-best>0</strong></p>
         <div class="slice-actions">
@@ -200,7 +198,6 @@ export function startSliceGame(onClose?: () => void): void {
   const ctx2d = canvas.getContext('2d')!
   const scoreEl = overlay.querySelector<HTMLElement>('[data-slice-score]')
   const bestEl = overlay.querySelector<HTMLElement>('[data-slice-best]')
-  const timeEl = overlay.querySelector<HTMLElement>('[data-slice-time]')
   const livesEl = overlay.querySelector<HTMLElement>('[data-slice-lives]')
   const overEl = overlay.querySelector<HTMLElement>('[data-slice-over]')!
   const overTitleEl = overlay.querySelector<HTMLElement>('[data-slice-result-title]')
@@ -215,7 +212,6 @@ export function startSliceGame(onClose?: () => void): void {
   let score = 0
   let best = loadBest()
   let lives = START_LIVES
-  let timeLeft = ROUND_SECONDS
   let elapsed = 0
   let spawnTimer = 0
   let lastFrame = 0
@@ -237,7 +233,6 @@ export function startSliceGame(onClose?: () => void): void {
     overlay.dataset.combo = String(swipeHits)
     if (scoreEl) scoreEl.textContent = String(score)
     if (bestEl) bestEl.textContent = String(best)
-    if (timeEl) timeEl.textContent = String(Math.max(0, Math.ceil(timeLeft)))
     if (livesEl) {
       livesEl.innerHTML = Array.from({ length: START_LIVES }, (_, index) =>
         `<span class="slice-strike ${index < START_LIVES - lives ? 'used' : ''}" aria-hidden="true">✕</span>`,
@@ -256,7 +251,7 @@ export function startSliceGame(onClose?: () => void): void {
     swipeHits = 0
     if (lives <= 0) {
       syncHud()
-      end('misses')
+      end()
       return
     }
     syncHud()
@@ -265,7 +260,6 @@ export function startSliceGame(onClose?: () => void): void {
   function reset(): void {
     score = 0
     lives = START_LIVES
-    timeLeft = ROUND_SECONDS
     elapsed = 0
     spawnTimer = 0.8
     swipeHits = 0
@@ -285,7 +279,7 @@ export function startSliceGame(onClose?: () => void): void {
     playSound('start')
   }
 
-  function end(reason: 'time' | 'misses'): void {
+  function end(): void {
     if (phase !== 'playing') return
     phase = 'over'
     pointerActive = false
@@ -297,7 +291,7 @@ export function startSliceGame(onClose?: () => void): void {
       best = score
       saveBest(best)
     }
-    if (overTitleEl) overTitleEl.textContent = reason === 'time' ? "Time's up!" : 'All gone!'
+    if (overTitleEl) overTitleEl.textContent = 'Out of lives!'
     if (finalEl) finalEl.textContent = String(score)
     if (finalBestEl) finalBestEl.textContent = String(best)
     if (isBest && score > 0) {
@@ -509,13 +503,6 @@ export function startSliceGame(onClose?: () => void): void {
   function update(dt: number): void {
     const gravity = height * 1.7
     elapsed += dt
-    timeLeft -= dt
-    if (timeLeft <= 0) {
-      timeLeft = 0
-      end('time')
-      return
-    }
-    if (timeEl) timeEl.textContent = String(Math.ceil(timeLeft))
 
     spawnTimer -= dt
     if (spawnTimer <= 0) spawnWave()
