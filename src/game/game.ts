@@ -200,6 +200,22 @@ export class Game {
     }
   }
 
+  private openSliceGame(): void {
+    if (this.simOpen) return
+    this.simOpen = true
+    playSound('whoosh')
+    void import('../games/sliceGame')
+      .then(({ startSliceGame }) => {
+        startSliceGame(() => {
+          this.simOpen = false
+        })
+      })
+      .catch(() => {
+        this.simOpen = false
+        toast('The slice game could not load.')
+      })
+  }
+
   private openSim(kind: SimKind): void {
     if (this.simOpen) return
     this.simOpen = true
@@ -701,8 +717,8 @@ export class Game {
             </g>
           </svg>
         </div>
-        <div class="menu-wheel" aria-hidden="true">
-          <svg viewBox="0 0 200 200" focusable="false">
+        <button class="menu-wheel" id="menu-wheel" type="button" aria-label="Secret game: Slice Shiok!" title="Spin the ferris wheel">
+          <svg viewBox="0 0 200 200" focusable="false" aria-hidden="true">
             <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
               <path d="M100 88 64 200M100 88 136 200"/>
               <g class="wheel-rotor">
@@ -726,7 +742,7 @@ export class Game {
               <circle cx="100" cy="88" r="7" fill="currentColor" stroke="none"/>
             </g>
           </svg>
-        </div>
+        </button>
         <div class="menu-birds" aria-hidden="true">
           <span class="bird" style="--top: 12%; --t: 36s; --d: -6s; --s: 1.1">
             <svg viewBox="0 0 24 12" focusable="false"><path class="wing left" d="M12 7 Q7 1 2 5"/><path class="wing right" d="M12 7 Q17 1 22 5"/></svg>
@@ -810,6 +826,7 @@ export class Game {
       ?.addEventListener('click', () => this.showSavedSummary())
     document.getElementById('menu-achievements')?.addEventListener('click', () => this.showAchievementsModal())
     document.getElementById('menu-stats')?.addEventListener('click', () => this.showStatsModal())
+    document.getElementById('menu-wheel')?.addEventListener('click', () => this.openSliceGame())
   }
 
   /** Reopens today's final-score page without replaying the run. */

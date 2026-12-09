@@ -28,6 +28,7 @@ export type SoundName =
   | 'firework'
   | 'easter'
   | 'stamp'
+  | 'slice'
 
 const MUTE_KEY = 'wtf-sound-muted'
 const VOLUME_KEY = 'wtf-volume'
@@ -475,6 +476,20 @@ export function playSound(name: SoundName, variant = 0): void {
     case 'stamp':
       noisePop(now, 0.06, 700, 0.08)
       tone({ freq: 130, slideTo: 60, duration: 0.22, type: 'square', gain: 0.06 }, now)
+      break
+    case 'slice':
+      noiseWhoosh(now, 0.16, 0.05)
+      noisePop(now + 0.04, 0.035, 1800 + Math.random() * 900, 0.05)
+      tone(
+        {
+          freq: 620 + Math.random() * 180,
+          slideTo: 980,
+          duration: 0.12,
+          type: 'triangle',
+          gain: 0.035,
+        },
+        now,
+      )
       break
     case 'error':
       tone({ freq: 220, slideTo: 150, duration: 0.16, type: 'square', gain: 0.04 }, now)
