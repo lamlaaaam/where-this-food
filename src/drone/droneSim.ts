@@ -52,6 +52,8 @@ interface ModeConfig {
   controls: string
   readout: string
   hint: string
+  yawLabel: string
+  touchHint: string
   /** Collision radius in metres, or 0 to skip footprint checks. */
   radius: number
   camera: {
@@ -104,6 +106,8 @@ const MODES: Record<SimKind, ModeConfig> = {
       <div><span>SPD</span><strong id="sim-spd">--</strong><em>km/h</em></div>
     `,
     hint: 'WASD to fly · Space/Shift for altitude · Esc to exit',
+    yawLabel: 'Yaw',
+    touchHint: 'Left stick to fly · ▲▼ altitude · ◀▶ yaw',
     radius: DRONE_RADIUS,
     camera: { position: [0, 1.62, 9.5], look: [0, 1.24, 0], fov: 45 },
     chase: { pitch: 64, zoom: 16.8 },
@@ -119,6 +123,8 @@ const MODES: Record<SimKind, ModeConfig> = {
     `,
     readout: SURFACE_READOUT,
     hint: 'WASD to walk · Q/E to turn · Esc to exit',
+    yawLabel: 'Turn',
+    touchHint: 'Left stick to walk · ◀▶ to turn',
     radius: 0.52,
     camera: {
       position: pitchedCamera([0, 0.8, 0], 4.57, 58),
@@ -138,6 +144,8 @@ const MODES: Record<SimKind, ModeConfig> = {
     `,
     readout: SURFACE_READOUT,
     hint: 'WASD to drive · Q/E to steer · Esc to exit',
+    yawLabel: 'Steer',
+    touchHint: 'Left stick to drive · ◀▶ to steer',
     radius: 2,
     camera: {
       position: pitchedCamera([0, 1.15, 0], 10.76, 62),
@@ -149,7 +157,7 @@ const MODES: Record<SimKind, ModeConfig> = {
   },
 }
 
-function overlayHtml(mode: ModeConfig): string {
+function overlayHtml(kind: SimKind, mode: ModeConfig): string {
   return `
     <div class="drone-view">
       <div class="drone-map" id="drone-map"></div>
@@ -170,6 +178,30 @@ function overlayHtml(mode: ModeConfig): string {
         <div class="drone-bottom">
           <div class="drone-controls">${mode.controls}</div>
           <div class="drone-readout">${mode.readout}</div>
+        </div>
+      </div>
+      <div class="drone-touch">
+        <div class="drone-stick" id="drone-stick" aria-label="Move stick: drag to move">
+          <div class="drone-stick-knob" id="drone-stick-knob"></div>
+        </div>
+        <div class="drone-touch-right">
+          <div class="drone-touch-actions">
+            <button class="drone-touch-btn is-small" id="drone-touch-camera" type="button" aria-label="Toggle camera">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h3l2-2h6l2 2h3v10H4Z"/><circle cx="12" cy="13" r="3.2"/></svg>
+            </button>
+            <button class="drone-touch-btn is-small" id="drone-touch-reset" type="button" aria-label="Reset vehicle">↺</button>
+          </div>
+          <div class="drone-touch-cluster">
+            <span class="drone-touch-label">${mode.yawLabel}</span>
+            <button class="drone-touch-btn" data-touch-key="yawLeft" type="button" aria-label="Yaw left / turn left" aria-pressed="false">◀</button>
+            <button class="drone-touch-btn" data-touch-key="yawRight" type="button" aria-label="Yaw right / turn right" aria-pressed="false">▶</button>
+          </div>
+          ${kind === 'drone' ? `
+          <div class="drone-touch-cluster">
+            <button class="drone-touch-btn" data-touch-key="up" type="button" aria-label="Ascend" aria-pressed="false">▲</button>
+            <span class="drone-touch-label">Alt</span>
+            <button class="drone-touch-btn" data-touch-key="down" type="button" aria-label="Descend" aria-pressed="false">▼</button>
+          </div>` : ''}
         </div>
       </div>
       <div class="drone-toast" id="drone-toast" role="status"></div>
@@ -243,9 +275,10 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
 
   const mode = MODES[kind]
   const previousFocus = document.activeElement as HTMLElement | null
+  const previousOverflow = document.body.style.overflow
   const overlay = document.createElement('div')
   overlay.className = `drone-sim is-${kind}`
-  overlay.innerHTML = overlayHtml(mode)
+  overlay.innerHTML = overlayHtml(kind, mode)
   document.body.appendChild(overlay)
 
   const mapElement = overlay.querySelector<HTMLElement>('#drone-map')
@@ -255,6 +288,7 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
     onClose?.()
     return
   }
+  document.body.style.overflow = 'hidden'
 
   const vehicle = createVehicle(kind)
   const keys: FlightKeys = {
@@ -303,6 +337,169 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
       toastEl.classList.remove('is-visible')
     }, duration)
   }
+
+  const toggleCamera = (): void => {
+    cameraMode = cameraMode === 'chase' ? 'fpv' : 'chase'
+    overlay.classList.toggle('is-fpv', cameraMode === 'fpv')
+    toast(cameraMode === 'chase' ? 'Chase camera' : 'First-person camera')
+  }
+
+  const resetVehicle = (): void => {
+    vehicle.reset()
+    toast(`${mode.label} reset`)
+  }
+
+  const touchCleanups: Array<() => void> = []
+
+  const onOverlayTouchPointer = (event: PointerEvent): void => {
+    if (event.pointerType === 'touch') overlay.classList.add('is-touch')
+  }
+  overlay.addEventListener('pointerdown', onOverlayTouchPointer)
+  touchCleanups.push(() => {
+    overlay.removeEventListener('pointerdown', onOverlayTouchPointer)
+  })
+
+  const stick = overlay.querySelector<HTMLElement>('#drone-stick')
+  const stickKnob = overlay.querySelector<HTMLElement>('#drone-stick-knob')
+  const STICK_RADIUS = 38
+  const STICK_DEADZONE = 0.25
+  let stickPointerId: number | null = null
+
+  const resetStick = (): void => {
+    stickPointerId = null
+    keys.forward = false
+    keys.back = false
+    keys.left = false
+    keys.right = false
+    if (stickKnob) stickKnob.style.transform = 'translate(-50%, -50%)'
+    stick?.classList.remove('is-active')
+  }
+
+  const updateStick = (event: PointerEvent): void => {
+    if (!stick) return
+    const rect = stick.getBoundingClientRect()
+    let dx = event.clientX - (rect.left + rect.width / 2)
+    let dy = event.clientY - (rect.top + rect.height / 2)
+    const distance = Math.hypot(dx, dy)
+    if (distance > STICK_RADIUS && distance > 0) {
+      dx = (dx / distance) * STICK_RADIUS
+      dy = (dy / distance) * STICK_RADIUS
+    }
+    if (stickKnob) {
+      stickKnob.style.transform = `translate(-50%, -50%) translate(${dx}px, ${dy}px)`
+    }
+    const deadzone = STICK_RADIUS * STICK_DEADZONE
+    keys.forward = dy < -deadzone
+    keys.back = dy > deadzone
+    keys.left = dx < -deadzone
+    keys.right = dx > deadzone
+  }
+
+  const onStickDown = (event: PointerEvent): void => {
+    if (stickPointerId !== null) return
+    event.preventDefault()
+    stickPointerId = event.pointerId
+    try {
+      stick?.setPointerCapture(event.pointerId)
+    } catch {
+      // The pointer may already have been released.
+    }
+    stick?.classList.add('is-active')
+    updateStick(event)
+  }
+
+  const onStickMove = (event: PointerEvent): void => {
+    if (event.pointerId !== stickPointerId) return
+    event.preventDefault()
+    updateStick(event)
+  }
+
+  const onStickEnd = (event: PointerEvent): void => {
+    if (event.pointerId !== stickPointerId) return
+    resetStick()
+  }
+
+  if (stick) {
+    stick.addEventListener('pointerdown', onStickDown)
+    stick.addEventListener('pointermove', onStickMove)
+    stick.addEventListener('pointerup', onStickEnd)
+    stick.addEventListener('pointercancel', onStickEnd)
+    touchCleanups.push(() => {
+      stick.removeEventListener('pointerdown', onStickDown)
+      stick.removeEventListener('pointermove', onStickMove)
+      stick.removeEventListener('pointerup', onStickEnd)
+      stick.removeEventListener('pointercancel', onStickEnd)
+      resetStick()
+    })
+  }
+
+  overlay
+    .querySelectorAll<HTMLButtonElement>('[data-touch-key]')
+    .forEach((button) => {
+      const field = button.dataset.touchKey as keyof FlightKeys | undefined
+      if (!field || !(field in keys)) return
+      let heldPointerId: number | null = null
+      const release = (pointerId?: number): void => {
+        if (
+          pointerId !== undefined &&
+          heldPointerId !== null &&
+          pointerId !== heldPointerId
+        ) {
+          return
+        }
+        heldPointerId = null
+        keys[field] = false
+        button.classList.remove('is-held')
+        button.setAttribute('aria-pressed', 'false')
+      }
+      const onDown = (event: PointerEvent): void => {
+        if (heldPointerId !== null) return
+        event.preventDefault()
+        heldPointerId = event.pointerId
+        try {
+          button.setPointerCapture(event.pointerId)
+        } catch {
+          // The pointer may already have been released.
+        }
+        keys[field] = true
+        button.classList.add('is-held')
+        button.setAttribute('aria-pressed', 'true')
+      }
+      const onUp = (event: PointerEvent): void => release(event.pointerId)
+      const onLeave = (event: PointerEvent): void => release(event.pointerId)
+      const onLostCapture = (event: PointerEvent): void =>
+        release(event.pointerId)
+      const onContextMenu = (event: Event): void => {
+        event.preventDefault()
+        release()
+      }
+      button.addEventListener('pointerdown', onDown)
+      button.addEventListener('pointerup', onUp)
+      button.addEventListener('pointercancel', onUp)
+      button.addEventListener('pointerleave', onLeave)
+      button.addEventListener('lostpointercapture', onLostCapture)
+      button.addEventListener('contextmenu', onContextMenu)
+      touchCleanups.push(() => {
+        button.removeEventListener('pointerdown', onDown)
+        button.removeEventListener('pointerup', onUp)
+        button.removeEventListener('pointercancel', onUp)
+        button.removeEventListener('pointerleave', onLeave)
+        button.removeEventListener('lostpointercapture', onLostCapture)
+        button.removeEventListener('contextmenu', onContextMenu)
+        release()
+      })
+    })
+
+  const touchCameraButton =
+    overlay.querySelector<HTMLButtonElement>('#drone-touch-camera')
+  const touchResetButton =
+    overlay.querySelector<HTMLButtonElement>('#drone-touch-reset')
+  touchCameraButton?.addEventListener('click', toggleCamera)
+  touchResetButton?.addEventListener('click', resetVehicle)
+  touchCleanups.push(() => {
+    touchCameraButton?.removeEventListener('click', toggleCamera)
+    touchResetButton?.removeEventListener('click', resetVehicle)
+  })
 
   let shakeTimer: number | null = null
   const shakeScreen = (): void => {
@@ -466,6 +663,10 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
     window.removeEventListener('blur', onBlur)
     window.removeEventListener('resize', onResize)
     exitButton?.removeEventListener('click', close)
+    for (const cleanup of touchCleanups) cleanup()
+    touchCleanups.length = 0
+    resetStick()
+    document.body.style.overflow = previousOverflow
     if (toastTimer !== null) window.clearTimeout(toastTimer)
     if (shakeTimer !== null) window.clearTimeout(shakeTimer)
     stopHum()
@@ -488,15 +689,12 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
     }
     if (event.code === 'KeyR') {
       event.preventDefault()
-      vehicle.reset()
-      toast(`${mode.label} reset`)
+      resetVehicle()
       return
     }
     if (event.code === 'KeyC') {
       event.preventDefault()
-      cameraMode = cameraMode === 'chase' ? 'fpv' : 'chase'
-      overlay.classList.toggle('is-fpv', cameraMode === 'fpv')
-      toast(cameraMode === 'chase' ? 'Chase camera' : 'First-person camera')
+      toggleCamera()
       return
     }
     const mapped = keyMap[event.code]
@@ -516,6 +714,7 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
 
   const onBlur = (): void => {
     for (const k of Object.keys(keys) as Array<keyof FlightKeys>) keys[k] = false
+    resetStick()
   }
 
   const onResize = (): void => {
@@ -755,8 +954,9 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
   active = close
   startHum()
   toast('Loading Singapore…', 6000)
+  const coarsePointer = window.matchMedia('(pointer: coarse)').matches
   window.setTimeout(() => {
-    if (!closed) toast(mode.hint, 4200)
+    if (!closed) toast(coarsePointer ? mode.touchHint : mode.hint, 4200)
   }, 1800)
   tick()
 }

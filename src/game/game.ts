@@ -743,6 +743,46 @@ export class Game {
             </g>
           </svg>
         </button>
+        <div class="menu-robots" role="group" aria-label="Robot simulators">
+          <button class="menu-robot" type="button" data-menu-sim="drone" aria-label="Drone simulator" title="Drone simulator">
+            <svg viewBox="0 0 48 48" focusable="false" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="11" cy="11" rx="8" ry="4.5"/>
+              <ellipse cx="37" cy="11" rx="8" ry="4.5"/>
+              <ellipse cx="11" cy="37" rx="8" ry="4.5"/>
+              <ellipse cx="37" cy="37" rx="8" ry="4.5"/>
+              <path d="M16 15l5 5M32 15l-5 5M16 33l5-5M32 33l-5-5"/>
+              <rect x="19" y="19" width="10" height="10" rx="3"/>
+              <circle cx="24" cy="24" r="1.8" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>Drone</span>
+          </button>
+          <button class="menu-robot" type="button" data-menu-sim="dog" aria-label="Dog simulator" title="Dog simulator">
+            <svg viewBox="0 0 48 48" focusable="false" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 21q-4-1-5-5"/>
+              <path d="M8 22v-2a3 3 0 0 1 3-3h15a3 3 0 0 1 3 3v5a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4Z"/>
+              <path d="M29 25v-9a3 3 0 0 1 3-3h4a5 5 0 0 1 5 5v3l-3 4h-9Z"/>
+              <path d="M32 13l3-3"/>
+              <path d="M38 13V7"/>
+              <circle cx="38" cy="5.5" r="1.6" fill="currentColor" stroke="none"/>
+              <circle cx="35" cy="18" r="1.3" fill="currentColor" stroke="none"/>
+              <path d="M11 29v8h3M16 29v8h3M23 29v8h3M28 29v8h3"/>
+            </svg>
+            <span>Dog</span>
+          </button>
+          <button class="menu-robot" type="button" data-menu-sim="boat" aria-label="Boat simulator" title="Boat simulator">
+            <svg viewBox="0 0 48 48" focusable="false" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 21V9"/>
+              <circle cx="24" cy="7" r="1.6" fill="currentColor" stroke="none"/>
+              <path d="M31 21v-7"/>
+              <circle cx="31" cy="12" r="1.4" fill="currentColor" stroke="none"/>
+              <path d="M17 21h14v9H17Z"/>
+              <path d="M20 25h8"/>
+              <path d="M6 30h36l-6 9H12Z"/>
+              <path d="M5 44q4-3 8 0t8 0 8 0 8 0 8 0"/>
+            </svg>
+            <span>Boat</span>
+          </button>
+        </div>
         <div class="menu-birds" aria-hidden="true">
           <span class="bird" style="--top: 12%; --t: 36s; --d: -6s; --s: 1.1">
             <svg viewBox="0 0 24 12" focusable="false"><path class="wing left" d="M12 7 Q7 1 2 5"/><path class="wing right" d="M12 7 Q17 1 22 5"/></svg>
@@ -827,6 +867,14 @@ export class Game {
     document.getElementById('menu-achievements')?.addEventListener('click', () => this.showAchievementsModal())
     document.getElementById('menu-stats')?.addEventListener('click', () => this.showStatsModal())
     document.getElementById('menu-wheel')?.addEventListener('click', () => this.openSliceGame())
+    screen.querySelectorAll<HTMLButtonElement>('[data-menu-sim]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const kind = button.dataset.menuSim
+        if (kind && (SIM_SECRETS as readonly string[]).includes(kind)) {
+          this.openSim(kind as SimKind)
+        }
+      })
+    })
   }
 
   /** Reopens today's final-score page without replaying the run. */

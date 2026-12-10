@@ -666,6 +666,137 @@ input {
   }
 }
 
+/* Robot simulator buttons, mirroring the Ferris wheel: borderless line icons
+   in the bottom-right that sit in the skyline like part of the scenery —
+   muted at rest, brightening only on hover/focus. Desktop is absolute;
+   small screens are fixed bottom-right (wheel stays bottom-left). */
+.menu-robots {
+  position: absolute;
+  right: clamp(16px, 2.5vw, 64px);
+  bottom: 24px;
+  z-index: 3;
+  display: flex;
+  gap: 10px;
+}
+
+.menu-robot {
+  --robot-accent: #39ff88;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 60px;
+  height: 60px;
+  min-width: 52px;
+  min-height: 52px;
+  padding: 6px;
+  border-radius: 12px;
+  appearance: none;
+  border: 0;
+  background: none;
+  /* Accent at low alpha, like the wheel's rgba(243,183,66,.3) line work. */
+  color: color-mix(in srgb, var(--robot-accent) 48%, transparent);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  pointer-events: auto;
+  transition:
+    color 0.18s ease,
+    filter 0.18s ease,
+    transform 0.18s ease;
+  /* `backwards` (not `both`) so the finished animation does not pin
+     transform:none and block the hover lift below. */
+  animation: wheel-appear 0.8s ease backwards;
+}
+
+.menu-robot[data-menu-sim='dog'] {
+  --robot-accent: #ffb020;
+}
+
+.menu-robot[data-menu-sim='boat'] {
+  --robot-accent: #39d0ff;
+}
+
+.menu-robot:nth-child(1) {
+  animation-delay: 0.25s;
+}
+
+.menu-robot:nth-child(2) {
+  animation-delay: 0.35s;
+}
+
+.menu-robot:nth-child(3) {
+  animation-delay: 0.45s;
+}
+
+.menu-robot svg {
+  width: 34px;
+  height: 34px;
+  opacity: 0.65;
+  transition: opacity 0.18s ease;
+}
+
+.menu-robot span {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(246, 240, 231, 0.38);
+  transition: color 0.18s ease;
+}
+
+.menu-robot:hover,
+.menu-robot:focus-visible {
+  color: var(--robot-accent);
+  filter: drop-shadow(
+    0 0 12px color-mix(in srgb, var(--robot-accent) 55%, transparent)
+  );
+  transform: translateY(-2px);
+}
+
+.menu-robot:hover svg,
+.menu-robot:focus-visible svg {
+  opacity: 1;
+}
+
+.menu-robot:hover span,
+.menu-robot:focus-visible span {
+  color: rgba(246, 240, 231, 0.92);
+}
+
+.menu-robot:focus-visible {
+  outline: 1px solid color-mix(in srgb, var(--robot-accent) 70%, transparent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 980px) {
+  .menu-robots {
+    position: fixed;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 41;
+  }
+
+  .menu-robot {
+    width: 52px;
+    height: 52px;
+    /* Slightly stronger than desktop at rest, like the wheel on small
+       screens, so the icons stay findable over the card/skyline. */
+    color: color-mix(in srgb, var(--robot-accent) 62%, transparent);
+  }
+
+  .menu-robot svg {
+    width: 30px;
+    height: 30px;
+    opacity: 0.85;
+  }
+
+  .menu-robot span {
+    color: rgba(246, 240, 231, 0.5);
+  }
+}
+
 @keyframes wheel-appear {
   from {
     opacity: 0;
@@ -3491,6 +3622,8 @@ input {
   overflow: hidden;
   background: #060b12;
   animation: drone-in 0.35s ease both;
+  touch-action: none;
+  overscroll-behavior: contain;
 }
 
 .drone-view {
@@ -3828,6 +3961,197 @@ input {
 .drone-toast.is-visible {
   opacity: 1;
   transform: translate(-50%, 0);
+}
+
+/* Touch controls: hidden on fine-pointer desktop; shown for coarse pointers
+   or once a touch pointerdown lands anywhere in the overlay (.is-touch). */
+.drone-touch {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: none;
+  pointer-events: none;
+  color: #eaf2fb;
+}
+
+.drone-stick {
+  position: absolute;
+  left: max(18px, env(safe-area-inset-left, 0px));
+  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: radial-gradient(
+    circle at 50% 40%,
+    rgba(255, 255, 255, 0.14),
+    rgba(8, 14, 22, 0.55)
+  );
+  backdrop-filter: blur(8px);
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
+}
+
+.drone-stick::before,
+.drone-stick::after {
+  content: '';
+  position: absolute;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.drone-stick::before {
+  left: 50%;
+  top: 12%;
+  width: 1px;
+  height: 76%;
+  transform: translateX(-50%);
+}
+
+.drone-stick::after {
+  top: 50%;
+  left: 12%;
+  width: 76%;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+.drone-stick-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.16);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.drone-stick.is-active .drone-stick-knob {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.drone-touch-right {
+  position: absolute;
+  right: max(18px, env(safe-area-inset-right, 0px));
+  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.drone-touch-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.drone-touch-cluster {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.drone-touch-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(234, 242, 251, 0.75);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.drone-touch-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(8, 14, 22, 0.55);
+  backdrop-filter: blur(8px);
+  color: #eaf2fb;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.12s ease,
+    background 0.12s ease,
+    color 0.12s ease;
+}
+
+.drone-touch-btn.is-small {
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
+}
+
+.drone-touch-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.drone-touch-btn.is-held {
+  transform: scale(0.94);
+  border-color: transparent;
+  background: #39ff88;
+  color: #04140a;
+}
+
+.drone-sim.is-dog .drone-touch-btn.is-held {
+  background: #ffb020;
+  color: #231600;
+}
+
+.drone-sim.is-boat .drone-touch-btn.is-held {
+  background: #39d0ff;
+  color: #03151d;
+}
+
+@media (pointer: coarse) {
+  .drone-touch {
+    display: block;
+  }
+
+  .drone-controls,
+  .drone-exit kbd {
+    display: none;
+  }
+
+  .drone-toast {
+    bottom: auto;
+    top: 76px;
+  }
+}
+
+.drone-sim.is-touch .drone-touch {
+  display: block;
+}
+
+.drone-sim.is-touch .drone-controls,
+.drone-sim.is-touch .drone-exit kbd {
+  display: none;
+}
+
+.drone-sim.is-touch .drone-toast {
+  bottom: auto;
+  top: 76px;
 }
 
 @keyframes drone-in {
