@@ -5,6 +5,7 @@
  * mouse, taps and keys share exactly the same path, mirroring sliceGame.
  */
 
+import './flappyGame.css'
 import { burst, flash, floatScore, haptic, PALETTE, shake } from '../ui/effects'
 import { playSound } from '../ui/sound'
 import { triggerSixtySeven } from '../ui/sixtySeven'

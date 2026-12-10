@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
+import './droneSim.css'
 import { createDrone, DRONE_WINGSPAN } from './drone'
 import { DroneFlight, MIN_ALTITUDE, type FlightKeys } from './flight'
 import { SurfaceVehicle } from './surface'

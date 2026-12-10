@@ -5,6 +5,7 @@
  * exactly the same input path.
  */
 
+import './sliceGame.css'
 import { burst, flash, floatScore, haptic, PALETTE, shake } from '../ui/effects'
 import { playSound } from '../ui/sound'
 import { triggerSixtySeven } from '../ui/sixtySeven'
