@@ -48,7 +48,7 @@ import {
   type SavedAnswer,
   type SavedSummary,
 } from './stats'
-import { ACHIEVEMENTS, announceAchievements, loadUnlocked } from './achievements'
+import { ACHIEVEMENTS, announceAchievements, loadUnlocked, type AchievementId } from './achievements'
 import type { SimKind } from '../drone/droneSim'
 
 const SIM_KINDS: readonly SimKind[] = ['drone', 'dog', 'boat']
@@ -393,8 +393,40 @@ export class Game {
       if (!place.location || typeof place.location.lat !== 'number' || typeof place.location.lng !== 'number') {
         throw new Error(`${label} place ${i + 1} has invalid location.`)
       }
+      if (
+        !Number.isFinite(place.location.lat) || place.location.lat < -90 || place.location.lat > 90 ||
+        !Number.isFinite(place.location.lng) || place.location.lng < -180 || place.location.lng > 180
+      ) {
+        throw new Error(`${label} place ${i + 1} has invalid location.`)
+      }
+      if (
+        place.rating !== undefined &&
+        (typeof place.rating !== 'number' || !Number.isFinite(place.rating))
+      ) {
+        throw new Error(`${label} place ${i + 1} has invalid rating.`)
+      }
+      if (
+        place.userRatingsTotal !== undefined &&
+        (typeof place.userRatingsTotal !== 'number' || !Number.isFinite(place.userRatingsTotal))
+      ) {
+        throw new Error(`${label} place ${i + 1} has invalid userRatingsTotal.`)
+      }
       if (!Array.isArray(place.photos) || !Array.isArray(place.reviews) || !Array.isArray(place.types)) {
         throw new Error(`${label} place ${i + 1} has invalid fields.`)
+      }
+      if (!place.photos.every((photo) => typeof photo === 'string')) {
+        throw new Error(`${label} place ${i + 1} has invalid photos.`)
+      }
+      for (const [reviewIndex, review] of place.reviews.entries()) {
+        if (
+          !review || typeof review !== 'object' ||
+          typeof review.author !== 'string' ||
+          typeof review.text !== 'string' ||
+          typeof review.relativeTime !== 'string' ||
+          typeof review.rating !== 'number' || !Number.isFinite(review.rating)
+        ) {
+          throw new Error(`${label} place ${i + 1} review ${reviewIndex + 1} is invalid.`)
+        }
       }
     })
   }
@@ -1404,7 +1436,7 @@ export class Game {
       bloom(rect.left + rect.width / 2, rect.top + rect.height / 2, 'rgba(255, 122, 26, 0.65)', 220)
     }
 
-    const earned: string[] = []
+    const earned: AchievementId[] = []
     if (isPhoto) {
       this.photosRevealed.add(id)
       if (this.photosRevealed.size >= 3) earned.push('photo-finish')
@@ -1525,7 +1557,7 @@ export class Game {
     this.lastRoundScore = skipped ? null : score
     this.saveProgress()
 
-    const earned: string[] = []
+    const earned: AchievementId[] = []
     if (breakdown) {
       const distance = breakdown.best.distanceMeters
       if (distance <= 100) earned.push('sharp-eye')
@@ -1932,7 +1964,7 @@ export class Game {
       }
     }
 
-    const earned: string[] = ['first-game']
+    const earned: AchievementId[] = ['first-game']
     if (
       this.roundScores.length === CONFIG.totalRounds &&
       this.roundScores.every((round) => !round.skipped && round.hintsUsed === 0)

@@ -8,6 +8,7 @@
 import { burst, flash, floatScore, haptic, PALETTE, shake } from '../ui/effects'
 import { playSound } from '../ui/sound'
 import { triggerSixtySeven } from '../ui/sixtySeven'
+import { fitCanvas, loadBestScore, saveBestScore } from '../ui/utils'
 
 const BEST_KEY = 'wtf-flappy-best-v1'
 const SNACKS = ['🍚', '🍗', '🥟', '🍜', '🧋']
@@ -82,24 +83,6 @@ function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value))
 }
 
-function loadBest(): number {
-  try {
-    const raw = localStorage.getItem(BEST_KEY)
-    const value = Number(raw)
-    return raw !== null && Number.isFinite(value) && value >= 0 ? Math.floor(value) : 0
-  } catch {
-    return 0
-  }
-}
-
-function saveBest(value: number): void {
-  try {
-    localStorage.setItem(BEST_KEY, String(value))
-  } catch {
-    // Storage can be unavailable; the score still shows for this session.
-  }
-}
-
 function overlayHtml(best: number): string {
   return `
     <canvas class="flappy-canvas" aria-hidden="true"></canvas>
@@ -140,7 +123,7 @@ export function startFlappyGame(onClose?: () => void): void {
   overlay.setAttribute('role', 'dialog')
   overlay.setAttribute('aria-modal', 'true')
   overlay.setAttribute('aria-label', 'Flappy Shiok! minigame')
-  overlay.innerHTML = overlayHtml(loadBest())
+  overlay.innerHTML = overlayHtml(loadBestScore(BEST_KEY))
   document.body.appendChild(overlay)
   // The start-page bird button keeps focus after the click that launched us;
   // without blurring, Space would re-trigger that button instead of flapping.
@@ -170,7 +153,7 @@ export function startFlappyGame(onClose?: () => void): void {
   let phase: Phase = 'ready'
   let gatesPassed = 0
   let bonus = 0
-  let best = loadBest()
+  let best = loadBestScore(BEST_KEY)
   let time = 0
   let lastFrame = 0
   let frame = 0
@@ -359,7 +342,7 @@ export function startFlappyGame(onClose?: () => void): void {
     newBest = isBest
     if (isBest) {
       best = totalScore()
-      saveBest(best)
+      saveBestScore(BEST_KEY, best)
     }
     if (finalEl) finalEl.textContent = String(totalScore())
     if (finalBestEl) finalBestEl.textContent = String(best)
@@ -404,15 +387,9 @@ export function startFlappyGame(onClose?: () => void): void {
   }
 
   function resize(): void {
-    const rect = overlay.getBoundingClientRect()
-    width = rect.width
-    height = rect.height
-    const dpr = Math.min(2, window.devicePixelRatio || 1)
-    canvas.width = Math.round(width * dpr)
-    canvas.height = Math.round(height * dpr)
-    canvas.style.width = `${width}px`
-    canvas.style.height = `${height}px`
-    ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0)
+    const fitted = fitCanvas(ctx2d, canvas, overlay)
+    width = fitted.width
+    height = fitted.height
     buildBackgroundGradients()
     needsRender = true
     layout()
@@ -927,7 +904,7 @@ export function startFlappyGame(onClose?: () => void): void {
     // A run quit early still counts its final score as a best.
     if (phase === 'playing' && totalScore() > best) {
       best = totalScore()
-      saveBest(best)
+      saveBestScore(BEST_KEY, best)
     }
     replayEl?.removeEventListener('click', restart)
     closeEl?.removeEventListener('click', close)

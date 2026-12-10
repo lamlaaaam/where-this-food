@@ -494,6 +494,11 @@ export function playSound(name: SoundName, variant = 0): void {
     case 'error':
       tone({ freq: 220, slideTo: 150, duration: 0.16, type: 'square', gain: 0.04 }, now)
       break
+    default: {
+      const _exhaustive: never = name
+      void _exhaustive
+      break
+    }
   }
 }
 

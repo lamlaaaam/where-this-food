@@ -2,13 +2,13 @@ import { haptic } from '../ui/effects'
 import { playSound } from '../ui/sound'
 
 interface Achievement {
-  id: string
+  id: AchievementId
   name: string
   description: string
   icon: string
 }
 
-export const ACHIEVEMENTS: Achievement[] = [
+export const ACHIEVEMENTS = [
   {
     id: 'first-game',
     name: 'First Bite',
@@ -309,23 +309,31 @@ export const ACHIEVEMENTS: Achievement[] = [
     description: 'Play two days in a row.',
     icon: '📆',
   },
-]
+] as const
+
+export type AchievementId = (typeof ACHIEVEMENTS)[number]['id']
+
+const ACHIEVEMENT_IDS: ReadonlySet<string> = new Set(ACHIEVEMENTS.map((achievement) => achievement.id))
 
 const STORAGE_KEY = 'wtf-achievements-v1'
 
-export function loadUnlocked(): Set<string> {
+export function loadUnlocked(): Set<AchievementId> {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return new Set()
     const parsed = JSON.parse(raw) as unknown
     if (!Array.isArray(parsed)) return new Set()
-    return new Set(parsed.filter((id): id is string => typeof id === 'string'))
+    return new Set(
+      parsed.filter(
+        (id): id is AchievementId => typeof id === 'string' && ACHIEVEMENT_IDS.has(id),
+      ),
+    )
   } catch {
     return new Set()
   }
 }
 
-function saveUnlocked(ids: Set<string>): void {
+function saveUnlocked(ids: Set<AchievementId>): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify([...ids]))
   } catch {
@@ -333,9 +341,9 @@ function saveUnlocked(ids: Set<string>): void {
   }
 }
 
-const unlockedThisSession = new Set<string>()
+const unlockedThisSession = new Set<AchievementId>()
 
-function unlock(ids: string[]): Achievement[] {
+function unlock(ids: AchievementId[]): Achievement[] {
   if (ids.length === 0) return []
   const saved = loadUnlocked()
   const newly: Achievement[] = []
@@ -421,7 +429,7 @@ function showNext(): void {
  * Marks achievements as unlocked and shows a toast for any that are new.
  * Existing badges are silently ignored so it is safe to call repeatedly.
  */
-export function announceAchievements(ids: string[]): void {
+export function announceAchievements(ids: AchievementId[]): void {
   const newly = unlock(ids)
   if (newly.length === 0) return
   queue.push(newly)

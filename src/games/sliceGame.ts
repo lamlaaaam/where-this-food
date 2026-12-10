@@ -8,6 +8,7 @@
 import { burst, flash, floatScore, haptic, PALETTE, shake } from '../ui/effects'
 import { playSound } from '../ui/sound'
 import { triggerSixtySeven } from '../ui/sixtySeven'
+import { fitCanvas, loadBestScore, saveBestScore } from '../ui/utils'
 
 interface FoodDef {
   name: string
@@ -132,24 +133,6 @@ type Phase = 'playing' | 'over'
 
 let active: (() => void) | null = null
 
-function loadBest(): number {
-  try {
-    const raw = localStorage.getItem(BEST_KEY)
-    const value = Number(raw)
-    return raw !== null && Number.isFinite(value) && value >= 0 ? Math.floor(value) : 0
-  } catch {
-    return 0
-  }
-}
-
-function saveBest(value: number): void {
-  try {
-    localStorage.setItem(BEST_KEY, String(value))
-  } catch {
-    // Storage can be unavailable; the score still shows for this session.
-  }
-}
-
 function overlayHtml(best: number): string {
   return `
     <canvas class="slice-canvas" aria-hidden="true"></canvas>
@@ -189,7 +172,7 @@ export function startSliceGame(onClose?: () => void): void {
   overlay.setAttribute('role', 'dialog')
   overlay.setAttribute('aria-modal', 'true')
   overlay.setAttribute('aria-label', 'Slice Shiok! minigame')
-  overlay.innerHTML = overlayHtml(loadBest())
+  overlay.innerHTML = overlayHtml(loadBestScore(BEST_KEY))
   document.body.appendChild(overlay)
   document.body.style.overflow = 'hidden'
   document.body.classList.add('slice-open')
@@ -211,7 +194,7 @@ export function startSliceGame(onClose?: () => void): void {
   let closed = false
   let phase: Phase = 'playing'
   let score = 0
-  let best = loadBest()
+  let best = loadBestScore(BEST_KEY)
   let lives = START_LIVES
   let elapsed = 0
   let spawnTimer = 0
@@ -302,7 +285,7 @@ export function startSliceGame(onClose?: () => void): void {
     const isBest = score > best
     if (isBest) {
       best = score
-      saveBest(best)
+      saveBestScore(BEST_KEY, best)
     }
     if (overTitleEl) overTitleEl.textContent = 'Out of lives!'
     if (finalEl) finalEl.textContent = String(score)
@@ -354,15 +337,9 @@ export function startSliceGame(onClose?: () => void): void {
   }
 
   function resize(): void {
-    const rect = overlay.getBoundingClientRect()
-    width = rect.width
-    height = rect.height
-    const dpr = Math.min(2, window.devicePixelRatio || 1)
-    canvas.width = Math.round(width * dpr)
-    canvas.height = Math.round(height * dpr)
-    canvas.style.width = `${width}px`
-    canvas.style.height = `${height}px`
-    ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0)
+    const fitted = fitCanvas(ctx2d, canvas, overlay)
+    width = fitted.width
+    height = fitted.height
     bgSprite = buildBackgroundSprite()
     needsRender = true
   }
@@ -739,7 +716,7 @@ export function startSliceGame(onClose?: () => void): void {
     // A run quit early still counts its final score as a best.
     if (phase === 'playing' && score > best) {
       best = score
-      saveBest(best)
+      saveBestScore(BEST_KEY, best)
     }
     replayEl?.removeEventListener('click', begin)
     closeEl?.removeEventListener('click', close)
