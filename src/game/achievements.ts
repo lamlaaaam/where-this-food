@@ -1,5 +1,6 @@
 import { haptic } from '../ui/effects'
 import { playSound } from '../ui/sound'
+import { escapeHtml } from '../ui/utils'
 
 interface Achievement {
   id: AchievementId
@@ -371,24 +372,24 @@ function toastMarkup(group: Achievement[]): string {
   const primary = group[0]
   if (group.length === 1) {
     return `
-      <span class="achievement-icon" aria-hidden="true">${primary.icon}</span>
+      <span class="achievement-icon" aria-hidden="true">${escapeHtml(primary.icon)}</span>
       <span class="achievement-copy">
         <span class="achievement-eyebrow">Achievement unlocked</span>
-        <strong>${primary.name}</strong>
-        <span>${primary.description}</span>
+        <strong>${escapeHtml(primary.name)}</strong>
+        <span>${escapeHtml(primary.description)}</span>
       </span>
     `
   }
 
-  const extras = group.slice(1, 4).map((achievement) => achievement.name)
+  const extras = group.slice(1, 4).map((achievement) => escapeHtml(achievement.name))
   const extraText = extras.join(' · ')
   const remainder = group.length > 4 ? ` +${group.length - 4} more` : ''
 
   return `
-    <span class="achievement-icon" aria-hidden="true">${primary.icon}</span>
+    <span class="achievement-icon" aria-hidden="true">${escapeHtml(primary.icon)}</span>
     <span class="achievement-copy">
       <span class="achievement-eyebrow">${group.length} achievements unlocked</span>
-      <strong>${primary.name}</strong>
+      <strong>${escapeHtml(primary.name)}</strong>
       <span>Also: ${extraText}${remainder}</span>
     </span>
   `

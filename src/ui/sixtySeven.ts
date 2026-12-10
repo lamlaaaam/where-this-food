@@ -13,6 +13,12 @@ let fallbackTimer: number | null = null
  * behave identically. Everything runs until the recorded yell finishes.
  */
 export function triggerSixtySeven(): void {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    playSound('easter')
+    yellSixSeven(() => {})
+    return
+  }
+
   const app = document.querySelector<HTMLElement>('.app') ?? document.body
   const run = ++activeRun
 

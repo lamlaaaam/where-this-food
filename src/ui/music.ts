@@ -93,6 +93,9 @@ export function setMusicEnabled(value: boolean): void {
   if (value) {
     nextBarTime = 0
     startTicking()
+  } else if (tickTimer !== null) {
+    window.clearInterval(tickTimer)
+    tickTimer = null
   }
 }
 
@@ -136,6 +139,9 @@ export function startMusic(): void {
     if (!document.hidden) {
       nextBarTime = 0
       startTicking()
+    } else if (tickTimer !== null) {
+      window.clearInterval(tickTimer)
+      tickTimer = null
     }
   })
 
@@ -151,9 +157,9 @@ function startTicking(): void {
 }
 
 function tick(): void {
+  if (!enabled || isMuted() || document.hidden) return
   const ctx = ensureAudioContext()
   if (!ctx || ctx.state !== 'running') return
-  if (!enabled || isMuted() || document.hidden) return
   if (!bus) buildBus(ctx)
 
   if (nextBarTime < ctx.currentTime + 0.05) nextBarTime = ctx.currentTime + 0.2

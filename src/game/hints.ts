@@ -292,6 +292,6 @@ function photoHint(url: string | undefined, className: string): { content: strin
   return {
     content: `<figure class="hint-photo ${className}"><img src="${escapeHtml(
       url,
-    )}" alt="Hint photo" loading="lazy" /></figure>`,
+    )}" alt="Hint photo" loading="lazy" decoding="async" /></figure>`,
   }
 }

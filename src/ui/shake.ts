@@ -44,6 +44,7 @@ export function startShakeDetector(
   let lastStrongFireAt = Number.NEGATIVE_INFINITY
 
   const onMotion = (event: DeviceMotionEvent): void => {
+    if (document.hidden) return
     const acc = event.accelerationIncludingGravity
     if (!acc || acc.x == null || acc.y == null || acc.z == null) return
 
@@ -161,9 +162,13 @@ export function startMouseShakeDetector(onShake: () => void): void {
   type Point = { t: number; x: number; y: number }
   let points: Point[] = []
   let cooldownUntil = 0
+  let lastProcessedAt = Number.NEGATIVE_INFINITY
 
   const onMouseMove = (event: MouseEvent): void => {
+    if (document.hidden) return
     const now = performance.now()
+    if (now - lastProcessedAt < 16) return
+    lastProcessedAt = now
     if (now < cooldownUntil) return
 
     points.push({ t: now, x: event.clientX, y: event.clientY })

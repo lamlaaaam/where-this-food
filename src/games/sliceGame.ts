@@ -173,7 +173,7 @@ export function startSliceGame(onClose?: () => void): void {
   overlay.className = 'slice-game'
   overlay.setAttribute('role', 'dialog')
   overlay.setAttribute('aria-modal', 'true')
-  overlay.setAttribute('aria-label', 'Slice Shiok! minigame')
+  overlay.setAttribute('aria-label', 'Slice Shiok! minigame (pointer controls only)')
   overlay.innerHTML = overlayHtml(loadBestScore(BEST_KEY))
   document.body.appendChild(overlay)
   appElement?.setAttribute('inert', '')
