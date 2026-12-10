@@ -978,6 +978,24 @@ input {
   opacity: 1;
 }
 
+/* Phones: the menu's blurred, animated glow/cloud layers are the priciest
+   thing to rasterize on low-end GPUs — calm them down (still painted, just
+   static and cheaper) so first paint and scrolling stay smooth. */
+@media (max-width: 640px) {
+  .menu-glow {
+    filter: blur(14px);
+    animation: none;
+  }
+
+  .menu-clouds .cloud:nth-child(n + 3) {
+    display: none;
+  }
+
+  .menu-skyline .win {
+    animation: none;
+  }
+}
+
 @keyframes robot-fly {
   0%,
   100% {
@@ -1777,6 +1795,21 @@ input {
   background: var(--gold);
   box-shadow: 0 0 14px rgba(243, 183, 66, 0.7);
   animation: map-pulse 1s ease-in-out infinite;
+}
+
+/* Full-screen "starting a run" state shown while Google Maps loads. */
+.boot-loading {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50vh;
+  color: var(--muted-strong);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 @keyframes prompt-float {

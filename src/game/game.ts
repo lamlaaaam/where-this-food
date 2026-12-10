@@ -314,7 +314,9 @@ export class Game {
   private async loadDailyPuzzle(): Promise<void> {
     const today = singaporeDate()
     const url = `${import.meta.env.BASE_URL}puzzles/${today}.json`
-    const puzzle = await this.fetchPuzzle(url)
+    // Dated puzzle files are immutable for their day, so they may use the
+    // HTTP cache (index.html also prefetches today's file in parallel).
+    const puzzle = await this.fetchPuzzle(url, true)
 
     if (puzzle.source === 'default') {
       throw new Error('The daily puzzle file is a default puzzle.')
@@ -358,9 +360,9 @@ export class Game {
     this.renderPuzzleWarning()
   }
 
-  private async fetchPuzzle(url: string): Promise<DailyPuzzle> {
+  private async fetchPuzzle(url: string, cacheable = false): Promise<DailyPuzzle> {
     const label = url.split('/').pop() ?? 'puzzle'
-    const response = await fetch(url, { cache: 'no-store' })
+    const response = await fetch(url, { cache: cacheable ? 'default' : 'no-store' })
     if (!response.ok) {
       throw new Error(`Could not load ${label} (HTTP ${response.status}).`)
     }
@@ -911,6 +913,22 @@ export class Game {
     document.getElementById('menu-stats')?.addEventListener('click', () => this.showStatsModal())
     document.getElementById('menu-wheel')?.addEventListener('click', () => this.openSliceGame())
     document.getElementById('menu-bird')?.addEventListener('click', () => this.openFlappy())
+    // Warm the Google Maps script in the background while the player reads
+    // the menu, so tapping Start doesn't sit silent waiting on it. Skipped
+    // on Save-Data connections; a failed warm load just retries on Start
+    // (loadGoogleMaps clears its cached promise on error).
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+      ?.saveData
+    if (this.apiKey && !saveData) {
+      const warmMaps = (): void => {
+        if (!document.hidden) void loadGoogleMaps(this.apiKey).catch(() => {})
+      }
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(warmMaps, { timeout: 3000 })
+      } else {
+        window.setTimeout(warmMaps, 1500)
+      }
+    }
     screen.querySelectorAll<HTMLButtonElement>('[data-menu-sim]').forEach((button) => {
       button.addEventListener('click', () => {
         const kind = button.dataset.menuSim
@@ -984,6 +1002,15 @@ export class Game {
       this.renderKeyProblem()
       return
     }
+
+    // Immediate feedback: Google Maps can take seconds on mobile networks,
+    // and the menu otherwise just sits there after the click.
+    this.screen().innerHTML = `
+      <div class="boot-loading" role="status">
+        <span class="map-loading-dot" aria-hidden="true"></span>
+        Loading the map…
+      </div>
+    `
 
     await this.ensurePuzzleForToday()
 
