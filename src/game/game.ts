@@ -33,7 +33,7 @@ import {
 import { getVolume, isMuted, playSound, setVolume, type SoundName } from '../ui/sound'
 import { isMusicEnabled, setMusicEnabled } from '../ui/music'
 import { triggerSixtySeven } from '../ui/sixtySeven'
-import { startShakeDetector } from '../ui/shake'
+import { startMouseShakeDetector, startShakeDetector } from '../ui/shake'
 import { msUntilNextPuzzle, puzzleNumber, singaporeDate } from './date'
 import { buildShareText, shareResults } from './share'
 import {
@@ -144,8 +144,7 @@ export class Game {
   private firstAttempt = false
   private sixtySevenFired = false
   private sixTapAt = 0
-  private secretBuffer = ''
-  private secretAt = 0
+  private iconsRevealTimer: number | null = null
   private simOpen = false
   private inGame = false
   private allowUnload = false
@@ -159,13 +158,36 @@ export class Game {
     window.addEventListener('resize', this.handleResize)
     window.addEventListener('beforeunload', this.handleBeforeUnload)
     document.addEventListener('keydown', this.handleSecretKeys)
-    startShakeDetector(() => {
-      if (!this.simOpen) triggerSixtySeven()
-    })
+    startShakeDetector(
+      () => {
+        if (!this.simOpen) triggerSixtySeven()
+      },
+      () => this.revealMenuIcons(),
+    )
+    startMouseShakeDetector(() => this.revealMenuIcons())
   }
 
-  // Secret keys: "6" then "7" for the 67 egg, or type "drone", "dog" or
-  // "boat" for the simulator.
+  // Shake (one hard phone shake, or a vigorous mouse shake on desktop)
+  // briefly reveals the start-page secret icons, brightly lit, for ~6s.
+  private revealMenuIcons(): void {
+    if (this.simOpen) return
+    let menu: HTMLElement | null = null
+    try {
+      menu = this.screen().querySelector<HTMLElement>('.menu')
+    } catch {
+      return
+    }
+    if (!menu) return
+    menu.classList.add('is-icons-revealed')
+    if (this.iconsRevealTimer !== null) window.clearTimeout(this.iconsRevealTimer)
+    this.iconsRevealTimer = window.setTimeout(() => {
+      this.iconsRevealTimer = null
+      menu.classList.remove('is-icons-revealed')
+    }, 6000)
+  }
+
+  // Secret keys: "6" then "7" for the 67 egg. (The simulator secrets are
+  // only reachable from the shake-revealed start-page robot icons.)
   private readonly handleSecretKeys = (event: KeyboardEvent): void => {
     if (this.simOpen) return
     if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return
@@ -187,17 +209,6 @@ export class Game {
       triggerSixtySeven()
       return
     }
-
-    if (event.key.length !== 1) return
-    const now = performance.now()
-    if (now - this.secretAt > 2000) this.secretBuffer = ''
-    this.secretAt = now
-    this.secretBuffer = (this.secretBuffer + event.key.toLowerCase()).slice(-8)
-    const sim = SIM_SECRETS.find((word) => this.secretBuffer.endsWith(word))
-    if (sim) {
-      this.secretBuffer = ''
-      this.openSim(sim)
-    }
   }
 
   private openSliceGame(): void {
@@ -213,6 +224,22 @@ export class Game {
       .catch(() => {
         this.simOpen = false
         toast('The slice game could not load.')
+      })
+  }
+
+  private openFlappy(): void {
+    if (this.simOpen) return
+    this.simOpen = true
+    playSound('whoosh')
+    void import('../games/flappyGame')
+      .then(({ startFlappyGame }) => {
+        startFlappyGame(() => {
+          this.simOpen = false
+        })
+      })
+      .catch(() => {
+        this.simOpen = false
+        toast('Flappy Shiok! could not load.')
       })
   }
 
@@ -789,6 +816,16 @@ export class Game {
             </svg>
           </button>
         </div>
+        <button class="menu-bird" id="menu-bird" type="button" aria-label="Flappy Shiok! — bird game" title="Flappy Shiok!">
+          <svg viewBox="0 0 48 48" focusable="false" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 30 4 24"/>
+            <path d="M12 34 4 32"/>
+            <path d="M11 30c2-7 9-11 16-10 6 1 11 5 12 10 1 6-4 11-12 12-8 1-15-4-16-12Z"/>
+            <path d="M39 20l7 3-7 3"/>
+            <path d="M18 29q6-7 14-3-2 6-9 7-4 0-5-4Z"/>
+            <circle cx="34" cy="23" r="1.8" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
         <div class="menu-birds" aria-hidden="true">
           <span class="bird" style="--top: 12%; --t: 36s; --d: -6s; --s: 1.1">
             <svg viewBox="0 0 24 12" focusable="false"><path class="wing left" d="M12 7 Q7 1 2 5"/><path class="wing right" d="M12 7 Q17 1 22 5"/></svg>
@@ -873,6 +910,7 @@ export class Game {
     document.getElementById('menu-achievements')?.addEventListener('click', () => this.showAchievementsModal())
     document.getElementById('menu-stats')?.addEventListener('click', () => this.showStatsModal())
     document.getElementById('menu-wheel')?.addEventListener('click', () => this.openSliceGame())
+    document.getElementById('menu-bird')?.addEventListener('click', () => this.openFlappy())
     screen.querySelectorAll<HTMLButtonElement>('[data-menu-sim]').forEach((button) => {
       button.addEventListener('click', () => {
         const kind = button.dataset.menuSim
