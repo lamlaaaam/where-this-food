@@ -225,6 +225,9 @@ export function startSliceGame(onClose?: () => void): void {
   let lastX = 0
   let lastY = 0
   let sixtySevenFired = false
+  let bgSprite: HTMLCanvasElement | null = null
+  let needsRender = true
+  const gradientCache = new Map<string, CanvasGradient>()
 
   const items: Item[] = []
   const halves: Half[] = []
@@ -290,6 +293,8 @@ export function startSliceGame(onClose?: () => void): void {
   function end(): void {
     if (phase !== 'playing') return
     phase = 'over'
+    // Render the death frame once, then tick() stops redrawing.
+    needsRender = true
     pointerActive = false
 
     // Only the final score counts as a best — a rotten durian can knock points
@@ -315,6 +320,39 @@ export function startSliceGame(onClose?: () => void): void {
     haptic(isBest ? [30, 40, 60] : 20)
   }
 
+  function buildBackgroundSprite(): HTMLCanvasElement {
+    const sprite = document.createElement('canvas')
+    const dpr = Math.min(2, window.devicePixelRatio || 1)
+    sprite.width = Math.round(width * dpr)
+    sprite.height = Math.round(height * dpr)
+    const spriteCtx = sprite.getContext('2d')!
+    spriteCtx.setTransform(dpr, 0, 0, dpr, 0, 0)
+
+    const bg = spriteCtx.createLinearGradient(0, 0, 0, height)
+    bg.addColorStop(0, '#211913')
+    bg.addColorStop(0.55, '#140f0c')
+    bg.addColorStop(1, '#0b0908')
+    spriteCtx.fillStyle = bg
+    spriteCtx.fillRect(0, 0, width, height)
+
+    spriteCtx.strokeStyle = 'rgba(243, 183, 66, 0.05)'
+    spriteCtx.lineWidth = 1
+    const step = 64
+    for (let x = (width % step) / 2; x < width; x += step) {
+      spriteCtx.beginPath()
+      spriteCtx.moveTo(x, 0)
+      spriteCtx.lineTo(x, height)
+      spriteCtx.stroke()
+    }
+    for (let y = (height % step) / 2; y < height; y += step) {
+      spriteCtx.beginPath()
+      spriteCtx.moveTo(0, y)
+      spriteCtx.lineTo(width, y)
+      spriteCtx.stroke()
+    }
+    return sprite
+  }
+
   function resize(): void {
     const rect = overlay.getBoundingClientRect()
     width = rect.width
@@ -325,6 +363,8 @@ export function startSliceGame(onClose?: () => void): void {
     canvas.style.width = `${width}px`
     canvas.style.height = `${height}px`
     ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0)
+    bgSprite = buildBackgroundSprite()
+    needsRender = true
   }
 
   function spawn(x: number, rotten: boolean): void {
@@ -373,9 +413,14 @@ export function startSliceGame(onClose?: () => void): void {
       ctx2d.closePath()
       ctx2d.fill()
     }
-    const body = ctx2d.createRadialGradient(-r * 0.25, -r * 0.3, r * 0.1, 0, 0, r)
-    body.addColorStop(0, rotten ? '#8a5a4a' : '#a8cc50')
-    body.addColorStop(1, rotten ? '#3d2626' : '#4d731f')
+    const durianKey = `durian|${rotten}|${Math.round(r)}`
+    let body = gradientCache.get(durianKey)
+    if (!body) {
+      body = ctx2d.createRadialGradient(-r * 0.25, -r * 0.3, r * 0.1, 0, 0, r)
+      body.addColorStop(0, rotten ? '#8a5a4a' : '#a8cc50')
+      body.addColorStop(1, rotten ? '#3d2626' : '#4d731f')
+      gradientCache.set(durianKey, body)
+    }
     ctx2d.fillStyle = body
     ctx2d.beginPath()
     ctx2d.arc(0, 0, r * 0.8, 0, Math.PI * 2)
@@ -392,9 +437,14 @@ export function startSliceGame(onClose?: () => void): void {
   }
 
   function drawFood(def: FoodDef, r: number, rotten: boolean): void {
-    const plate = ctx2d.createRadialGradient(-r * 0.3, -r * 0.35, r * 0.1, 0, 0, r)
-    plate.addColorStop(0, def.color)
-    plate.addColorStop(1, def.dark)
+    const plateKey = `${def.name}|${Math.round(r)}`
+    let plate = gradientCache.get(plateKey)
+    if (!plate) {
+      plate = ctx2d.createRadialGradient(-r * 0.3, -r * 0.35, r * 0.1, 0, 0, r)
+      plate.addColorStop(0, def.color)
+      plate.addColorStop(1, def.dark)
+      gradientCache.set(plateKey, plate)
+    }
     ctx2d.fillStyle = plate
     ctx2d.beginPath()
     ctx2d.arc(0, 0, r, 0, Math.PI * 2)
@@ -431,28 +481,8 @@ export function startSliceGame(onClose?: () => void): void {
   }
 
   function drawBackground(): void {
-    const bg = ctx2d.createLinearGradient(0, 0, 0, height)
-    bg.addColorStop(0, '#211913')
-    bg.addColorStop(0.55, '#140f0c')
-    bg.addColorStop(1, '#0b0908')
-    ctx2d.fillStyle = bg
-    ctx2d.fillRect(0, 0, width, height)
-
-    ctx2d.strokeStyle = 'rgba(243, 183, 66, 0.05)'
-    ctx2d.lineWidth = 1
-    const step = 64
-    for (let x = (width % step) / 2; x < width; x += step) {
-      ctx2d.beginPath()
-      ctx2d.moveTo(x, 0)
-      ctx2d.lineTo(x, height)
-      ctx2d.stroke()
-    }
-    for (let y = (height % step) / 2; y < height; y += step) {
-      ctx2d.beginPath()
-      ctx2d.moveTo(0, y)
-      ctx2d.lineTo(width, y)
-      ctx2d.stroke()
-    }
+    if (!bgSprite) bgSprite = buildBackgroundSprite()
+    ctx2d.drawImage(bgSprite, 0, 0, width, height)
   }
 
   function drawTrail(): void {
@@ -560,7 +590,10 @@ export function startSliceGame(onClose?: () => void): void {
     const dt = lastFrame === 0 ? 0 : Math.min(0.033, (now - lastFrame) / 1000)
     lastFrame = now
     if (phase === 'playing') update(dt)
-    render()
+    if (phase !== 'over' || needsRender) {
+      render()
+      needsRender = false
+    }
     frame = requestAnimationFrame(tick)
   }
 

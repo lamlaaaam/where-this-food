@@ -194,6 +194,11 @@ export function startFlappyGame(onClose?: () => void): void {
   let wingPhase = 0
   let skyOffset = 0
   let groundOffset = 0
+  let bgGradient: CanvasGradient | null = null
+  let glowGoldGradient: CanvasGradient | null = null
+  let glowTealGradient: CanvasGradient | null = null
+  let snackGlowSprite: HTMLCanvasElement | null = null
+  let needsRender = true
 
   const gates: Gate[] = []
   const particles: Particle[] = []
@@ -363,6 +368,41 @@ export function startFlappyGame(onClose?: () => void): void {
     panelTimer = window.setTimeout(showPanel, PANEL_DELAY_MS)
   }
 
+  function buildBackgroundGradients(): void {
+    const bg = ctx2d.createLinearGradient(0, 0, 0, height)
+    bg.addColorStop(0, '#241a14')
+    bg.addColorStop(0.55, '#140f0c')
+    bg.addColorStop(1, '#0b0908')
+    bgGradient = bg
+
+    const glowGold = ctx2d.createRadialGradient(width * 0.85, height * 0.08, 10, width * 0.85, height * 0.08, Math.max(width, height) * 0.55)
+    glowGold.addColorStop(0, 'rgba(243, 183, 66, 0.16)')
+    glowGold.addColorStop(1, 'rgba(243, 183, 66, 0)')
+    glowGoldGradient = glowGold
+
+    const glowTeal = ctx2d.createRadialGradient(width * 0.08, height * 0.92, 10, width * 0.08, height * 0.92, Math.max(width, height) * 0.5)
+    glowTeal.addColorStop(0, 'rgba(47, 174, 158, 0.12)')
+    glowTeal.addColorStop(1, 'rgba(47, 174, 158, 0)')
+    glowTealGradient = glowTeal
+  }
+
+  function getSnackGlowSprite(): HTMLCanvasElement {
+    if (snackGlowSprite) return snackGlowSprite
+    const sprite = document.createElement('canvas')
+    sprite.width = 64
+    sprite.height = 64
+    const spriteCtx = sprite.getContext('2d')!
+    // Inner/outer radii scaled from the original 2..30 gradient so the
+    // 64px sprite drawn at 60px keeps the same falloff.
+    const glow = spriteCtx.createRadialGradient(32, 32, (32 * 2) / 30, 32, 32, 32)
+    glow.addColorStop(0, 'rgba(243, 183, 66, 1)')
+    glow.addColorStop(1, 'rgba(243, 183, 66, 0)')
+    spriteCtx.fillStyle = glow
+    spriteCtx.fillRect(0, 0, 64, 64)
+    snackGlowSprite = sprite
+    return sprite
+  }
+
   function resize(): void {
     const rect = overlay.getBoundingClientRect()
     width = rect.width
@@ -373,6 +413,8 @@ export function startFlappyGame(onClose?: () => void): void {
     canvas.style.width = `${width}px`
     canvas.style.height = `${height}px`
     ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0)
+    buildBackgroundGradients()
+    needsRender = true
     layout()
     birdY = clamp(birdY, birdR, Math.max(birdR, height - groundH - birdR))
     for (const gate of gates) {
@@ -397,23 +439,14 @@ export function startFlappyGame(onClose?: () => void): void {
   }
 
   function drawBackground(): void {
-    const bg = ctx2d.createLinearGradient(0, 0, 0, height)
-    bg.addColorStop(0, '#241a14')
-    bg.addColorStop(0.55, '#140f0c')
-    bg.addColorStop(1, '#0b0908')
-    ctx2d.fillStyle = bg
+    if (!bgGradient || !glowGoldGradient || !glowTealGradient) buildBackgroundGradients()
+    ctx2d.fillStyle = bgGradient!
     ctx2d.fillRect(0, 0, width, height)
 
-    const glowGold = ctx2d.createRadialGradient(width * 0.85, height * 0.08, 10, width * 0.85, height * 0.08, Math.max(width, height) * 0.55)
-    glowGold.addColorStop(0, 'rgba(243, 183, 66, 0.16)')
-    glowGold.addColorStop(1, 'rgba(243, 183, 66, 0)')
-    ctx2d.fillStyle = glowGold
+    ctx2d.fillStyle = glowGoldGradient!
     ctx2d.fillRect(0, 0, width, height)
 
-    const glowTeal = ctx2d.createRadialGradient(width * 0.08, height * 0.92, 10, width * 0.08, height * 0.92, Math.max(width, height) * 0.5)
-    glowTeal.addColorStop(0, 'rgba(47, 174, 158, 0.12)')
-    glowTeal.addColorStop(1, 'rgba(47, 174, 158, 0)')
-    ctx2d.fillStyle = glowTeal
+    ctx2d.fillStyle = glowTealGradient!
     ctx2d.fillRect(0, 0, width, height)
 
     for (const cloud of clouds) {
@@ -553,13 +586,9 @@ export function startFlappyGame(onClose?: () => void): void {
     const x = gate.x + gateW / 2
     const y = snack.y + Math.sin(time * 3 + snack.phase) * 3
     const pulse = 0.5 + 0.18 * Math.sin(time * 2.4 + snack.phase)
-    const glow = ctx2d.createRadialGradient(x, y, 2, x, y, 30)
-    glow.addColorStop(0, `rgba(243, 183, 66, ${pulse})`)
-    glow.addColorStop(1, 'rgba(243, 183, 66, 0)')
-    ctx2d.fillStyle = glow
-    ctx2d.beginPath()
-    ctx2d.arc(x, y, 30, 0, Math.PI * 2)
-    ctx2d.fill()
+    ctx2d.globalAlpha = pulse
+    ctx2d.drawImage(getSnackGlowSprite(), x - 30, y - 30, 60, 60)
+    ctx2d.globalAlpha = 1
 
     ctx2d.save()
     ctx2d.translate(x, y)
@@ -826,7 +855,10 @@ export function startFlappyGame(onClose?: () => void): void {
     else if (phase === 'ready') updateReady(dt)
     else updateOver(dt)
     updateParticles(dt)
-    render()
+    if (phase !== 'over' || !panelShown || needsRender) {
+      render()
+      needsRender = false
+    }
     frame = requestAnimationFrame(tick)
   }
 
