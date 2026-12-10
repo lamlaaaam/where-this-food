@@ -524,20 +524,33 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
   let collider: BuildingCollider | null = null
   let bakedWater: WaterCollider | null = null
   let lastColliderBuild = 0
-  fetch(`${import.meta.env.BASE_URL}drone/singapore.json`)
-    .then((response) => (response.ok ? response.json() : null))
-    .then((data: { buildings?: number[][]; water?: number[][] } | null) => {
-      if (closed || !data) return
-      if (data.buildings) {
+  let colliderBuilt = false
+  let buildAnchorX = 0
+  let buildAnchorZ = 0
+  let buildAnchorAlt = 0
+  if (kind !== 'boat') {
+    fetch(`${import.meta.env.BASE_URL}drone/singapore.json`)
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data: { buildings?: number[][] } | null) => {
+        if (closed || !data?.buildings) return
         collider = createBuildingCollider({ buildings: data.buildings })
-      }
-      if (data.water) {
-        bakedWater = createWaterCollider({ water: data.water })
-      }
-    })
-    .catch(() => {
-      // Collision is best-effort; the map still works without it.
-    })
+      })
+      .catch(() => {
+        // Collision is best-effort; the map still works without it.
+      })
+  }
+  if (kind !== 'drone') {
+    fetch(`${import.meta.env.BASE_URL}drone/water.json`)
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data: number[][] | { water?: number[][] } | null) => {
+        if (closed || !data) return
+        const water = Array.isArray(data) ? data : data.water
+        if (water) bakedWater = createWaterCollider({ water })
+      })
+      .catch(() => {
+        // Collision is best-effort; the map still works without it.
+      })
+  }
 
   /** Rebuild collision from the exact building tiles MapLibre is drawing. */
   const rebuildMapCollider = (): void => {
@@ -551,6 +564,11 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
         (lng - ORIGIN.lng) * M_PER_DEG_LNG,
         -(lat - ORIGIN.lat) * M_PER_DEG_LAT,
       ])
+      colliderBuilt = true
+      buildAnchorX = vehicle.position.x
+      buildAnchorZ = vehicle.position.z
+      buildAnchorAlt = vehicle.position.y
+      lastColliderBuild = performance.now()
     } catch {
       // The source cache can be mid-update; keep the previous collider.
     }
@@ -606,13 +624,15 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
     })
   }
 
+  const coarse = window.matchMedia('(pointer: coarse)').matches
+  const dpr = window.devicePixelRatio || 1
   const renderer = new THREE.WebGLRenderer({
     canvas,
     alpha: true,
-    antialias: true,
+    antialias: dpr < 2,
     powerPreference: 'high-performance',
   })
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+  renderer.setPixelRatio(Math.min(dpr, coarse ? 1.5 : 2))
   renderer.setSize(window.innerWidth, window.innerHeight)
   renderer.setClearColor(0x000000, 0)
   renderer.outputColorSpace = THREE.SRGBColorSpace
@@ -823,6 +843,7 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
   const originNdc = new THREE.Vector3()
   const clock = { last: performance.now() }
   let elapsed = 0
+  let humFrame = 0
   const tick = (): void => {
     frame = requestAnimationFrame(tick)
     const now = performance.now()
@@ -830,9 +851,23 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
     clock.last = now
     elapsed += dt
 
-    if (mapLoaded && now - lastColliderBuild > MAP_COLLIDER_INTERVAL) {
-      lastColliderBuild = now
-      rebuildMapCollider()
+    if (mapLoaded) {
+      if (!colliderBuilt) {
+        if (now - lastColliderBuild > MAP_COLLIDER_INTERVAL) {
+          lastColliderBuild = now
+          rebuildMapCollider()
+        }
+      } else {
+        const dx = vehicle.position.x - buildAnchorX
+        const dz = vehicle.position.z - buildAnchorZ
+        const moved =
+          dx * dx + dz * dz > 50 * 50 ||
+          Math.abs(vehicle.altitude - buildAnchorAlt) > 40
+        if (moved && now - lastColliderBuild >= 500) {
+          lastColliderBuild = now
+          rebuildMapCollider()
+        }
+      }
     }
 
     const prevX = vehicle.position.x
@@ -938,18 +973,27 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
       smoothedZoom = THREE.MathUtils.damp(smoothedZoom, targetZoom, 4, dt)
       // The map center is the vehicle's ground point, so bearing rotates the
       // world around the vehicle.
-      map.easeTo({
+      // jumpTo has no offset option; padding shifts the centre point by
+      // (top - bottom) / 2 vertically, the same shift easeTo's offset applied.
+      map.jumpTo({
         center,
         bearing: (-vehicle.yaw * 180) / Math.PI,
         pitch: smoothedPitch,
         zoom: smoothedZoom,
-        offset: [0, screenOffset],
-        duration: 0,
+        padding: {
+          top: Math.max(0, screenOffset * 2),
+          bottom: Math.max(0, -screenOffset * 2),
+          left: 0,
+          right: 0,
+        },
       })
     }
 
-    if (kind === 'drone') setDroneHum(vehicle.speed)
-    else setSurfaceHum(vehicle.speed)
+    humFrame = (humFrame + 1) % 6
+    if (humFrame === 0) {
+      if (kind === 'drone') setDroneHum(vehicle.speed)
+      else setSurfaceHum(vehicle.speed)
+    }
     updateHud()
     renderer.render(scene, camera)
   }
