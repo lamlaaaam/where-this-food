@@ -7,6 +7,7 @@
 
 import { burst, flash, floatScore, haptic, PALETTE, shake } from '../ui/effects'
 import { playSound } from '../ui/sound'
+import { triggerSixtySeven } from '../ui/sixtySeven'
 
 const BEST_KEY = 'wtf-flappy-best-v1'
 const SNACKS = ['🍚', '🍗', '🥟', '🍜', '🧋']
@@ -177,6 +178,7 @@ export function startFlappyGame(onClose?: () => void): void {
   let panelShown = false
   let overAt = 0
   let newBest = false
+  let sixtySevenFired = false
 
   let width = 0
   let height = 0
@@ -224,6 +226,10 @@ export function startFlappyGame(onClose?: () => void): void {
   }
 
   function syncHud(): void {
+    if (!sixtySevenFired && totalScore() >= 67) {
+      sixtySevenFired = true
+      triggerSixtySeven()
+    }
     if (scoreEl) scoreEl.textContent = String(totalScore())
     if (bestEl) bestEl.textContent = String(Math.max(best, totalScore()))
   }
@@ -250,6 +256,7 @@ export function startFlappyGame(onClose?: () => void): void {
     panelShown = false
     overAt = 0
     newBest = false
+    sixtySevenFired = false
     gates.length = 0
     particles.length = 0
     birdY = height * 0.45

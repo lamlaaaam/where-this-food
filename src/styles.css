@@ -3198,10 +3198,12 @@ input {
   animation: sixty-seven-shake 0.52s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
 }
 
+/* Above the minigame overlays (z-310) so the meme also shows (and shakes
+   visibly) when triggered by a score inside Slice/Flappy. */
 .sixty-seven {
   position: fixed;
   inset: 0;
-  z-index: 200;
+  z-index: 320;
   display: flex;
   align-items: center;
   justify-content: space-between;

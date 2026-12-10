@@ -7,6 +7,7 @@
 
 import { burst, flash, floatScore, haptic, PALETTE, shake } from '../ui/effects'
 import { playSound } from '../ui/sound'
+import { triggerSixtySeven } from '../ui/sixtySeven'
 
 interface FoodDef {
   name: string
@@ -223,6 +224,7 @@ export function startSliceGame(onClose?: () => void): void {
   let lastSliceAt = 0
   let lastX = 0
   let lastY = 0
+  let sixtySevenFired = false
 
   const items: Item[] = []
   const halves: Half[] = []
@@ -230,6 +232,11 @@ export function startSliceGame(onClose?: () => void): void {
   const trail: TrailPoint[] = []
 
   function syncHud(): void {
+    // Slice scores move in 5-point steps, so hitting 67 means crossing it.
+    if (!sixtySevenFired && score >= 67) {
+      sixtySevenFired = true
+      triggerSixtySeven()
+    }
     overlay.dataset.combo = String(swipeHits)
     if (scoreEl) scoreEl.textContent = String(score)
     if (bestEl) bestEl.textContent = String(best)
@@ -259,6 +266,7 @@ export function startSliceGame(onClose?: () => void): void {
 
   function reset(): void {
     score = 0
+    sixtySevenFired = false
     lives = START_LIVES
     elapsed = 0
     spawnTimer = 0.8
