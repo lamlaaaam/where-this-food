@@ -9,7 +9,7 @@ import './sliceGame.css'
 import { burst, flash, floatScore, haptic, PALETTE, shake } from '../ui/effects'
 import { playSound } from '../ui/sound'
 import { triggerSixtySeven } from '../ui/sixtySeven'
-import { fitCanvas, loadBestScore, saveBestScore } from '../ui/utils'
+import { fitCanvas, loadBestScore, saveBestScore, trapTabKey } from '../ui/utils'
 
 interface FoodDef {
   name: string
@@ -148,7 +148,7 @@ function overlayHtml(best: number): string {
       <div class="slice-screen" data-slice-over hidden>
         <span class="slice-eyebrow">Service over</span>
         <h2 class="slice-title" data-slice-result-title>Game over!</h2>
-        <p class="slice-final" data-slice-final>0</p>
+        <p class="slice-final" data-slice-final aria-live="polite">0</p>
         <p class="slice-copy">Best: <strong data-slice-final-best>0</strong></p>
         <div class="slice-actions">
           <button class="btn primary large" data-slice-replay type="button">Slice again</button>
@@ -168,6 +168,7 @@ export function startSliceGame(onClose?: () => void): void {
   const previousFocus = document.activeElement as HTMLElement | null
   const previousOverflow = document.body.style.overflow
 
+  const appElement = document.querySelector<HTMLElement>('.app')
   const overlay = document.createElement('div')
   overlay.className = 'slice-game'
   overlay.setAttribute('role', 'dialog')
@@ -175,6 +176,7 @@ export function startSliceGame(onClose?: () => void): void {
   overlay.setAttribute('aria-label', 'Slice Shiok! minigame')
   overlay.innerHTML = overlayHtml(loadBestScore(BEST_KEY))
   document.body.appendChild(overlay)
+  appElement?.setAttribute('inert', '')
   document.body.style.overflow = 'hidden'
   document.body.classList.add('slice-open')
 
@@ -191,6 +193,7 @@ export function startSliceGame(onClose?: () => void): void {
   const replayEl = overlay.querySelector<HTMLButtonElement>('[data-slice-replay]')
   const closeEl = overlay.querySelector<HTMLButtonElement>('[data-slice-close]')
   const exitEl = overlay.querySelector<HTMLButtonElement>('[data-slice-exit]')
+  exitEl?.focus()
 
   let closed = false
   let phase: Phase = 'playing'
@@ -228,6 +231,7 @@ export function startSliceGame(onClose?: () => void): void {
     if (scoreEl) scoreEl.textContent = String(score)
     if (bestEl) bestEl.textContent = String(best)
     if (livesEl) {
+      livesEl.setAttribute('aria-label', `${START_LIVES - lives} of ${START_LIVES} strikes used`)
       livesEl.innerHTML = Array.from({ length: START_LIVES }, (_, index) =>
         `<span class="slice-strike ${index < START_LIVES - lives ? 'used' : ''}" aria-hidden="true">✕</span>`,
       ).join('')
@@ -695,6 +699,10 @@ export function startSliceGame(onClose?: () => void): void {
   }
 
   const onKeyDown = (event: KeyboardEvent): void => {
+    if (event.key === 'Tab') {
+      trapTabKey(overlay, event)
+      return
+    }
     if (event.key !== 'Escape') return
     event.preventDefault()
     event.stopPropagation()
@@ -724,6 +732,7 @@ export function startSliceGame(onClose?: () => void): void {
     exitEl?.removeEventListener('click', close)
     document.body.style.overflow = previousOverflow
     document.body.classList.remove('slice-open')
+    appElement?.removeAttribute('inert')
     overlay.remove()
     const focusTarget =
       previousFocus?.isConnected && getComputedStyle(previousFocus).visibility !== 'hidden'

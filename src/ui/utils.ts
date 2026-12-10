@@ -40,6 +40,29 @@ export function fitCanvas(
   return { width: rect.width, height: rect.height, dpr }
 }
 
+export const FOCUSABLE_SELECTOR =
+  'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+
+/** Keeps Tab focus cycling inside an open modal. */
+export function trapTabKey(modal: HTMLElement | null, event: KeyboardEvent): void {
+  if (event.key !== 'Tab' || !modal) return
+  const focusables = [...modal.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)].filter(
+    (element) =>
+      element.getClientRects().length > 0 &&
+      window.getComputedStyle(element).visibility !== 'hidden',
+  )
+  if (focusables.length === 0) return
+  const first = focusables[0]
+  const last = focusables[focusables.length - 1]
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault()
+    last.focus()
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault()
+    first.focus()
+  }
+}
+
 export function starString(rating: number): string {
   const rounded = Math.max(0, Math.min(5, Math.round(rating)))
   return '★'.repeat(rounded) + '☆'.repeat(5 - rounded)

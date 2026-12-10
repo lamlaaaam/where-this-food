@@ -9,7 +9,7 @@ import './flappyGame.css'
 import { burst, flash, floatScore, haptic, PALETTE, shake } from '../ui/effects'
 import { playSound } from '../ui/sound'
 import { triggerSixtySeven } from '../ui/sixtySeven'
-import { fitCanvas, loadBestScore, saveBestScore } from '../ui/utils'
+import { fitCanvas, loadBestScore, saveBestScore, trapTabKey } from '../ui/utils'
 
 const BEST_KEY = 'wtf-flappy-best-v1'
 const SNACKS = ['🍚', '🍗', '🥟', '🍜', '🧋']
@@ -99,7 +99,7 @@ function overlayHtml(best: number): string {
       <div class="flappy-screen" data-flappy-over hidden>
         <span class="flappy-eyebrow">Full anot?</span>
         <h2 class="flappy-title">Game over!</h2>
-        <p class="flappy-final" data-flappy-final>0</p>
+        <p class="flappy-final" data-flappy-final aria-live="polite">0</p>
         <p class="flappy-copy">Best: <strong data-flappy-final-best>0</strong></p>
         <div class="flappy-actions">
           <button class="btn primary large" data-flappy-replay type="button">Fly again</button>
@@ -119,6 +119,7 @@ export function startFlappyGame(onClose?: () => void): void {
   const previousFocus = document.activeElement as HTMLElement | null
   const previousOverflow = document.body.style.overflow
 
+  const appElement = document.querySelector<HTMLElement>('.app')
   const overlay = document.createElement('div')
   overlay.className = 'flappy-game'
   overlay.setAttribute('role', 'dialog')
@@ -126,6 +127,7 @@ export function startFlappyGame(onClose?: () => void): void {
   overlay.setAttribute('aria-label', 'Flappy Shiok! minigame')
   overlay.innerHTML = overlayHtml(loadBestScore(BEST_KEY))
   document.body.appendChild(overlay)
+  appElement?.setAttribute('inert', '')
   // The start-page bird button keeps focus after the click that launched us;
   // without blurring, Space would re-trigger that button instead of flapping.
   const activeElement = document.activeElement as HTMLElement | null
@@ -145,6 +147,7 @@ export function startFlappyGame(onClose?: () => void): void {
   const replayEl = overlay.querySelector<HTMLButtonElement>('[data-flappy-replay]')
   const closeEl = overlay.querySelector<HTMLButtonElement>('[data-flappy-close]')
   const exitEl = overlay.querySelector<HTMLButtonElement>('[data-flappy-exit]')
+  exitEl?.focus()
   const readyHintEl = overlay.querySelector<HTMLElement>('[data-flappy-ready-hint]')
   if (window.matchMedia('(pointer: coarse)').matches && readyHintEl) {
     readyHintEl.textContent = 'Tap to start'
@@ -868,6 +871,10 @@ export function startFlappyGame(onClose?: () => void): void {
       close()
       return
     }
+    if (event.key === 'Tab') {
+      trapTabKey(overlay, event)
+      return
+    }
     if (event.repeat) return
     const target = event.target as HTMLElement | null
     // Let a focused button inside the game handle Space/Enter itself (e.g.
@@ -912,6 +919,7 @@ export function startFlappyGame(onClose?: () => void): void {
     exitEl?.removeEventListener('click', close)
     document.body.style.overflow = previousOverflow
     document.body.classList.remove('flappy-open')
+    appElement?.removeAttribute('inert')
     overlay.remove()
     const focusTarget =
       previousFocus?.isConnected && getComputedStyle(previousFocus).visibility !== 'hidden'

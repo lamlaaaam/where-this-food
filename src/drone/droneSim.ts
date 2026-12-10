@@ -22,6 +22,7 @@ import {
   stopDroneHum,
   stopSurfaceHum,
 } from '../ui/sound'
+import { trapTabKey } from '../ui/utils'
 
 export type SimKind = 'drone' | 'dog' | 'boat'
 
@@ -277,14 +278,20 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
   const mode = MODES[kind]
   const previousFocus = document.activeElement as HTMLElement | null
   const previousOverflow = document.body.style.overflow
+  const appElement = document.querySelector<HTMLElement>('.app')
   const overlay = document.createElement('div')
   overlay.className = `drone-sim is-${kind}`
+  overlay.setAttribute('role', 'dialog')
+  overlay.setAttribute('aria-modal', 'true')
+  overlay.setAttribute('aria-label', `${mode.label} simulator`)
   overlay.innerHTML = overlayHtml(kind, mode)
   document.body.appendChild(overlay)
+  appElement?.setAttribute('inert', '')
 
   const mapElement = overlay.querySelector<HTMLElement>('#drone-map')
   const canvas = overlay.querySelector<HTMLCanvasElement>('.drone-canvas')
   if (!mapElement || !canvas) {
+    appElement?.removeAttribute('inert')
     overlay.remove()
     onClose?.()
     return
@@ -326,6 +333,7 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
   const spdEl = overlay.querySelector<HTMLElement>('#sim-spd')
   const hdgEl = overlay.querySelector<HTMLElement>('#sim-hdg')
   const exitButton = overlay.querySelector<HTMLButtonElement>('#drone-exit')
+  exitButton?.focus()
   const viewEl = overlay.querySelector<HTMLElement>('.drone-view')
 
   let toastTimer: number | null = null
@@ -694,6 +702,7 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
     renderer.dispose()
     renderer.forceContextLoss()
     if (map) map.remove()
+    appElement?.removeAttribute('inert')
     overlay.remove()
     const focusTarget =
       previousFocus?.isConnected && getComputedStyle(previousFocus).visibility !== 'hidden'
@@ -709,6 +718,10 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
       event.preventDefault()
       event.stopPropagation()
       close()
+      return
+    }
+    if (event.key === 'Tab') {
+      trapTabKey(overlay, event)
       return
     }
     if (event.code === 'KeyR') {

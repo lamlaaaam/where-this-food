@@ -12,7 +12,7 @@ import { MapInteraction } from '../map/pois'
 import { reviewsForDisplay } from '../places/reviews'
 import { formatDistance, haversineMeters } from '../data/geo'
 import type { DailyPuzzle, Guess, Hint, PlaceData, RoundScore } from '../types'
-import { escapeHtml, starString, toast } from '../ui/utils'
+import { escapeHtml, starString, toast, trapTabKey } from '../ui/utils'
 import {
   animateNumber,
   animateOdometer,
@@ -145,6 +145,7 @@ export class Game {
   private sixtySevenFired = false
   private sixTapAt = 0
   private iconsRevealTimer: number | null = null
+  private iconsPinned = false
   private simOpen = false
   private inGame = false
   private allowUnload = false
@@ -167,16 +168,20 @@ export class Game {
     startMouseShakeDetector(() => this.revealMenuIcons())
   }
 
+  private menuElement(): HTMLElement | null {
+    try {
+      return this.screen().querySelector<HTMLElement>('.menu')
+    } catch {
+      return null
+    }
+  }
+
   // Shake (one hard phone shake, or a vigorous mouse shake on desktop)
   // briefly reveals the start-page secret icons, brightly lit, for ~6s.
   private revealMenuIcons(): void {
     if (this.simOpen) return
-    let menu: HTMLElement | null = null
-    try {
-      menu = this.screen().querySelector<HTMLElement>('.menu')
-    } catch {
-      return
-    }
+    if (this.iconsPinned) return
+    const menu = this.menuElement()
     if (!menu) return
     menu.classList.add('is-icons-revealed')
     if (this.iconsRevealTimer !== null) window.clearTimeout(this.iconsRevealTimer)
@@ -184,6 +189,19 @@ export class Game {
       this.iconsRevealTimer = null
       menu.classList.remove('is-icons-revealed')
     }, 6000)
+  }
+
+  private togglePinnedIcons(): void {
+    this.iconsPinned = !this.iconsPinned
+    document.getElementById('menu-secrets')?.setAttribute('aria-pressed', String(this.iconsPinned))
+    if (this.iconsRevealTimer !== null) window.clearTimeout(this.iconsRevealTimer)
+    this.iconsRevealTimer = null
+    const menu = this.menuElement()
+    if (this.iconsPinned) {
+      menu?.classList.add('is-icons-revealed')
+    } else {
+      menu?.classList.remove('is-icons-revealed')
+    }
   }
 
   // Secret keys: '6' then '7' for the 67 egg. All menu secrets (slice/flappy/robots) live behind the shake-revealed start-page icons.
@@ -924,6 +942,7 @@ export class Game {
             ${attempted && savedSummary ? '<button class="btn ghost" id="view-final-score" type="button">Final score</button>' : ''}
             <button class="btn ghost" id="menu-achievements" type="button">Achievements</button>
             <button class="btn ghost" id="menu-stats" type="button">Stats</button>
+            <button class="btn ghost" id="menu-secrets" type="button" aria-pressed="false">Secrets</button>
           </div>
           ${attempted ? '<p class="fineprint played-note">You already used today\'s attempt. Replays are just for fun — only your first attempt counts for stats and achievements.</p>' : ''}
         </div>
@@ -942,6 +961,7 @@ export class Game {
       ?.addEventListener('click', () => this.showSavedSummary())
     document.getElementById('menu-achievements')?.addEventListener('click', () => this.showAchievementsModal())
     document.getElementById('menu-stats')?.addEventListener('click', () => this.showStatsModal())
+    document.getElementById('menu-secrets')?.addEventListener('click', () => this.togglePinnedIcons())
     document.getElementById('menu-wheel')?.addEventListener('click', () => this.openSliceGame())
     document.getElementById('menu-bird')?.addEventListener('click', () => this.openFlappy())
     // Warm the Google Maps script in the background while the player reads
@@ -968,6 +988,10 @@ export class Game {
         }
       })
     })
+    if (this.iconsPinned) {
+      this.menuElement()?.classList.add('is-icons-revealed')
+      document.getElementById('menu-secrets')?.setAttribute('aria-pressed', 'true')
+    }
   }
 
   /** Reopens today's final-score page without replaying the run. */
@@ -2353,25 +2377,6 @@ function nextFrame(): Promise<void> {
   return new Promise((resolve) => {
     window.requestAnimationFrame(() => resolve())
   })
-}
-
-const FOCUSABLE_SELECTOR =
-  'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-
-/** Keeps Tab focus cycling inside an open modal. */
-function trapTabKey(modal: HTMLElement | null, event: KeyboardEvent): void {
-  if (event.key !== 'Tab' || !modal) return
-  const focusables = [...modal.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)]
-  if (focusables.length === 0) return
-  const first = focusables[0]
-  const last = focusables[focusables.length - 1]
-  if (event.shiftKey && document.activeElement === first) {
-    event.preventDefault()
-    last.focus()
-  } else if (!event.shiftKey && document.activeElement === last) {
-    event.preventDefault()
-    first.focus()
-  }
 }
 
 function soundIcon(muted: boolean): string {
