@@ -3300,10 +3300,13 @@ input {
 }
 
 @media (max-width: 860px) {
-  /* Two compact rows: brand and actions on top, then all four counters. */
+  /* Two compact rows: brand and actions on top, then all four counters.
+     The countdown column is widest: its "NEXT PUZZLE" label (and the
+     hh:mm:ss value) truncated under the old equal-quarter layout. */
   .topbar {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns:
+      minmax(0, 0.75fr) minmax(0, 1.3fr) minmax(0, 0.75fr) minmax(0, 0.95fr);
     align-items: center;
     gap: 6px 8px;
     padding: 8px 10px;
@@ -3389,6 +3392,9 @@ input {
 
   .summary-actions .btn {
     min-width: 0;
+    /* Half-width buttons: keep long labels ("Share results") inside. */
+    padding: 11px 10px;
+    font-size: 13px;
   }
 
   .summary-actions .btn.large {
@@ -3476,6 +3482,16 @@ input {
   .menu-actions .btn.ghost {
     flex: 1 1 0;
     min-width: 0;
+    /* Smaller type/ tighter padding so "Achievements" fits its half row. */
+    padding: 11px 10px;
+    font-size: 13px;
+  }
+
+  /* After today's attempt the row gains "Final score" (three ghost
+     buttons); squeezed to thirds, "Achievements" overflowed its button.
+     Wrap to two per row in that state instead. */
+  .menu-actions:has(> .btn.ghost ~ .btn.ghost ~ .btn.ghost) .btn.ghost {
+    flex: 1 1 40%;
   }
 
   .map-footer {
