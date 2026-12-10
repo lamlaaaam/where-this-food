@@ -744,6 +744,15 @@ export class Game {
           </svg>
         </button>
         <div class="menu-robots" role="group" aria-label="Robot simulators">
+          <div class="menu-scenery" aria-hidden="true">
+            <span class="menu-land"></span>
+            <svg class="menu-water" viewBox="0 0 240 80" preserveAspectRatio="none" focusable="false" aria-hidden="true">
+              <path d="M0 24C30 12 60 36 90 24S150 12 180 24s30 8 60-2v58H0Z" fill="rgba(57,208,255,0.12)"/>
+              <path d="M2 26C32 14 62 38 92 26s58-14 88-2 30 8 58-2" fill="none" stroke="rgba(57,208,255,0.35)" stroke-width="2"/>
+              <path d="M18 48q14-8 28 0t28 0 28 0 28 0" fill="none" stroke="rgba(57,208,255,0.22)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M118 62q14-8 28 0t28 0 28 0" fill="none" stroke="rgba(57,208,255,0.18)" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
           <button class="menu-robot" type="button" data-menu-sim="drone" aria-label="Drone simulator" title="Drone simulator">
             <svg viewBox="0 0 48 48" focusable="false" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <ellipse cx="11" cy="11" rx="8" ry="4.5"/>
@@ -754,7 +763,6 @@ export class Game {
               <rect x="19" y="19" width="10" height="10" rx="3"/>
               <circle cx="24" cy="24" r="1.8" fill="currentColor" stroke="none"/>
             </svg>
-            <span>Drone</span>
           </button>
           <button class="menu-robot" type="button" data-menu-sim="dog" aria-label="Dog simulator" title="Dog simulator">
             <svg viewBox="0 0 48 48" focusable="false" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -767,7 +775,6 @@ export class Game {
               <circle cx="35" cy="18" r="1.3" fill="currentColor" stroke="none"/>
               <path d="M11 29v8h3M16 29v8h3M23 29v8h3M28 29v8h3"/>
             </svg>
-            <span>Dog</span>
           </button>
           <button class="menu-robot" type="button" data-menu-sim="boat" aria-label="Boat simulator" title="Boat simulator">
             <svg viewBox="0 0 48 48" focusable="false" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -780,7 +787,6 @@ export class Game {
               <path d="M6 30h36l-6 9H12Z"/>
               <path d="M5 44q4-3 8 0t8 0 8 0 8 0 8 0"/>
             </svg>
-            <span>Boat</span>
           </button>
         </div>
         <div class="menu-birds" aria-hidden="true">

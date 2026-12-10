@@ -666,37 +666,67 @@ input {
   }
 }
 
-/* Robot simulator buttons, mirroring the Ferris wheel: borderless line icons
-   in the bottom-right that sit in the skyline like part of the scenery —
-   muted at rest, brightening only on hover/focus. Desktop is absolute;
+/* Robot simulator buttons, mirroring the Ferris wheel: a small scene tucked
+   into the bottom-right of the skyline — the drone up in the air, the dog
+   standing on the land, the boat floating in a patch of water at the foot
+   of the scene. Borderless, label-less line icons, faint at rest like the
+   skyline itself, brightening only on hover/focus. Desktop is absolute;
    small screens are fixed bottom-right (wheel stays bottom-left). */
 .menu-robots {
   position: absolute;
   right: clamp(16px, 2.5vw, 64px);
-  bottom: 24px;
+  bottom: 0;
   z-index: 3;
-  display: flex;
-  gap: 10px;
+  width: 260px;
+  height: 244px;
+  pointer-events: none;
+}
+
+/* Decorative ground + water the dog and boat sit in. */
+.menu-scenery {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.menu-land {
+  position: absolute;
+  left: 2px;
+  bottom: 8px;
+  width: 118px;
+  height: 24px;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(
+    to top,
+    rgba(243, 183, 66, 0.26),
+    rgba(243, 183, 66, 0.08)
+  );
+}
+
+.menu-water {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 190px;
+  height: 64px;
 }
 
 .menu-robot {
   --robot-accent: #39ff88;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  width: 60px;
-  height: 60px;
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
   min-width: 52px;
   min-height: 52px;
-  padding: 6px;
+  padding: 0;
   border-radius: 12px;
   appearance: none;
   border: 0;
   background: none;
   /* Accent at low alpha, like the wheel's rgba(243,183,66,.3) line work. */
-  color: color-mix(in srgb, var(--robot-accent) 48%, transparent);
+  color: color-mix(in srgb, var(--robot-accent) 38%, transparent);
   font: inherit;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -718,32 +748,41 @@ input {
   --robot-accent: #39d0ff;
 }
 
-.menu-robot:nth-child(1) {
+/* Path through the scene: drone in the air, dog on the land, boat in the
+   water (hull overlapping the water's top edge). */
+.menu-robot[data-menu-sim='drone'] {
+  top: 4px;
+  right: 58px;
   animation-delay: 0.25s;
 }
 
-.menu-robot:nth-child(2) {
+.menu-robot[data-menu-sim='dog'] {
+  /* Feet land on the mound (button bottom + centering + leg inset ≈ land top). */
+  bottom: 8px;
+  left: 16px;
   animation-delay: 0.35s;
 }
 
-.menu-robot:nth-child(3) {
+.menu-robot[data-menu-sim='boat'] {
+  bottom: 14px;
+  right: 28px;
   animation-delay: 0.45s;
 }
 
-.menu-robot svg {
-  width: 34px;
-  height: 34px;
-  opacity: 0.65;
-  transition: opacity 0.18s ease;
+/* The drone hovers; the boat bobs on its patch of water. */
+.menu-robot[data-menu-sim='drone'] svg {
+  animation: robot-fly 4.5s ease-in-out infinite;
 }
 
-.menu-robot span {
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(246, 240, 231, 0.38);
-  transition: color 0.18s ease;
+.menu-robot[data-menu-sim='boat'] svg {
+  animation: robot-bob 4s ease-in-out infinite;
+}
+
+.menu-robot svg {
+  width: 36px;
+  height: 36px;
+  opacity: 0.6;
+  transition: opacity 0.18s ease;
 }
 
 .menu-robot:hover,
@@ -760,11 +799,6 @@ input {
   opacity: 1;
 }
 
-.menu-robot:hover span,
-.menu-robot:focus-visible span {
-  color: rgba(246, 240, 231, 0.92);
-}
-
 .menu-robot:focus-visible {
   outline: 1px solid color-mix(in srgb, var(--robot-accent) 70%, transparent);
   outline-offset: 3px;
@@ -776,6 +810,20 @@ input {
     right: 10px;
     bottom: calc(10px + env(safe-area-inset-bottom, 0px));
     z-index: 41;
+    width: 190px;
+    height: 168px;
+  }
+
+  .menu-land {
+    left: 0;
+    bottom: 6px;
+    width: 84px;
+    height: 16px;
+  }
+
+  .menu-water {
+    width: 128px;
+    height: 46px;
   }
 
   .menu-robot {
@@ -783,17 +831,48 @@ input {
     height: 52px;
     /* Slightly stronger than desktop at rest, like the wheel on small
        screens, so the icons stay findable over the card/skyline. */
-    color: color-mix(in srgb, var(--robot-accent) 62%, transparent);
+    color: color-mix(in srgb, var(--robot-accent) 55%, transparent);
+  }
+
+  .menu-robot[data-menu-sim='drone'] {
+    top: 0;
+    right: 44px;
+  }
+
+  .menu-robot[data-menu-sim='dog'] {
+    bottom: 4px;
+    left: 6px;
+  }
+
+  .menu-robot[data-menu-sim='boat'] {
+    bottom: 10px;
+    right: 14px;
   }
 
   .menu-robot svg {
     width: 30px;
     height: 30px;
-    opacity: 0.85;
+    opacity: 0.8;
   }
+}
 
-  .menu-robot span {
-    color: rgba(246, 240, 231, 0.5);
+@keyframes robot-fly {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(2deg);
+  }
+}
+
+@keyframes robot-bob {
+  0%,
+  100% {
+    transform: translateY(1px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-2px) rotate(1.5deg);
   }
 }
 
