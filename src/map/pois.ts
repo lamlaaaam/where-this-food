@@ -1,5 +1,5 @@
 import { CONFIG } from '../config'
-import { formatDistance, haversineMeters } from '../data/geo'
+import { formatDistance, haversineMeters, SINGAPORE_BOUNDS_LITERAL } from '../data/geo'
 import type { Guess, PlaceData } from '../types'
 import { playRisingTone } from '../ui/sound'
 import { SINGAPORE_RESTRICTION } from './init'
@@ -252,6 +252,7 @@ export class MapInteraction {
   private revealFrame = 0
   private bounceTimer = 0
   private enabled = false
+  private keyboardCursor: { lat: number; lng: number } | null = null
 
   constructor(map: google.maps.Map, callbacks: MapInteractionCallbacks) {
     this.map = map
@@ -283,6 +284,7 @@ export class MapInteraction {
   }
 
   resetForRound(): void {
+    this.keyboardCursor = null
     this.clearCurrentGuess()
     this.lockedMarker?.setMap(null)
     this.lockedMarker = null
@@ -672,6 +674,7 @@ export class MapInteraction {
 
   private setGuess(guess: Guess, point?: { x: number; y: number }): void {
     this.currentGuess = guess
+    this.keyboardCursor = { ...guess.location }
 
     if (!this.guessMarker) {
       this.guessMarker = createMapPin({
@@ -690,6 +693,44 @@ export class MapInteraction {
       this.bounceTimer = 0
     }, 650)
     this.callbacks.onGuessChange(guess, point)
+  }
+
+  /**
+   * Moves the guess by one keyboard step. The first move creates the pin
+   * through setGuess (bounce + onGuessChange, enabling Confirm); later moves
+   * only reposition the marker silently, so holding an arrow key down does
+   * not retrigger the pin sound or callback on every repeat.
+   */
+  moveKeyboardGuess(dx: -1 | 0 | 1, dy: -1 | 0 | 1, fine: boolean): void {
+    if (!this.enabled) return
+
+    const start = this.currentGuess?.location ?? this.keyboardCursor ?? CONFIG.singaporeCenter
+    const latRad = (start.lat * Math.PI) / 180
+    const stepPx = fine ? 6 : 24
+    const zoom = this.map.getZoom() ?? 11
+    const metersPerPixel = (156543.03392 * Math.cos(latRad)) / Math.pow(2, zoom)
+    const dLat = (-dy * stepPx * metersPerPixel) / 111320
+    const cosLat = Math.max(0.01, Math.abs(Math.cos(latRad)))
+    const dLng = (dx * stepPx * metersPerPixel) / (111320 * cosLat)
+
+    const location = {
+      lat: Math.min(
+        SINGAPORE_BOUNDS_LITERAL.north,
+        Math.max(SINGAPORE_BOUNDS_LITERAL.south, start.lat + dLat),
+      ),
+      lng: Math.min(
+        SINGAPORE_BOUNDS_LITERAL.east,
+        Math.max(SINGAPORE_BOUNDS_LITERAL.west, start.lng + dLng),
+      ),
+    }
+    this.keyboardCursor = { ...location }
+
+    if (!this.currentGuess || !this.guessMarker) {
+      this.setGuess({ location })
+    } else {
+      this.currentGuess = { location }
+      this.guessMarker.setPosition(location)
+    }
   }
 
   /** Keeps the current pin on the map as the permanent, locked-in guess. */

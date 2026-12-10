@@ -130,6 +130,8 @@ export class Game {
 
   private map: google.maps.Map | null = null
   private mapElement: HTMLElement | null = null
+  private mapKeyboardElement: HTMLElement | null = null
+  private keyboardPinAnnounced = false
   private interaction: MapInteraction | null = null
   private resetPanelTabs: (() => void) | null = null
 
@@ -306,6 +308,37 @@ export class Game {
 
   private readonly handleResize = (): void => {
     if (this.map) google.maps.event.trigger(this.map, 'resize')
+  }
+
+  private readonly handleMapKeys = (event: KeyboardEvent): void => {
+    if (!this.interaction || this.roundOver || this.loading) return
+    const fine = event.shiftKey
+    switch (event.key) {
+      case 'ArrowUp': event.preventDefault(); this.interaction.moveKeyboardGuess(0, -1, fine); break
+      case 'ArrowDown': event.preventDefault(); this.interaction.moveKeyboardGuess(0, 1, fine); break
+      case 'ArrowLeft': event.preventDefault(); this.interaction.moveKeyboardGuess(-1, 0, fine); break
+      case 'ArrowRight': event.preventDefault(); this.interaction.moveKeyboardGuess(1, 0, fine); break
+      case 'Enter':
+        if (this.interaction.getGuess()) {
+          event.preventDefault()
+          document.getElementById('confirm-guess')?.focus()
+        }
+        break
+      case '+': case '=': event.preventDefault(); this.zoomMapBy(1); break
+      case '-': case '_': event.preventDefault(); this.zoomMapBy(-1); break
+      default: return
+    }
+    if (event.key.startsWith('Arrow') && !this.keyboardPinAnnounced && this.interaction.getGuess()) {
+      this.keyboardPinAnnounced = true
+      this.announce('Pin placed. Keep using the arrow keys to adjust, then Tab to Confirm Guess.')
+    }
+  }
+
+  private zoomMapBy(delta: number): void {
+    if (!this.map) return
+    const zoom = this.map.getZoom()
+    if (typeof zoom !== 'number') return
+    this.map.setZoom(Math.min(18, Math.max(9, zoom + delta)))
   }
 
   private async loadPuzzleWithFallback(): Promise<void> {
@@ -1147,7 +1180,7 @@ export class Game {
         </div>
         <div class="panel map-panel">
           <div class="map-wrap">
-            <div class="map" id="map"></div>
+            <div class="map" id="map" tabindex="0" aria-label="Map. Use the arrow keys to move your pin, then Tab to Confirm Guess."></div>
             <div class="map-loading" id="map-loading"><span class="map-loading-dot" aria-hidden="true"></span>Finding the map…</div>
             <div class="map-prompt" id="map-prompt" aria-hidden="true">Click the map to drop your pin</div>
             <div class="combo-chip" id="combo-chip" hidden aria-live="polite">
@@ -1245,6 +1278,10 @@ export class Game {
       map.panBy(0, -1)
     }
     this.interaction.setEnabled(false)
+    if (this.mapElement && this.mapKeyboardElement !== this.mapElement) {
+      this.mapElement.addEventListener('keydown', this.handleMapKeys)
+      this.mapKeyboardElement = this.mapElement
+    }
 
     this.loadRoundPlace()
   }
@@ -1262,6 +1299,7 @@ export class Game {
     this.currentPlace = place
     this.hints = buildHints(place)
     this.loading = false
+    this.keyboardPinAnnounced = false
 
     const skip = document.getElementById('skip-round') as HTMLButtonElement | null
     if (skip) {
