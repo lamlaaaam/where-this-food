@@ -577,7 +577,6 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
     map.on('load', () => {
       if (closed || !map) return
       mapLoaded = true
-      overlay.classList.add('is-ready')
       const style = map.getStyle()
       for (const layer of style.layers ?? []) {
         if (layer.type === 'symbol') {
@@ -675,7 +674,11 @@ export function startSim(kind: SimKind, onClose?: () => void): void {
     renderer.forceContextLoss()
     if (map) map.remove()
     overlay.remove()
-    previousFocus?.focus?.()
+    const focusTarget =
+      previousFocus?.isConnected && getComputedStyle(previousFocus).visibility !== 'hidden'
+        ? previousFocus
+        : document.getElementById('start-game')
+    focusTarget?.focus?.()
     onClose?.()
   }
 

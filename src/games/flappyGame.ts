@@ -105,11 +105,11 @@ function overlayHtml(best: number): string {
     <div class="flappy-ui">
       <div class="flappy-hud">
         <div class="flappy-best"><span>Best</span><strong data-flappy-best>${best}</strong></div>
-        <div class="flappy-score" data-flappy-score data-flappy-score-text>0</div>
+        <div class="flappy-score" data-flappy-score-text>0</div>
         <button class="flappy-exit" data-flappy-exit type="button">Exit <kbd>Esc</kbd></button>
       </div>
       <div class="flappy-ready" data-flappy-ready>
-        <p class="flappy-ready-hint">Tap, click or press Space to start</p>
+        <p class="flappy-ready-hint" data-flappy-ready-hint>Tap, click or press Space to start</p>
       </div>
       <div class="flappy-screen" data-flappy-over hidden>
         <span class="flappy-eyebrow">Full anot?</span>
@@ -160,6 +160,10 @@ export function startFlappyGame(onClose?: () => void): void {
   const replayEl = overlay.querySelector<HTMLButtonElement>('[data-flappy-replay]')
   const closeEl = overlay.querySelector<HTMLButtonElement>('[data-flappy-close]')
   const exitEl = overlay.querySelector<HTMLButtonElement>('[data-flappy-exit]')
+  const readyHintEl = overlay.querySelector<HTMLElement>('[data-flappy-ready-hint]')
+  if (window.matchMedia('(pointer: coarse)').matches && readyHintEl) {
+    readyHintEl.textContent = 'Tap to start'
+  }
 
   let closed = false
   let phase: Phase = 'ready'
@@ -892,7 +896,11 @@ export function startFlappyGame(onClose?: () => void): void {
     document.body.style.overflow = previousOverflow
     document.body.classList.remove('flappy-open')
     overlay.remove()
-    previousFocus?.focus?.()
+    const focusTarget =
+      previousFocus?.isConnected && getComputedStyle(previousFocus).visibility !== 'hidden'
+        ? previousFocus
+        : document.getElementById('start-game')
+    focusTarget?.focus?.()
     onClose?.()
   }
 

@@ -51,7 +51,7 @@ import {
 import { ACHIEVEMENTS, announceAchievements, loadUnlocked } from './achievements'
 import type { SimKind } from '../drone/droneSim'
 
-const SIM_SECRETS: readonly SimKind[] = ['drone', 'dog', 'boat']
+const SIM_KINDS: readonly SimKind[] = ['drone', 'dog', 'boat']
 
 function setupError(error?: string): string {
   return error ? `<p class="setup-error">${escapeHtml(error)}</p>` : ''
@@ -186,8 +186,7 @@ export class Game {
     }, 6000)
   }
 
-  // Secret keys: "6" then "7" for the 67 egg. (The simulator secrets are
-  // only reachable from the shake-revealed start-page robot icons.)
+  // Secret keys: '6' then '7' for the 67 egg. All menu secrets (slice/flappy/robots) live behind the shake-revealed start-page icons.
   private readonly handleSecretKeys = (event: KeyboardEvent): void => {
     if (this.simOpen) return
     if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return
@@ -932,7 +931,7 @@ export class Game {
     screen.querySelectorAll<HTMLButtonElement>('[data-menu-sim]').forEach((button) => {
       button.addEventListener('click', () => {
         const kind = button.dataset.menuSim
-        if (kind && (SIM_SECRETS as readonly string[]).includes(kind)) {
+        if (kind && (SIM_KINDS as readonly string[]).includes(kind)) {
           this.openSim(kind as SimKind)
         }
       })
@@ -1136,7 +1135,25 @@ export class Game {
     // billable map load. Moving its container is enough; just trigger a resize.
     // (On a kept shell the map is already in place and stays untouched here.)
     const loadingOverlay = document.getElementById('map-loading')
-    const clearLoading = (): void => loadingOverlay?.remove()
+    let mapReady = false
+    const clearLoading = (): void => {
+      mapReady = true
+      loadingOverlay?.remove()
+    }
+    const showMapError = (): void => {
+      if (!loadingOverlay?.isConnected) return
+      if (loadingOverlay.querySelector('#map-retry')) return
+      loadingOverlay.innerHTML =
+        '<span>Map couldn\'t load — check your connection.</span><button class="btn ghost" id="map-retry" type="button">Retry</button>'
+      loadingOverlay
+        .querySelector<HTMLButtonElement>('#map-retry')
+        ?.addEventListener('click', () => {
+          window.location.reload()
+        })
+      document.getElementById('map-prompt')?.setAttribute('hidden', '')
+    }
+    const globalWindow = window as unknown as { gm_authFailure?: () => void }
+    globalWindow.gm_authFailure = showMapError
     let map = this.map
     if (map && this.mapElement) {
       // When the shell was kept, the map is already in place and this is the
@@ -1152,7 +1169,9 @@ export class Game {
       map = createMap(placeholder)
       this.map = map
       google.maps.event.addListenerOnce(map, 'tilesloaded', clearLoading)
-      window.setTimeout(clearLoading, 4000)
+      window.setTimeout(() => {
+        if (!mapReady) showMapError()
+      }, 6000)
     }
 
     if (!this.interaction) {
@@ -1422,7 +1441,7 @@ export class Game {
       if (this.skipConfirmTimer !== null) window.clearTimeout(this.skipConfirmTimer)
       this.skipConfirmTimer = window.setTimeout(() => this.resetSkipConfirm(), 4000)
       playSound('click')
-      toast('Tap Confirm skip? to skip this round for 0 points.')
+      toast('Tap Confirm skip? to skip this round for 0 points.', 4200)
       this.announce('Skip selected. Confirm to skip this round.')
       return
     }

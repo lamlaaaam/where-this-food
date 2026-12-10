@@ -706,7 +706,11 @@ export function startSliceGame(onClose?: () => void): void {
     document.body.style.overflow = previousOverflow
     document.body.classList.remove('slice-open')
     overlay.remove()
-    previousFocus?.focus?.()
+    const focusTarget =
+      previousFocus?.isConnected && getComputedStyle(previousFocus).visibility !== 'hidden'
+        ? previousFocus
+        : document.getElementById('start-game')
+    focusTarget?.focus?.()
     onClose?.()
   }
 

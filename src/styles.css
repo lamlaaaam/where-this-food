@@ -328,10 +328,6 @@ input {
   letter-spacing: -0.02em;
 }
 
-.hud-item.accent .hud-value {
-  color: var(--gold);
-}
-
 /* Round and Total are the two numbers players track mid-game, so give them
    their own warm, raised treatment instead of blending into the other chips. */
 .hud-item-round,
@@ -987,6 +983,11 @@ input {
     animation: none;
   }
 
+  .menu-haze {
+    filter: none;
+    animation: none;
+  }
+
   .menu-clouds .cloud:nth-child(n + 3) {
     display: none;
   }
@@ -1013,17 +1014,6 @@ input {
   }
   50% {
     transform: translateY(-2px) rotate(1.5deg);
-  }
-}
-
-@keyframes wheel-appear {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }
 
@@ -1590,11 +1580,6 @@ input {
 }
 .review-more:hover { color: #ff9a52; }
 
-.review-text.muted {
-  color: var(--muted);
-  font-style: italic;
-}
-
 .hints {
   display: grid;
   align-content: start;
@@ -1949,7 +1934,10 @@ input {
   z-index: 60;
   display: grid;
   place-items: center;
-  padding: 20px;
+  padding-top: calc(20px + env(safe-area-inset-top, 0px));
+  padding-right: calc(20px + env(safe-area-inset-right, 0px));
+  padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  padding-left: calc(20px + env(safe-area-inset-left, 0px));
   background: rgba(4, 7, 10, 0.7);
   backdrop-filter: blur(8px);
   animation: fade 0.2s ease both;
@@ -2695,7 +2683,7 @@ input {
 
 .toast {
   position: fixed;
-  bottom: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
   left: 50%;
   z-index: 80;
   max-width: min(90vw, 440px);
@@ -3304,10 +3292,6 @@ input {
     display: none;
   }
 
-  .hud-item.accent {
-    min-width: 104px;
-  }
-
   .hint-photo img {
     height: auto;
     max-height: 50dvh;
@@ -3476,8 +3460,7 @@ input {
     border-radius: 10px;
   }
 
-  .hud-item,
-  .hud-item.accent {
+  .hud-item {
     min-width: 0;
     padding: 4px 7px;
     border-radius: 9px;
@@ -3548,10 +3531,25 @@ input {
 
   .round-row {
     grid-template-columns: 30px minmax(0, 1fr) auto;
+    grid-template-areas: 'num name score' 'num meta score';
+    row-gap: 2px;
+  }
+
+  .round-num {
+    grid-area: num;
+  }
+
+  .round-name {
+    grid-area: name;
   }
 
   .round-meta {
-    display: none;
+    grid-area: meta;
+    font-size: 11px;
+  }
+
+  .round-score {
+    grid-area: score;
   }
 
   .modal {
@@ -3730,8 +3728,7 @@ input {
     flex: 0 0 auto;
   }
 
-  .hud-item,
-  .hud-item.accent {
+  .hud-item {
     padding: 3px 5px;
   }
 
@@ -4017,7 +4014,10 @@ input {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(14px, 2.4vw, 30px);
+  padding-top: calc(clamp(14px, 2.4vw, 30px) + env(safe-area-inset-top, 0px));
+  padding-right: calc(clamp(14px, 2.4vw, 30px) + env(safe-area-inset-right, 0px));
+  padding-bottom: calc(clamp(14px, 2.4vw, 30px) + env(safe-area-inset-bottom, 0px));
+  padding-left: calc(clamp(14px, 2.4vw, 30px) + env(safe-area-inset-left, 0px));
   pointer-events: none;
   color: #eaf2fb;
 }
@@ -4096,6 +4096,7 @@ input {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-height: 44px;
   padding: 9px 14px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 999px;
@@ -4380,7 +4381,9 @@ input {
   }
 
   .drone-controls,
-  .drone-exit kbd {
+  .drone-exit kbd,
+  .slice-exit kbd,
+  .flappy-exit kbd {
     display: none;
   }
 
@@ -4621,6 +4624,7 @@ body.slice-open .score-float {
 
 .slice-exit {
   margin-left: auto;
+  min-height: 44px;
   padding: 10px 14px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 999px;
@@ -4690,16 +4694,6 @@ body.slice-open .score-float {
   color: rgba(247, 234, 212, 0.78);
   font-size: clamp(13px, 1.7vw, 16px);
   line-height: 1.5;
-}
-
-.slice-warn {
-  color: var(--gold);
-}
-
-.slice-tip {
-  margin: 0;
-  color: rgba(247, 234, 212, 0.5);
-  font-size: 12px;
 }
 
 @media (pointer: coarse) {
@@ -4774,8 +4768,7 @@ body.slice-open .score-float {
     font-size: clamp(28px, 7vh, 52px);
   }
 
-  .slice-copy,
-  .slice-tip {
+  .slice-copy {
     font-size: 12px;
   }
 
@@ -4898,6 +4891,7 @@ body.flappy-open .score-float {
 
 .flappy-exit {
   margin-left: auto;
+  min-height: 44px;
   padding: 10px 14px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 999px;

@@ -166,7 +166,7 @@ const CBD = { lat: 1.2839, lng: 103.8514 }
 
 /**
  * How far the place sits from the CBD, to the nearest kilometre. A ring is much
- * looser than a street or MRT station, so it stays cheap and never gives away
+ * looser than a street or MRT station, so it is mid-priced and never gives away
  * the exact answer.
  */
 function cbdHint(location: { lat: number; lng: number }): { content: string } {

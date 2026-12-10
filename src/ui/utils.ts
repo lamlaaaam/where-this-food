@@ -14,11 +14,13 @@ export function starString(rating: number): string {
 
 let toastTimer: number | undefined
 
-export function toast(message: string): void {
+export function toast(message: string, durationMs = 2600): void {
   let element = document.querySelector<HTMLDivElement>('.toast')
   if (!element) {
     element = document.createElement('div')
     element.className = 'toast'
+    element.setAttribute('role', 'status')
+    element.setAttribute('aria-live', 'polite')
     document.body.appendChild(element)
   }
 
@@ -28,5 +30,5 @@ export function toast(message: string): void {
   window.clearTimeout(toastTimer)
   toastTimer = window.setTimeout(() => {
     element?.classList.remove('visible')
-  }, 2600)
+  }, durationMs)
 }

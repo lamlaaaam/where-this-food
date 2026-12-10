@@ -142,10 +142,10 @@ function redactReviewText(text: string, place: { name: string; address?: string 
 }
 
 /**
- * Keep every review so a round can always show five clues. Leaking phrases are
- * masked instead of dropping the review; non-low-signal reviews are preferred,
- * but the rest are used to fill the set when needed. The original order from
- * the puzzle file is kept so every player sees the same reviews.
+ * Leaking phrases are masked instead of dropping the review. Non-low-signal
+ * reviews are preferred, with a fallback to the full set if fewer than five
+ * qualify; the result is sliced to at most five. The original order from the
+ * puzzle file is kept so every player sees the same reviews.
  */
 export function reviewsForDisplay(reviews: ReviewData[], place: { name: string; address?: string }): StarReview[] {
   const prepared = reviews.map((review) => ({

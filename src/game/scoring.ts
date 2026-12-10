@@ -39,8 +39,8 @@ export function computeRoundBreakdown(
 ): RoundBreakdown | null {
   if (!best) return null
 
-  // Hints are paid for out of the round score. A bad pin cannot go below zero,
-  // so revealing everything is never worse than revealing nothing.
+  // Hints are paid for out of the round score: they subtract from a positive
+  // score, but the zero floor means they can never push it below 0.
   const penalty = Math.max(0, hintPenalty)
   return {
     best,
