@@ -1,3 +1,5 @@
+> ⚠️ **Superseded brief.** This was the original planning document; the shipped game differs in several respects (no Phaser, no pin-snapping, no multiplayer). Kept for history — see IMPLEMENTATION_PLAN.md and README.md for the current design.
+
 Create a web-based game called "Where This Food" (WTF) that can be hosted on GitHub pages. I recommend using the Phaser game engine, but you are free to pick a better alternative. This game will be played as follows:
 1. Player clicks start.
 2. Game picks a food place, for now it will be bounded to Singapore. The player will try to guess this place.

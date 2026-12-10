@@ -8,19 +8,24 @@ Developed with my best friend - DeepSeek V4.1 Flash, $0 spent :)
 - **One puzzle per day** — everyone gets the same puzzle, resets at 12:00 AM SGT.
 - **5 rounds** — 100 points each, 500 total.
 - **Make your guess** — Drop a pin to make your guess.
-- **6 hints available** — 3 photos, cuisine, nearby MRT, and a name hint. Each clue costs points; stronger clues cost more.
+- **10 hints available** — 3 photos, cuisine, popularity, dish, CBD distance, masked name, street, and MRT. Each clue costs points (see `HINT_COSTS` in `src/config.ts`); stronger clues cost more.
 - **Skip round** — Give up? You can skip the round entirely, getting no points.
-- **Achievements** - Twenty badges to collect!
+- **Combo** — Score 70+ in back-to-back rounds to build a combo.
+- **Stats & streaks** — Track your played days, current/max streaks, average and best scores, and score distribution from the Stats view.
+- **Share results** — Share your final score after a completed game.
+- **Achievements** - Achievements to collect!
 
 ## Scoring
 
 ```
 distanceScore = 100 × exp(-distance / 2350)   // ~98 at 50 m, 65 at 1 km, 12 at 5 km
-hintPenalty   = sum of revealed hint costs    // photo 4, cuisine 3, name 14, MRT 20
+hintPenalty   = sum of revealed hint costs    // see HINT_COSTS in src/config.ts
 roundScore    = max(0, distanceScore - hintPenalty)
 ```
 
 ## Local development
+
+Requires Node 20.19+ or 22.12+ (CI uses Node 24).
 
 ```bash
 npm install
@@ -29,6 +34,10 @@ cp .env.example .env
 # optionally fill in GOOGLE_MAPS_API_KEY (generator key)
 npm run dev
 ```
+
+There are two keys: the browser key lives in `.env` as `VITE_GOOGLE_MAPS_API_KEY` and should be restricted by HTTP referrer (see the table below). The generator key in `.env.example` (`GOOGLE_MAPS_API_KEY`) may be less restricted; in GitHub Actions it is provided by the `PLACES_API_KEY` secret, mapped to `GOOGLE_MAPS_API_KEY`.
+
+`npm run puzzle` needs a local Chrome/Edge installation and `GOOGLE_MAPS_API_KEY` set locally to generate puzzles.
 
 ## Google Cloud setup (two keys)
 
@@ -42,7 +51,7 @@ npm run dev
 1. Push to GitHub.
 2. Add secrets `VITE_GOOGLE_MAPS_API_KEY` and `PLACES_API_KEY` in Settings → Secrets → Actions.
 3. Settings → Pages → Source: **GitHub Actions**.
-4. Push to `main`; the deploy workflow builds and publishes `dist/`.
+4. Push to `main`; the deploy workflow builds and publishes `dist/`. It also rebuilds automatically after each daily-puzzle workflow run (bot commits made with `GITHUB_TOKEN` don't trigger push workflows, so `deploy.yml` uses `workflow_run`).
 
 ## Stack
 
@@ -53,27 +62,43 @@ npm run dev
 
 ```
 src/
-  config.ts              constants & hint order
+  config.ts              constants, hint order & costs
+  types.ts               shared types (including DailyPuzzle)
   main.ts                entry point
+  vite-env.d.ts          Vite client types
   game/
-    game.ts              screen flow, rounds, hints, HUD
+    game.ts              screen flow, rounds, hints, HUD, summary & journey map
     achievements.ts      badge definitions, unlocks & toasts
     scoring.ts           distance/hint penalty formula
     hints.ts             hint content from place data
     stats.ts             streak, score history & distribution
+    share.ts             share-results text & sharing
     date.ts              SGT date & puzzle number
   map/
     init.ts              map creation
-    pois.ts              click-to-guess, answer reveal, journey trail
+    pois.ts              map pin interaction & answer reveal
     style.ts             dark map style
   places/
     service.ts           Maps JS loader
-    reviews.ts           review redaction & random pick
+    reviews.ts           review redaction & low-signal filtering (puzzle-file order, five shown)
   data/
     mrt.ts               MRT station coords
     geo.ts               haversine + Singapore bounds
+  drone/
+    droneSim.ts          simulator entry point
+    drone.ts             drone simulator
+    dog.ts               dog simulator
+    boat.ts              boat simulator
+    flight.ts            flight physics/movement
+    surface.ts           surface-vehicle movement
+    collision.ts         collision detection
+  games/
+    sliceGame.ts         slice mini-game
+    flappyGame.ts        flappy mini-game
   ui/
     effects.ts           confetti, fireworks, ripples, haptics
+    shake.ts             shake / mouse-shake detectors
+    sixtySeven.ts        67 easter-egg effect
     sound.ts             WebAudio sound engine, volume control
     music.ts             generative lo-fi background loop
     utils.ts             escape/toast helpers
@@ -82,6 +107,7 @@ scripts/
   generateDailyPuzzle.mjs  three-day puzzle window + photo downloader
 public/
   puzzles/               generated puzzles, named YYYY-MM-DD.json
+  daily-puzzle-default.json  committed fallback puzzle
   photos/                downloaded place photos
 .github/workflows/
   daily-puzzle.yml        scheduled generator
