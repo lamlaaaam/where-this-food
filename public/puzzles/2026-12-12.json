@@ -1,0 +1,287 @@
+{
+  "source": "daily",
+  "date": "2026-12-12",
+  "seed": "2026-12-12",
+  "places": [
+    {
+      "placeId": "ChIJez_8Izgb2jERQjpDpYvvvIA",
+      "name": "SI FU Eating house",
+      "address": "Singapore 609386",
+      "location": {
+        "lat": 1.3016795,
+        "lng": 103.7486859
+      },
+      "rating": 3.3,
+      "userRatingsTotal": 22,
+      "countryCode": "SG",
+      "types": [
+        "cafe",
+        "point_of_interest",
+        "food",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-12-01-01.jpg",
+        "photos/2026-12-12-01-02.jpg",
+        "photos/2026-12-12-01-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Honest Review",
+          "rating": 5,
+          "text": "Chinese Economy Rice, Malay Mix Rice and Indian food stall available. Drink stalls are great. Everyone is very friendly.",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "Roy Teo",
+          "rating": 5,
+          "text": "It’s the best canteen around Pandan Ave. Serves Chinese economic rice, nasi padang and local traditional coffee and tea! Value for money for those around Pandan!",
+          "relativeTime": "a year ago"
+        },
+        {
+          "author": "John Robert",
+          "rating": 1,
+          "text": "Not a good experience. Safe distancing measures not followed. Food was pricey given the location and tastes bland. This will definitely be the last time dining there.",
+          "relativeTime": "6 years ago"
+        },
+        {
+          "author": "tan c b",
+          "rating": 1,
+          "text": "Superb rude aunty at coffee stall.\nWarm and humid area.\nNothing much to eat",
+          "relativeTime": "a year ago"
+        },
+        {
+          "author": "Azman Baharuddin",
+          "rating": 1,
+          "text": "The worst service you can ever get from a drink stall, attitude and behaviour very inappropriate... no wonder none of my colleagues ever want to come here... Now I know",
+          "relativeTime": "3 years ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJ0a0WgFUZ2jERBsdGqBaO_Ds",
+      "name": "Trapizza",
+      "address": "10 Siloso Bch Walk, Singapore 098995",
+      "location": {
+        "lat": 1.2562223,
+        "lng": 103.8120976
+      },
+      "rating": 4.3,
+      "userRatingsTotal": 3229,
+      "countryCode": "SG",
+      "types": [
+        "italian_restaurant",
+        "pizza_restaurant",
+        "european_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-12-02-01.jpg",
+        "photos/2026-12-12-02-02.jpg",
+        "photos/2026-12-12-02-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Wilson kang",
+          "rating": 1,
+          "text": "Shangri la gives 20% voucher to lure tourist and guest to this restaurant.   This is sentosa, so expect not value for money food.  Had fried octopus aka dried breadcrumb rubber.  Totally tasteless, no salt and no spice.\nNext was pizza crudo bufala, a few miserable slice of parma ham, the smallest slice of mozzarella.  Credit for the really crispy crust.\nLast was a beef ragu pappardelle.  Beef was really soft and flavourful.  This was good.\nI personally dont understand why an expensive restaurant like this, cannot provide free ice water.  $3 for a jug of mineral water.\nI wont back to this tourist trap.",
+          "relativeTime": "a week ago"
+        },
+        {
+          "author": "Jenn Chong",
+          "rating": 4,
+          "text": "Presentation of the food looks promising but disappointed with the taste of the food. Batter of Calamari too hard and salty. Pasta is cold and chewy. Risotto cold and undercooked\nThe clams and mussels are too tiny! 😂\nI do understand it's busy but the waiting time for the food was short\n. But only 1 food server\nAnd we have observed the team is working very hard.\nTeam is good. We know there are hard work. Culinary team tries to cope. I just wish the food quality was better to make the trip worth",
+          "relativeTime": "3 months ago"
+        },
+        {
+          "author": "Nick Tsironis",
+          "rating": 4,
+          "text": "Special thanks to Lalit for his wonderful service. Very friendly & attentive & making sure we were well looked after. We’ve had several lovely meals there & enjoyed watching the sunset over the beach tonight.",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "Jerald Kng",
+          "rating": 5,
+          "text": "Decent place to grab a cool drink and food, sat outside which was quite warm in the day but there are fans around. Overall food was alright, tiramisu was great",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "Diamondo Sutjipto",
+          "rating": 5,
+          "text": "We recently celebrated a colleague’s birthday at Trapizza, and it was a wonderful experience. The pizzas were excellent as always — Trapizza never fails to deliver on quality. The staff went above and beyond, especially Mr. Eidi, who kindly provided extra plates, a lighter for the candles, and even complimentary ice cream. These thoughtful touches made a big impact on our celebration. Thank you, Trapizza, for the great ambience and delicious food. We’ll definitely be back in the future!.",
+          "relativeTime": "6 months ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJL4W0RgsZ2jERV8L71EKEzOc",
+      "name": "Beng Who Cooks",
+      "address": "ITE College W Rd, #03-05 Stall 10 Blk 1, Singapore 688236",
+      "location": {
+        "lat": 1.3748542,
+        "lng": 103.7521647
+      },
+      "rating": 4.5,
+      "userRatingsTotal": 169,
+      "countryCode": "SG",
+      "types": [
+        "family_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-12-03-01.jpg",
+        "photos/2026-12-12-03-02.jpg",
+        "photos/2026-12-12-03-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Adrielle Loh",
+          "rating": 5,
+          "text": "I love the food so much! Value for money and a relatively healthy lunch option. Especially love the broccoli - fried to perfection and generous serving!",
+          "relativeTime": "6 months ago"
+        },
+        {
+          "author": "Joshua Mei",
+          "rating": 5,
+          "text": "Great food at reasonable prices in an unassuming environment. Every dish was delicious. The pork belly was tender and infused with the sauce and best paired with a bowl of rice. Seabass was also fresh. The cheesecake is also pretty amazing and light and definitely worth a try.",
+          "relativeTime": "5 years ago"
+        },
+        {
+          "author": "Tobias Teo",
+          "rating": 5,
+          "text": "The industrial concept of the restaurant had a chic vibe to it. Service was prompt and the food and drinks were quick to arrive.\n\nSea salt broccoli was unique; can still taste the sweetness in th stem though deep fried.\n\nThe crab ball portion was generous and filled with crab meat that had a nice robust flavor and still moist.\n\nThe Miso-Marinated Sea Bass was most impressive; that’s what we felt. The crisp skin and tender flesh of the fish had no fishy smell and the balance of the dish was great!\n\nChilli Crab pasta was a bit too spicy for us but we forewarned by the chef upfront so it’s all cool cos we still went ahead. The sauce was delicious and infused well with the al dente pasta.\n\nPlease come support their humble establishment. It is definitely worth your trip:)",
+          "relativeTime": "4 years ago"
+        },
+        {
+          "author": "Abhishek Yadav",
+          "rating": 3,
+          "text": "The place is cosy and nicely done up with a lot of interesting IPA's to choose from. If feeling too confused just gotta ask the friendly staff for some good recommendations. The food was not bad but nothing amazing,  but the aburi salmon was a letdown for me as the quality of salmon wasn't at its best and I've surely had better. Interesting  food names and the \"ah beng\" kinda vibe which makes it a chill place for catching up with friends and colleagues, not my idea of a date night though !!",
+          "relativeTime": "5 years ago"
+        },
+        {
+          "author": "Samuel Swee",
+          "rating": 5,
+          "text": "I loved the service here. The waiter first checked if it was our first time here, and gave us time to look at the menu first. There's a drinks menu of teas, and for alcohol, I guess you can pretty much just walk right up to the fridge. Having seen the reviews here, I had to get the OG Broccoli ($7). Deep fried tender broccoli which tasted pretty good at first. However, the charred bits were rather bitter, and so we requested for mayonnaise to go with it. The sweetness of the mayo complemented the broccoli pretty well. I also got the Crab Tobiko Pasta ($20), which I loved for the mouthfeel and texture that the dish brings. You get generous chunks of blue swimmer crab meat, and also black flying fish roe. Overall flavour profile is good.",
+          "relativeTime": "4 years ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJLzHQTCIa2jERRhv3A27t5fE",
+      "name": "Atout",
+      "address": "40C Harding Rd, Singapore 249548",
+      "location": {
+        "lat": 1.3059467,
+        "lng": 103.8136393
+      },
+      "rating": 4.5,
+      "userRatingsTotal": 1203,
+      "countryCode": "SG",
+      "types": [
+        "european_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-12-04-01.jpg",
+        "photos/2026-12-12-04-02.jpg",
+        "photos/2026-12-12-04-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Mark Lim",
+          "rating": 5,
+          "text": "🦪 Atout @ Dempsey Road — French Dining with a Great Seafood Spread\n\nFinally made our way to Atout at Dempsey Road, and it turned out to be a really enjoyable French dining experience! 🇫🇷🍷\n\nWe started with fresh oysters — plump, briny and beautifully chilled on ice. 🦪 Definitely one of the highlights of the meal.\n\nThen came the Burrata with cherry tomatoes, simple but fresh and creamy, followed by some lovely crusty sourdough bread.\n\nFor the mains and sides, we had:\n🥩 Steak — nicely cooked, tender and full of flavour\n🐚 Moules — mussels in a delicious broth, perfect with the bread\n🍄 Mushrooms — earthy and savoury\n🌿 Roasted/seasonal vegetables with nuts and herbs\n🍟 French fries — crispy and addictive\n🍮 Crème brûlée — a lovely sweet finish with that satisfying caramelised crust\n\nAnd of course, the 2020 Bourgogne Les Deux Terres by Thibault Liger-Belair was a great companion to the food. 🍷\n\nOverall, Atout is a nice spot for a relaxed French meal in the Dempsey area — good food, good wine and a setting that makes you want to slow down and enjoy the evening.\n\nOysters + wine + steak + crème brûlée = not a bad way to spend the evening! 😋🦪🍷🥩\n\n⭐⭐⭐⭐⭐",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "Betrice Yambrach",
+          "rating": 5,
+          "text": "The food and wine at Atout are impeccable. I came for their weekday lunch set and was blown away. It was so good I had to stop myself from licking the plate clean. I’m already looking forward to my next visit.",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Drew Huang",
+          "rating": 5,
+          "text": "A friend invited us to eat together here. Oh my ghosh the food was so amazing. It’s amazing we can find such amazing food here in SG!",
+          "relativeTime": "3 weeks ago"
+        },
+        {
+          "author": "Jes Jassi",
+          "rating": 5,
+          "text": "I went for an early dinner and didn't have to wait for a seat, which was awesome! 🤩 The food was fresh and absolutely delicious, and the dessert was lovely too. 🍰 The team provided great service! 😊",
+          "relativeTime": "3 months ago"
+        },
+        {
+          "author": "jeremy cho",
+          "rating": 4,
+          "text": "Pretty good black pepper steak that was the highlight of the meal. The mutton was melt in the mouth texture and nicely spiced Moroccan style with raisins in the sauce. The lobster bisque was bad and watery. Totally spoilt the meal as their truffle pasta was really good. Good selection of wine.",
+          "relativeTime": "7 months ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJy5GjB8IZ2jERQGQgAQRyMRc",
+      "name": "Bismillah Biryani @ GBTB",
+      "address": "18 Marina Gardens Dr, #01-03 Jurassic Nest FoodHall (Michelin Rated Food), Singapore 018953",
+      "location": {
+        "lat": 1.2810484,
+        "lng": 103.8643049
+      },
+      "rating": 4.4,
+      "userRatingsTotal": 897,
+      "countryCode": "SG",
+      "types": [
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-12-05-01.jpg",
+        "photos/2026-12-12-05-02.jpg",
+        "photos/2026-12-12-05-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Richard Messark",
+          "rating": 2,
+          "text": "Had the chicken korma which unexpectedly (could be a regional thing) was very spicy. I asked if they had any yoghurt but was told they couldn't help me. Also the free \"naan\" (picture included) was the least naan like thing I've ever tried. Had better food and service from my local hawker for 1/3rd the price.",
+          "relativeTime": "a week ago"
+        },
+        {
+          "author": "BN _TBN",
+          "rating": 1,
+          "text": "The staff was friendly but I don't think this is michelin bib worthy at all....\n\nThe lamb shank was $30 but it was so flavourless, the rice also very dry and flavourless. Yogurt was already seperating and drink option isn't much.. The Butter chicken also lacking alot",
+          "relativeTime": "4 months ago"
+        },
+        {
+          "author": "Sridevi Gogini",
+          "rating": 5,
+          "text": "Food is very good\nMichelins awarded\nLittle expensive but worth the price as the food is very good n tasty n mainly that location having the best Indian food is really appreciated\nStaff also very good\nMust try this food\nDon’t worry here you get both vegetarian n non. Vegetarian food n also have snacks\nSo if you visit gardens by the bay always you have Indian food available just walk towards the gardens by the bat just near to Ocbc skyway",
+          "relativeTime": "4 months ago"
+        },
+        {
+          "author": "Nicholas Kandilis",
+          "rating": 1,
+          "text": "Woeful portion of mutton briyani, 2 measly pieces of briyani and a very generous piece of bone thrown in.",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Andy Soetikno",
+          "rating": 2,
+          "text": "Usually the meat is soft and tender but today its chewy and rubbery. So the quality is inconsistent. Too bad. Used to always eat here every time we are at Gardens by the bay",
+          "relativeTime": "2 months ago"
+        }
+      ]
+    }
+  ]
+}
