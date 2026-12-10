@@ -7,7 +7,9 @@
  *
  * A single HARD shake (much stronger impulse) is detected independently and
  * reported via `onStrongShake`, used to briefly reveal the start-page icons.
- * The triple-shake 67 egg above keeps working exactly as before.
+ * The triple-shake 67 egg above keeps working exactly as before. The strong
+ * detector is per-axis (see below) so it fires for sideways shakes too, not
+ * just up-and-down ones.
  */
 export function startShakeDetector(
   onShake: () => void,
@@ -21,13 +23,15 @@ export function startShakeDetector(
   const WINDOW_MS = 2500
   const CYCLE_GAP_MS = 180
 
-  // Independent strong-shake detection: one hard up-and-down swing. The up
-  // impulse must exceed STRONG_UP; at the peak of a hard swing the phone is
-  // near free-fall, so magnitude collapses toward 0 (vertical → -9.81) —
-  // the down-crossing threshold must stay above that floor.
-  const STRONG_UP = 11
-  const STRONG_DROP = -8
-  const STRONG_WINDOW_MS = 700
+  // Independent strong-shake detection: one hard swing in ANY direction.
+  // Uses the per-axis peak-to-peak range over a short window rather than
+  // total magnitude: a sideways impulse is perpendicular to gravity, so it
+  // barely moves |a| and a magnitude threshold misses it, while the shaken
+  // axis itself swings widely. Rotation alone can only swing an axis by
+  // 2g ≈ 19.6 (gravity flipping sign on that axis), so the range threshold
+  // sits above that — only genuine shake acceleration trips it.
+  const STRONG_WINDOW_MS = 800
+  const STRONG_AXIS_RANGE = 22
   const STRONG_COOLDOWN_MS = 1500
 
   let phase: 'up' | 'down' | null = null
@@ -36,8 +40,7 @@ export function startShakeDetector(
   let lastCycleAt = 0
   let listening = false
 
-  let strongPhase: 'up' | null = null
-  let strongUpAt = 0
+  let strongPoints: Array<{ t: number; x: number; y: number; z: number }> = []
   let lastStrongFireAt = Number.NEGATIVE_INFINITY
 
   const onMotion = (event: DeviceMotionEvent): void => {
@@ -48,24 +51,34 @@ export function startShakeDetector(
     const vertical = magnitude - 9.81
     const now = performance.now()
 
-    // Strong shake (independent of the triple-shake counters below): an up
-    // crossing of STRONG_UP followed by a drop below STRONG_DROP within
-    // STRONG_WINDOW_MS, outside the cooldown after the last strong fire.
-    if (strongPhase === 'up' && now - strongUpAt > STRONG_WINDOW_MS) {
-      strongPhase = null
-    }
-    if (vertical > STRONG_UP) {
-      if (strongPhase !== 'up') {
-        strongPhase = 'up'
-        strongUpAt = now
-      }
-    } else if (vertical < STRONG_DROP && strongPhase === 'up') {
-      const withinWindow = now - strongUpAt <= STRONG_WINDOW_MS
-      const outsideCooldown = now - lastStrongFireAt > STRONG_COOLDOWN_MS
-      strongPhase = null
-      if (withinWindow && outsideCooldown) {
-        lastStrongFireAt = now
-        onStrongShake?.()
+    // Strong shake (independent of the triple-shake counters below): fire
+    // when any single axis has swung STRONG_AXIS_RANGE or more within the
+    // window. Samples are only collected outside the post-fire cooldown so
+    // the next detection starts from a clean window.
+    if (now - lastStrongFireAt > STRONG_COOLDOWN_MS) {
+      strongPoints.push({ t: now, x: acc.x, y: acc.y, z: acc.z })
+      strongPoints = strongPoints.filter((point) => now - point.t <= STRONG_WINDOW_MS)
+      if (strongPoints.length >= 3) {
+        let minX = Infinity
+        let maxX = -Infinity
+        let minY = Infinity
+        let maxY = -Infinity
+        let minZ = Infinity
+        let maxZ = -Infinity
+        for (const point of strongPoints) {
+          if (point.x < minX) minX = point.x
+          if (point.x > maxX) maxX = point.x
+          if (point.y < minY) minY = point.y
+          if (point.y > maxY) maxY = point.y
+          if (point.z < minZ) minZ = point.z
+          if (point.z > maxZ) maxZ = point.z
+        }
+        const widest = Math.max(maxX - minX, maxY - minY, maxZ - minZ)
+        if (widest >= STRONG_AXIS_RANGE) {
+          lastStrongFireAt = now
+          strongPoints = []
+          onStrongShake?.()
+        }
       }
     }
 
