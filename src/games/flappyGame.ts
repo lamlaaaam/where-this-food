@@ -218,7 +218,7 @@ export function startFlappyGame(onClose?: () => void): void {
   }
 
   function syncHud(): void {
-    if (!sixtySevenFired && totalScore() >= 67) {
+    if (!sixtySevenFired && totalScore() === 67) {
       sixtySevenFired = true
       triggerSixtySeven()
     }

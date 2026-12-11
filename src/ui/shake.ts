@@ -112,33 +112,45 @@ export function startShakeDetector(
     }
   }
 
-  const listen = (): void => {
-    if (listening) return
-    listening = true
-    window.addEventListener('devicemotion', onMotion)
-  }
-
   const MotionEvent = window.DeviceMotionEvent as typeof DeviceMotionEvent & {
     requestPermission?: () => Promise<string>
   }
 
+  // iOS gates sensor events behind DeviceMotionEvent.requestPermission(),
+  // which only counts when called from a qualifying gesture handler
+  // (touchend/click). A pointerdown attempt fails WITHOUT prompting, so:
+  // request only from touchend/click, and keep retrying on later gestures
+  // until a definitive granted/denied answer — never latch on a failed
+  // attempt. (Android has no permission API and listens immediately.)
   if (typeof MotionEvent.requestPermission === 'function') {
-    let asked = false
-    const request = (): void => {
-      if (asked) return
-      asked = true
+    let decided = false
+    const onGesture = (): void => {
+      if (listening || decided) return
       MotionEvent.requestPermission!()
         .then((state) => {
-          if (state === 'granted') listen()
+          if (state === 'granted') {
+            decided = true
+            listen()
+          } else {
+            decided = true
+          }
         })
         .catch(() => {
-          // Denied or unavailable; the egg is still reachable from the keyboard.
+          // Not a qualifying gesture / transient failure: retry next gesture.
         })
     }
-    window.addEventListener('pointerdown', request, { once: true })
-    window.addEventListener('touchend', request, { once: true })
+    const listen = (): void => {
+      if (listening) return
+      listening = true
+      window.removeEventListener('touchend', onGesture)
+      window.removeEventListener('click', onGesture)
+      window.addEventListener('devicemotion', onMotion)
+    }
+    window.addEventListener('touchend', onGesture, { passive: true })
+    window.addEventListener('click', onGesture)
   } else {
-    listen()
+    window.addEventListener('devicemotion', onMotion)
+    listening = true
   }
 }
 

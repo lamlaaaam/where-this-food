@@ -222,8 +222,9 @@ export function startSliceGame(onClose?: () => void): void {
   const trail: TrailPoint[] = []
 
   function syncHud(): void {
-    // Slice scores move in 5-point steps, so hitting 67 means crossing it.
-    if (!sixtySevenFired && score >= 67) {
+    // Exact 67 only. (Slice scores move in 5-point steps, so 67 itself is
+    // unreachable here today — the check stays for symmetry with Flappy.)
+    if (!sixtySevenFired && score === 67) {
       sixtySevenFired = true
       triggerSixtySeven()
     }
