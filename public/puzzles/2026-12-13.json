@@ -1,0 +1,292 @@
+{
+  "source": "daily",
+  "date": "2026-12-13",
+  "seed": "2026-12-13",
+  "places": [
+    {
+      "placeId": "ChIJ_W4jlTUX2jERTsCj3jMn0tM",
+      "name": "Lazy Lizard Flora Vista",
+      "address": "7 Ang Mo Kio Street 66 #01-09 & #01-12, Flora Vista, Singapore 567708",
+      "location": {
+        "lat": 1.3916463000000001,
+        "lng": 103.850521
+      },
+      "rating": 4.7,
+      "userRatingsTotal": 1756,
+      "countryCode": "SG",
+      "types": [
+        "western_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-13-01-01.jpg",
+        "photos/2026-12-13-01-02.jpg",
+        "photos/2026-12-13-01-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "April Lee",
+          "rating": 5,
+          "text": "Came on a Sunday around 5pm.. not crowded yet. Food is relatively good and affordable.\nLamp is tender, apparently sou vide cooked.\nWill be back to try other dishes. There are other specialty dishes which is recommended for next visit.",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "C",
+          "rating": 3,
+          "text": "The calamari was quite fresh with no fishy taste, and had a great chewy, bouncy texture. I ordered the beef burger medium rare, but it came out more cooked than expected and slightly dry, could definitely be more rare next time. That said, the portion size for the burger and curly fries was huge. The fries weren't too salty, which was great, and they arrived piping hot and super crunchy. The beef burger itself was slightly oily but packed with flavour, and the vegetables inside helped cut through the greasiness a little.\n\nWe also tried the spam fries, which came piping hot and very crunchy too, though definitely on the salty side. The set lunch was affordable and came with a mushroom soup that was creamy and well-textured. Unfortunately, I didn't receive the dessert that was supposed to come with the lunch set.\n\nOn the service side, it was a bit of a mixed bag, the older waitress seemed annoyed when I pulled out a chair to place my bag, and visibly showed her annoyance when she moved it. On the other hand, the younger waitress was very patient, polite, and pleasant throughout.\n\nOverall, good food with generous portions, though there's room for improvement in both order accuracy and consistency in service.",
+          "relativeTime": "3 months ago"
+        },
+        {
+          "author": "Vivian Tan",
+          "rating": 4,
+          "text": "Food tasted really good but price is also really steep. Even though kids eat for free but each main is on avg $25+. Truffle mash on the mains was yummy!",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Apple Chew",
+          "rating": 5,
+          "text": "It was a pleasant meal. The food was fresh especially the oysters and the portion is generous and delicious. I personally ordered the white wine pasta which was surprisingly addictive. We had the meat platter for sharing and the sausage was really juices and delicious. The crabby pasta though was a little disappointing though when comparing with the rest of the dishes.",
+          "relativeTime": "6 months ago"
+        },
+        {
+          "author": "C.L.",
+          "rating": 5,
+          "text": "Excellent western dishes executed so well! Service is prompt too!\n\nFork tender duck confit, pairing of flavours was amazing and what unexpectedly mindblowing is the green peas (with this wokhey taste).\n\nThe rack of pork is fantastic too, meat is so tender and mashed potato is creamy!\n\nNot forgetting our half dozen oysters - super plump, sweet and fresh!!! 💯\n\nHonestly can't decide which dish is better because they both have their merits. 10/10 will recommend to come here to treat yourself to good quality western dishes at reasonable pricing, can't wait to come back to try other dishes already!",
+          "relativeTime": "8 months ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJqfWziKYi2jERgfifQf2s2go",
+      "name": "SHAO @ Frankel | Modern Teochew Dining",
+      "address": "117 Frankel Ave, Singapore 458232",
+      "location": {
+        "lat": 1.3141819,
+        "lng": 103.9195373
+      },
+      "rating": 4.8,
+      "userRatingsTotal": 5987,
+      "countryCode": "SG",
+      "types": [
+        "seafood_restaurant",
+        "chinese_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-13-02-01.jpg",
+        "photos/2026-12-13-02-02.jpg",
+        "photos/2026-12-13-02-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Sleepy Snoopy",
+          "rating": 5,
+          "text": "A extremely value for money teochew cuisine, mostly are hits, esp all the crab dishes, 8 pax for package of 6 around $600+ but quantity serves 8-9 , service is tip top and a beautiful Chinese manager who is very accommodating and sweet. Service staff is 24/7 on standby at your call and dishes are served very promptly , highly recommend the black ink sausage and fried kuey teow apart from the marinated crab and bbq crab, the fried fish was also a hit , lastly free Shou tao for birthday girl and free fruit platter with sour plum , very awesome , to end off with the yam orh ni with bird nest is superb balanced taste, only thing is the shop house might seem abit old interior but very clean and toilet is very clean , aircon might be weak at the top floor and minimum speed of $1200 for private room.",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Jerica",
+          "rating": 5,
+          "text": "Here with my doggo and weather was perfect for outdoor seating, the ceiling fan also helped to cool us down a lot. food portion is big; definitely more than enough for 2 pax - we ordered the cold marinated crab, the squid ink appetiser, one vege and one pumpkin maw soup, we ended up having to dabao most of it, only finishing the crab. service was impeccable, they keep coming out to check on us, ensuring our plates are changed and glasses filled - we were here on a monday evening. very pleasant experience, will definitely come again",
+          "relativeTime": "a week ago"
+        },
+        {
+          "author": "Flinda Ngoh",
+          "rating": 5,
+          "text": "Had the squid ink cuttlefish, raw crabs, cockles and fish maw soup and everything was good and tasty. Service was 10/10, Jia Le was very observant and attentive to our needs as well without prompting. Had a good time dining here and will come back again!",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "Bryan Fang",
+          "rating": 5,
+          "text": "Chose here for a family dinner, made reservations. Recommended to do so as seats are limited. Counted about 46 seats on ground level, not sure if they have more on the 2nd floor.\n\nFood ordered as per pictures uploaded. Every single dish was well cooked and all tasted delicious. I especially enjoyed the pumpkin soup with fish maw.\n\nService was great, attentive and efficient. Hot water was refilled promptly for our tea pot. Thank you to the team.\n\nIf you enjoy teochew cuisine, this brand is recommended for their modern take of it. 2 other outlets at Holland V and Rangoon Road.",
+          "relativeTime": "4 months ago"
+        },
+        {
+          "author": "Tian boon Liau",
+          "rating": 5,
+          "text": "The signature 海鲜泡饭was super tasty and seafood was very fresh. The 菜脯蛋 was yummy with lots of 菜脯 and complements the 泡饭 very well. Being our first visit, the staff was extremely knowledgeable and patient in explaining to us their dishes and serving sizes.",
+          "relativeTime": "2 weeks ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJJaQjJmMV2jERzWoKMm6sWV4",
+      "name": "Well Collective",
+      "address": "Blk 418 Northshore Drive 02-11/12, 418 Northshore Dr, #2 Northshore Plaza, Singapore 820418",
+      "location": {
+        "lat": 1.4178051,
+        "lng": 103.90107429999999
+      },
+      "rating": 4,
+      "userRatingsTotal": 484,
+      "countryCode": "SG",
+      "types": [
+        "asian_fusion_restaurant",
+        "fusion_restaurant",
+        "asian_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-13-03-01.jpg",
+        "photos/2026-12-13-03-02.jpg",
+        "photos/2026-12-13-03-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Cindy Tan",
+          "rating": 5,
+          "text": "Celebrated Daughter's birthday brunch here.  Staff decorated the waffle with Happy Birthday note. Thank you for making her day!\nWe also ordered Truffle fries, Mentaiko spaghetti and braised pork rice bowl. They tasted wonderful.\nThis cafe allows customers to bring their fur pets along but will be separately seated at the patio.",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "Marcus Png",
+          "rating": 5,
+          "text": "Came on a Thursday afternoon around 2pm with my Doggy.\n\nOrdered the sando set, with the steak with onsen egg rice bowl. For a big eater like me, I’ll say I over ordered because I didnt expect to be so generous with the rice, and the sando size.\n\nFood was great. Ingredients like the bread and salmon were fresh and well balanced along with tamago egg, greens and dressing. My photo is only one half of the sando. Adult palm size for 1 half. I think 2 small eaters may share it.\n\nSteak bowl had just the right amount of dressing with a generous amount of steak. I only took photos after diving into it halfway but you will notice they really do have a good sear on the steak for medium rare, with garlic chips, and shavings of truffle.\n\nI was taken care of by Shaun; loves animals. It wasn’t crowded and there were only a few tables of students only, so we had time to chat. My doggy approves of him and he was also kind to help me with everything, like water bowl and cutleries etc.\n\nThe pet seating area was filled with fans, and the afternoon sun had passed behind so it was just alright. Place was clean and open. Quiet too; can’t hear cars, trucks or roads. Doggy is pleased.\n\nLocation had been the one thing dissuading me from coming. Even as a driver, I always assumed it was far. But surprisingly, the distance wasn’t that long; about 7 mins after exiting TPE and the drive was quick. Maybe cos the construction traffic is lesser today.\n\nCarpark was confusing. I initially entered the 415 carpark, but came back out and headed to the 419 carpark. I randomly parked at basement carpark of 419A at lift lobby near the pick locker, and found it had the pet elevator. Came up to level 2 and it was right in front of Well collective.",
+          "relativeTime": "3 months ago"
+        },
+        {
+          "author": "T. Evelyn",
+          "rating": 5,
+          "text": "We visited this cafe on a weekday afternoon with our doggy, and had such a lovely experience! We were seated at the patio area and, thankfully, had the whole space to ourselves.\n\nThere were fans to keep us cool, and the staff were incredibly thoughtful—one of the staff, didn’t manage to get his name, even helped us stop the fans from rotating so the fans could blow directly towards us to make it cooler for us. He was also very kind to our doggy, providing water and making sure to keep our own water topped up throughout without us asking for it.",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "Sherlynn Ong",
+          "rating": 5,
+          "text": "I celebrated my dog’s 8th birthday at Well Collective and had such a lovely experience! 🐾🤍\n\nThe food was genuinely good, and the event team coordinated everything so smoothly. With a table of 15 pax on a Friday from 12:30–2:30pm, everything was handled efficiently and we never felt rushed or unattended.\n\nWe especially loved the pet patio — it was comfortable and surprisingly not hot even during the day. The outdoor floor was also very clean. I was actually impressed that even after using wet tissue on my dog’s paws, there was no black dirt at all! And there was absolutely no unpleasant pet odour, which made the whole space feel fresh and comfortable.\n\nThe kids’ area was another big plus. The children were kept entertained, which allowed the adults to relax and enjoy the celebration too. Service was efficient and the whole team was attentive and well-coordinated throughout.\n\nOverall, it was such a great venue for a pet birthday celebration. Thank you Well Collective for helping make our dog’s 8th birthday so special! 🐶🎂✨ We’ll definitely be back.",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "Tan.W",
+          "rating": 2,
+          "text": "Managed to get a table for 5 on a Sunday at 5pm without any issues — the place was relaxed and had a pleasant atmosphere.\n\nThe mains menu is fairly limited, and while portions are generous, the food was average overall. The Japanese Chicken Curry Sando had an impressive chicken portion, but the meat was on the tough side.\n\nThe Balinese Salsa Chicken with rice was decent but nothing memorable.\n\nMy sister and brother-in-law ordered the aglio olio and beef don — the aglio olio was apparently the standout of the meal, while the beef in the don was tough.\n\nDo note that payment is via QR code only — no credit card payments accepted.\n\nA nice enough spot to hang out over coffee, but I’d probably skip the mains on a return visit.",
+          "relativeTime": "5 months ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJ8e1FwKwZ2jEReVCH8WB0PCQ",
+      "name": "Kontiki",
+      "address": "11 Rhu Cross, #01-02, Singapore 437440",
+      "location": {
+        "lat": 1.2949615,
+        "lng": 103.8667581
+      },
+      "rating": 4.2,
+      "userRatingsTotal": 718,
+      "countryCode": "SG",
+      "types": [
+        "american_restaurant",
+        "brunch_restaurant",
+        "bar",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-13-04-01.jpg",
+        "photos/2026-12-13-04-02.jpg",
+        "photos/2026-12-13-04-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "MH Tham",
+          "rating": 5,
+          "text": "My dog absolutely loves this place. The pet menu looks generous in the photos, but it is even more sumptuous in reality. The priceless smile on his face said it all and made the trip so worthwhile for us.\n\nIt was definitely worth the effort of travelling through peak-hour traffic to Tanjong Rhu and making our way to this tucked-away spot.",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "BeerAunty",
+          "rating": 5,
+          "text": "A really chill place to makan & relak…. Very peaceful outdoor seats (pet friendly!) and you get to enjoy the city & flyer lights in a peaceful environment (except they do have a live band on weekend-nights I think. Even in the day, outdoors gets a bit warm but still great vibes indoors!\n\nAnd importantly, good food! Love the fried chicken wings (can ask for sauce on the side & even for someone like me who loves spicy food, the MEDIUM heat is enough so that you can still taste the chicken). The beef ribs are super tender & the mash with mushrooms… yum! I love their curry chicken!! And the house red by bottle only $48++!",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "CHOLE",
+          "rating": 4,
+          "text": "Great atmosphere, songs, vibes and service! It really feels as if you stepped into an american diner with gentle acoustic of familar songs and the fusion twist in some of the foods.\n\nThe food remains consistent. It served fast, neat, beautifully plated and with just enough kick. For someone who wants to try the american way of how dishes are made, this place has the dishes served in the same style at taste.\n\nOverall a very nice place to check out, especially if you have a pet!",
+          "relativeTime": "4 months ago"
+        },
+        {
+          "author": "James Ang",
+          "rating": 4,
+          "text": "Very awesome nautical-themed place aptly by the Singapore River with lots of cool deco elevating the vibe to another level.\n\nFood was almost perfect, with their Cocaine Wings tasting like Har Cheong Gai but with its own twist, and the Onion Blossom hitting all the right spots with just the right seasoning as well, making it an even better choice than fries or any other sides. Mixed platter was well cooked, fish was fresh and flakey, nachos were still crispy with a tinge of salt which was great but it was only the Mac & Cheese that would have used the oven a little longer to get that char on the surface, maybe just a couple of minutes more? But its no death sentence, overall the food was still amazing. Hearty meal all-around.\n\nLove the extensive drinks menu and love it even more that they have Guinness Draught here. But at $17/pint it was a little too pricey even for someone like me who would run into a burning building to finish an unfinished pint to not let it go to waste.\n\nOther than the price of the drinks, everything else was very enjoyable. Cheers, Kontiki, hope to be able to come back and see some really nicely priced drinks. When you do, let me know I'm coming back to finish a keg!\n\nBottom's up!",
+          "relativeTime": "6 months ago"
+        },
+        {
+          "author": "Ed K",
+          "rating": 4,
+          "text": "An interesting restaurant that I have passed many times during my jogs, so I finally decided to visit with my family.\n\nWe arrived at about 6:00 PM and were seated indoors. Unfortunately, there was an issue with the ordering process, and our order was never entered into the system. After waiting nearly 50 minutes, and noticing that other tables who arrived later had already been served while even our jug of iced tea had not arrived, I checked again with another waitress. That was when it was confirmed that our order had been missed entirely.\n\nThat said, the service recovery was handled well. The second waitress responded promptly, prioritised our order, and waived the service charge, which we appreciated.\n\nOnce the food arrived, it came quickly and was well worth the wait. The dishes were delicious, portions were generous, and my family enjoyed the meal very much. In the end, the delay came with an unexpected upside, as we managed to catch the Marina Bay fireworks.\n\nOverall, despite the service hiccup, the quality of the food and the recovery effort left a positive impression. I would return again.\n\nFood Quality: A\nPortion Size: A\nService: B-\nReturn-to-Eat: 4/4",
+          "relativeTime": "9 months ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJ0eJGJyER2jERiyMyusvJbnM",
+      "name": "150 Green Vegetarian",
+      "address": "150 Bukit Batok Street 11, #01-224 Lava Food Court, Singapore 650150",
+      "location": {
+        "lat": 1.3488035999999999,
+        "lng": 103.7435491
+      },
+      "rating": 4.5,
+      "userRatingsTotal": 15,
+      "countryCode": "SG",
+      "types": [
+        "vegetarian_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-13-05-01.jpg",
+        "photos/2026-12-13-05-02.jpg",
+        "photos/2026-12-13-05-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Yellow Bear",
+          "rating": 4,
+          "text": "Serves cheap and good Chinese Vegetarian food with vegan options. My vegan breakfast of vermicelli with tofu + 2 veggies costs $4, a reasonable price for a nice breakfast in a coffeeshop.\n\n** accepts CDC vouchers\n** food contains no alliums, hence suitable for everyone.",
+          "relativeTime": "a year ago"
+        },
+        {
+          "author": "steven chua",
+          "rating": 2,
+          "text": "Too dry and no gravy/ curry  make this plate not enjoyable to eat. Individual items not well favoured too. Price at $4 for a plate.",
+          "relativeTime": "a year ago"
+        },
+        {
+          "author": "Simon Y",
+          "rating": 4,
+          "text": "Used to patronize them when they are at the other corner coffeeshop. Didn't realize they moved to this current location till recently despite the two coffeeshops being under the same block. Also realized that the owners has changed so not sure if they are related but the menu is still very much the same, a no frill vegetarian stall with limited options but what's lacking in variety is make up by its quality.",
+          "relativeTime": "3 years ago"
+        },
+        {
+          "author": "Ronnie Tan",
+          "rating": 4,
+          "text": "Good place for breakfast,have a cup of coffee and a plate off nice vegetarian noodle.",
+          "relativeTime": "3 years ago"
+        },
+        {
+          "author": "Alan Chan",
+          "rating": 5,
+          "text": "Quite good in terms of taste and quality. Clean too! $4 for one packet",
+          "relativeTime": "3 years ago"
+        }
+      ]
+    }
+  ]
+}
