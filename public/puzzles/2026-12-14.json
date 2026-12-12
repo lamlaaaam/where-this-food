@@ -1,0 +1,287 @@
+{
+  "source": "daily",
+  "date": "2026-12-14",
+  "seed": "2026-12-14",
+  "places": [
+    {
+      "placeId": "ChIJl-V2x58i2jERXwIoPfKp-7Q",
+      "name": "50A Marine Terrace Market",
+      "address": "50A Marine Ter, Singapore 441050",
+      "location": {
+        "lat": 1.3057714,
+        "lng": 103.9157338
+      },
+      "rating": 4,
+      "userRatingsTotal": 1379,
+      "countryCode": "SG",
+      "types": [
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-14-01-01.jpg",
+        "photos/2026-12-14-01-02.jpg",
+        "photos/2026-12-14-01-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "d wong",
+          "rating": 5,
+          "text": "A small wet/dry market. Good to for those that live in the area. The food court has a good variety of stalls. Fishball noodles fish porridge, chee cheong fun and lontong are nice. The market has the usual assortment of veggies, meats, yong tau fu stalls. Dry section also has a Malay stall that sells fres,h mix rumba for your curries. There is a small Giant supermarket just next to the market.",
+          "relativeTime": "3 weeks ago"
+        },
+        {
+          "author": "Frankie Ng",
+          "rating": 5,
+          "text": "The fish soup very is fresh and good not the normal clear soup type but the soup looks a bit milky. I’ve checked with the owner no milk is added, milky is because of the bones used to cook the soup.\nThe bbq stingray and sotong is absolutely delicious with their self cooked sambal chili. The stingray is very fresh and juicy and sotong is soft and chewy.\nThe steamed seabass with lime and garlic Thai style is very refreshing.",
+          "relativeTime": "4 months ago"
+        },
+        {
+          "author": "Doris. SG Experience Curator",
+          "rating": 5,
+          "text": "I think it’s quite good for a casual meal. Generally clean and usually can find seats.\n\nSome stores Can use cdc vouchers.\n\n@doris.is.me on Instagram IG TikTok TT Lemon8",
+          "relativeTime": "8 months ago"
+        },
+        {
+          "author": "Kim Kimora",
+          "rating": 5,
+          "text": "The atmosphere is very relaxing and windy. Nice place to dine in even during lunch time. Its not stuffy and hot. Give it a try. Opposite is the Marine Terrace MRT station. Very convenient.",
+          "relativeTime": "a year ago"
+        },
+        {
+          "author": "Anthony Leung",
+          "rating": 5,
+          "text": "There are lots of choices for food. I ordered the famous wonton mee for breakfast, which was really nice. Many people just queued up patiently and waited for their bowls.",
+          "relativeTime": "a year ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJNzPuIxsX2jERCubjluZTnUk",
+      "name": "Canopy Jurong Lake Gardens",
+      "address": "70 Yuan Ching Rd, #01-02, Singapore 619675",
+      "location": {
+        "lat": 1.3381889999999999,
+        "lng": 103.7279994
+      },
+      "rating": 4.1,
+      "userRatingsTotal": 3074,
+      "countryCode": "SG",
+      "types": [
+        "western_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-14-02-01.jpg",
+        "photos/2026-12-14-02-02.jpg",
+        "photos/2026-12-14-02-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Yeo Teck Cheong",
+          "rating": 5,
+          "text": "A hidden gem at Jurong Lake Gardens! 🌿\nAs my daughter had an activity at NTU, we wanted to find a nice, quiet and relaxing place in the west to celebrate her birthday. We decided to try The Canopy at Jurong Lake Gardens, and what a pleasant surprise it was! 🙂\nIt’s just a short walk from the car park. After crossing the Chinese Garden bridge, The Canopy is just behind the iconic Chinese gate — a little hidden, but definitely worth discovering.\nThe restaurant is very spacious, and the food was surprisingly good and the portions were generous. We noticed a few couples and families enjoying their dinner there as well.\nIt’s also pet-friendly, with plenty of outdoor tables.\nWhat really stood out was the warm and friendly service. The staff were extremely helpful and went out of their way to help us prepare the birthday cake we brought along for the celebration. Unfortunately, I didn’t get the names of the waiters, but I would really like to thank the entire team for their wonderful service and for making my daughter’s birthday celebration even more special.\nA quiet and relaxing hidden gem — definitely worth a visit if you’re around Jurong Lake Gardens! 🎂❤️",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Robert Chai",
+          "rating": 5,
+          "text": "This beautifully built and managed restaurant is nicely tucked away within the Jurong Lake Gardens. Often I had walked past it as usually when coming to the gardens for a walk, I usually won’t end up going to a restaurant to chill or for a meal.\n\nHowever, I did make an effort to drop by as I was hosting a friend around and we needed a pitstop from the blazing hot sun to have some drinks and snacks.\n\nWhat was quite surprising is their reasonably-priced beers on tap and pretty tasteful snacks that paired well with the beers. Happy hour was extensively long and spans most of the week, so it is nice to know there is such a lovely beer place around in Lakeside, something which you probably cannot find at least with views of the beautiful gardens!\n\nDefinitely a nice place for dates or just a chill out gathering and the place is quite big for large groups! Will come by again next time for beers after my walk!",
+          "relativeTime": "3 months ago"
+        },
+        {
+          "author": "Soph Shih",
+          "rating": 4,
+          "text": "It's a hot sunny day at the Canopy. Had lunch at 3pm; missed the lunch promotion that offered starting at $20++. Lunch was local grilled chicken with squid ink rice. Tangy, saucy, savoury was the taste of rice, chicken, arugula and fried egg. Delicious but I wished I had more vegetables cause I requested more in the note.\nIt was still a little warm although not many guests at the restaurant. I wished more promotion was done to attract people after all it was a big space.",
+          "relativeTime": "4 months ago"
+        },
+        {
+          "author": "Egeria Teo",
+          "rating": 4,
+          "text": "I went for a walk around Jurong Lake with my best friend, Monica, and she mentioned that Canopy was probably one of the nicest café-style restaurants in the area, so we decided to stop by afterwards.\n\nIt is quite easy to find. Once you cross the connecting bridge from Jurong Lake Gardens, you will see Canopy built into the main structure, with large floor-to-ceiling glass windows that make the whole place feel bright and open.\n\nDuring the day, the window seats may feel a little warm because of Singapore’s weather and the strong sunlight, but the indoor area is fully air-conditioned and very comfortable.\nThe restaurant itself is spacious and can accommodate quite a large crowd. The tables are also generously sized, so there is plenty of space if you are ordering several dishes. The seating does not feel cramped, which makes the whole dining experience more relaxed.\n\nSince we were only stopping for a light snack after our walk, we ordered some drinks and a portion of tater tots. The drink was similar to a lemon tea, and I liked that you could adjust the sugar level, which is helpful if you prefer a lighter or healthier option.\nThe tater tots were freshly prepared, crispy on the outside and served hot. They paired nicely with the cheese sauce that came with them. Nothing we ordered was particularly exceptional, but the freshness and quality were definitely there.\n\nThe service was warm and friendly, and because we visited at night, the place was much quieter. It was a nice spot to relax, catch up, and simply spend some time together without feeling rushed.\n\nOverall, Canopy is a lovely place mainly because of its ambience. It is spacious, comfortable and surrounded by a peaceful setting, with a good variety of food. It would be a great place for brunch, a weekend gathering, or a casual stop after a walk around Jurong Lake.",
+          "relativeTime": "4 months ago"
+        },
+        {
+          "author": "Mcw Chow",
+          "rating": 5,
+          "text": "big shoutout to Johnson and the entire team at Canopy, Jurong Garden! 🌿😊\n\nFrom the moment we arrived, everyone was so warm, welcoming, and genuinely friendly. The team made us feel comfortable throughout our visit, and their attentive service really stood out. It’s always nice to dine at a place where the staff greet you with smiles and make the whole experience enjoyable.\n\nThank you, Johnson and the team, for your excellent hospitality. We had a wonderful time and will definitely be back again. Keep up the amazing work! 👏❤️",
+          "relativeTime": "5 months ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJdzGUJvMP2jERvyYteznGcVc",
+      "name": "Jack's Place SAFRA Jurong",
+      "address": "333 Boon Lay Way, Jurong, #2A, #01 SAFRA, Singapore 649848",
+      "location": {
+        "lat": 1.3349031999999998,
+        "lng": 103.7058618
+      },
+      "rating": 3.9,
+      "userRatingsTotal": 788,
+      "countryCode": "SG",
+      "types": [
+        "steak_house",
+        "western_restaurant",
+        "family_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-14-03-01.jpg",
+        "photos/2026-12-14-03-02.jpg",
+        "photos/2026-12-14-03-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Stephen Lim",
+          "rating": 5,
+          "text": "My family and I had a wonderful dinner at Jack’s Place (Jurong SAFRA). We arrived around 4:00 PM during the off-peak hours, so the restaurant was peaceful with a lovely, quiet ambience.\n​The service was exceptional, largely thanks to Ms. Jeslin Cheak. She was remarkably friendly, efficient, and attentive throughout our meal.\n​The food was top-notch! My tenderloin was cooked to absolute perfection, and the Triple Meats dish was equally delicious. Compliments to the chef and a big thank you to Ms. Jeslin for making our family meal so pleasant. Keep up the fantastic work!",
+          "relativeTime": "3 months ago"
+        },
+        {
+          "author": "Tong Peng Tan",
+          "rating": 5,
+          "text": "It’s just Jack’s Place. Nothing fanciful, just your daily fanfare, it was a good lunch, nothing to shout about nor complain about. Don’t expect high quality food nor steaks, it your usual daily dining food. For quality steaks, please go elsewhere.",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Loki",
+          "rating": 4,
+          "text": "Jack’s Place at SAFRA Jurong remains a dependable choice for a classic steak meal. I had the Black Pepper Steak (medium) with the value set, which included soup of the day and vanilla ice cream. The steak was cooked as requested, the black pepper sauce was flavourful, and the baked potato complemented the meal well. The clear soup was comforting, and ending with ice cream made it a satisfying set\n\nThe restaurant is spacious, comfortable, and easy to dine in. At just under $50 after taxes and service charge, the meal offers reasonable value given the portion, set inclusions, and overall dining experience",
+          "relativeTime": "5 months ago"
+        },
+        {
+          "author": "Afy",
+          "rating": 5,
+          "text": "The lobster was absolutely delicious—fresh, flavourful, and definitely the highlight of the meal! Tq to the Chef for this delicious meal.Despite the restaurant being busy, the food quality remained excellent and the service was impeccable. Special thanks to Ashwin, Herman and Mohan for their warm and attentive service. A really enjoyable experience, and definitely one I’d recommend!",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "Jihui Tay",
+          "rating": 4,
+          "text": "Redeemed AIA voucher which offset the actual cost. Got the triple meat grill, added lobster bisque. Food was good. As I went there at 5pm, I was the only diner which meant zero wait time.",
+          "relativeTime": "a month ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJfTCu6j092jERivw1oA0zisw",
+      "name": "CoffeebyGraceC",
+      "address": "496E Tampines Ave 9, Singapore 521496",
+      "location": {
+        "lat": 1.361032,
+        "lng": 103.9498777
+      },
+      "rating": 5,
+      "userRatingsTotal": 17,
+      "countryCode": "SG",
+      "types": [
+        "cafe",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-14-04-01.jpg",
+        "photos/2026-12-14-04-02.jpg",
+        "photos/2026-12-14-04-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Daryl Yeo",
+          "rating": 5,
+          "text": "CoffeebyGraceC is an enjoyable experience for anyone looking to get solid beverages. Their products are a delicious and beautiful blend of simplicity done right and creative innovation. Coffee is wonderfully balanced for the those who wants the basic few Espresso, Latte and such and the others give a fresh and homemade take on flavours you never thought would go together. Many drinks to try and it feels like there will never be an end 😋",
+          "relativeTime": "2 years ago"
+        },
+        {
+          "author": "jordan chen",
+          "rating": 5,
+          "text": "Discovered Grace's coffee through The Straits Times feature, because I've been hunting for coffee places in Singapore that serve coffee the \"Melbourne Way\".\n\nI ordered the Eispanner and the Hojicha Eispanner. Just one sip and her coffee immediately transported us to Melbourne again, it's exactly the way we like our coffee - neither bitter nor acidic (and strangely it's so difficult to get this coffee taste in Singapore). Excited to tell everyone I know to try her coffee, it's so good :D\n\nWahooo we finally have a coffee gem in the east! 🥰",
+          "relativeTime": "2 years ago"
+        },
+        {
+          "author": "Vicky Liu",
+          "rating": 5,
+          "text": "I loved the Osmanthus Iced Latte! Really refreshing and delicious! The delicate floral notes from the Osmanthus syrup goes really well the fruity notes from the coffee ✨",
+          "relativeTime": "2 years ago"
+        },
+        {
+          "author": "Claudia L",
+          "rating": 5,
+          "text": "Loved the 10/10 Hojicha einspanner - not overly sweet at all but really light/nice notes of Hojicha. honestly might be my go-to drink here :)",
+          "relativeTime": "2 years ago"
+        },
+        {
+          "author": "Pingswen Lee",
+          "rating": 5,
+          "text": "If I can give 10 stars I would. Best best best. Have to drink at least twice a month. Highly recommend the Hojicha Einspinner ❤️‍🔥",
+          "relativeTime": "2 years ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJ-7rTdigX2jERmQt6GMJSK18",
+      "name": "305 Family Restaurant",
+      "address": "403 Sin Ming Ave, Singapore 570403",
+      "location": {
+        "lat": 1.3628599,
+        "lng": 103.83320789999999
+      },
+      "rating": 4.2,
+      "userRatingsTotal": 41,
+      "countryCode": "SG",
+      "types": [
+        "family_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-14-05-01.jpg",
+        "photos/2026-12-14-05-02.jpg",
+        "photos/2026-12-14-05-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Ronny Tan",
+          "rating": 4,
+          "text": "Quiet corner of Sin Ming. One of few eateries. Standalone restaurant.\n\nOld school. Even has wall TV displaying Mediacorp Channel 8 drama.\n\nEconomic beehoon / Kwat teow / fried rice n ala carte items.\n- No price menu though.\n\n+ But cheap n BIG. 1 chicken cutlet + 1 veg + carbo is $3.20\n\nThe small dollop of sambal chilli is salty, so dun take more than what's served on plate.\n\nQuiet corner of Sin Ming. One of few eateries. Standalone restaurant.\n\nOld school. Even has wall TV displaying Mediacorp Channel 8 drama.\n\nEconomic beehoon / Kwat teow / fried rice n ala carte items.\n- No price menu though.\n\n+ But cheap n BIG. 1 chicken cutlet + 1 veg + carbo is $3.20\n\nThe small dollop of sambal chilli is salty, so dun take more than what's served on plate.\n\nAlso sells Wantan Mee ($3 w 3 wantons and charsiew @@) and Fishball Noodles.",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "Andrew Chew",
+          "rating": 3,
+          "text": "Good spot to fill up cheaply. Food was mediocre. Prices reasonable. Portions are decent. If you are not a fussy eater, then this spot is ideal.",
+          "relativeTime": "9 months ago"
+        },
+        {
+          "author": "Jodeci Fine",
+          "rating": 5,
+          "text": "In this quiet neighbourhood of Bright Hill sits a #hiddengem family restaurant. Very popular with residents here as it is the only eatery serving the estate.\n\nThey sell a great variety like economy bee hoon, fried rice, cai png, wanton mee, fishball noodles etc. at great prices.\n\nAll dishes are cooked by an elderly aunty. Definitely has that home-cooked feel. While uncle and a helper serves the customers. Friendly owners.\n\nTheir fried bee hoon is a bestseller. Warm serving, fried till soft and not oily. One of the best we’ve had.\n\nBee hoon with 2 dishes range from $2 to $2.80. Fried rice with 2 dishes $3.50.",
+          "relativeTime": "4 years ago"
+        },
+        {
+          "author": "XE T",
+          "rating": 4,
+          "text": "We had rice/noodles with ice tea for around $7 plus! The food portion were generous and it tasted very homely as well. The uncle serving was also very friendly and warned us to protect our food from the birds.",
+          "relativeTime": "4 years ago"
+        },
+        {
+          "author": "Žan Žnidar",
+          "rating": 5,
+          "text": "The food they serve is incredibly tasty! Generous portions – they will adapt the portion size to your needs/preferences :) Perfect after finishing the TreeTop Walk in the nearby nature park.",
+          "relativeTime": "a year ago"
+        }
+      ]
+    }
+  ]
+}
