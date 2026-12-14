@@ -1,0 +1,295 @@
+{
+  "source": "daily",
+  "date": "2026-12-16",
+  "seed": "2026-12-16",
+  "places": [
+    {
+      "placeId": "ChIJXTuYiXAY2jERliMQamLwYbw",
+      "name": "The Sixth Thai Noodle House @ Sixth Ave",
+      "address": "10E Sixth Ave, #01-01, Singapore 276474",
+      "location": {
+        "lat": 1.3311085,
+        "lng": 103.7949266
+      },
+      "rating": 4.2,
+      "userRatingsTotal": 714,
+      "countryCode": "SG",
+      "types": [
+        "noodle_shop",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-16-01-01.jpg",
+        "photos/2026-12-16-01-02.jpg",
+        "photos/2026-12-16-01-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "J T (Jez)",
+          "rating": 4,
+          "text": "Must say this is a spot for authentic Thai comfort food. Affordable also from just $7.50 NETT with no GST and no service charge.\n\nOne thing I really enjoyed was their signature homemade prawn paste, which adds an extra depth of flavour to the noodles. You can also customise your bowl by choosing your preferred noodle, including bee hoon, kway teow, mama noodles, mee pok, mee kia and more.\n\n🍜 Tom Yum Mama Noodles Soup ($7.50) 🥣 Fish Maw Bee Hoon Soup ($9) 🍛 Curry Runny Omelette Grilled Chicken Rice ($7.50) 🥗 Thai Tofu Salad ($5) 🥟 Fried Dumplings ($6) 🥤 Thai Red Milk Tea ($3.90) 🍋 Iced Lemongrass ($3.90) 🍯 Honey Lemon ($3.90)",
+          "relativeTime": "5 months ago"
+        },
+        {
+          "author": "Randomstuffsg",
+          "rating": 5,
+          "text": "Very affordable Thai food where the entire menu is under $10 nett, with prices starting from $7.50. No GST and no service charge, and they also accept CDC vouchers, which makes it very value for money.\n\nThe Bak Mee stood out with springy noodles and a mix of toppings like fishcake, ngoh hiang, fried dumplings and minced meat, paired with their signature homemade prawn paste for extra savoury flavour. The Fish Maw Bee Hoon Soup was light but umami-rich with fried fish, while the Omelette Basil Minced Meat Rice was simple, hearty and satisfying.\n\nGood for a quick, wallet-friendly lunch,.",
+          "relativeTime": "6 months ago"
+        },
+        {
+          "author": "Victoria Ho",
+          "rating": 5,
+          "text": "This place is Sixth Avenue’s Best Kept Secret: Real Thai Flavors & NETT Prices !!! I can’t resist!\n\nIn an era of creeping surcharges, @6noodleshouse The SIXTH Thai Noodles House is a refreshing anomaly. Tucked away at 10E Sixth Avenue, this hidden gem strips away the pretension of modern dining, offering a masterclass in Thai & Thai-Teochew flavors where the only thing richer than the broth is the value.\n\nEverything here is strictly NETT—no GST, no service charge & zero hidden fees. It is honest, fast-paced & incredibly efficient, even accepting CDC vouchers to further sweeten the deal. With a private carpark on-site, it is a seamless lunch destination for those who appreciate precision & punchy flavors.\n\nWhat we savoured:\n• Tom Yum Kway Teow Soup $7.50 (Top pick!)\n• Curry Runny Omelette Grilled Chicken Rice $7.50\n• Fish Maw Bee Hoon Soup $9\n• Thai Fish Cake $4 & Thai Tofu Salad $4\n• Signature Homemade Prawn Paste Soup $5 (Top pick!)\n• Iced Green Thai Milk Tea & Iced Kopi C (so good!)\n\nThis is a must visit and I will be back again soon!\n\nService is very friendly!",
+          "relativeTime": "7 months ago"
+        },
+        {
+          "author": "Hny Dudhatra",
+          "rating": 5,
+          "text": "Visited Atmosphere Bistro and the food is genuinely impressive.\n\nI’ve tried multiple cuisines here, and my top favorite is the 🤩potato wedges in basil pesto sauce 🤩 — a must-try.\n\nService is fast and efficient, which is a big plus. However, the staff doesn’t seem professionally trained and lacks basic hospitality sense, which slightly affects the overall experience.\n\nThat said, the food quality easily deserves 5 stars. With better staff training, this place can become outstanding.",
+          "relativeTime": "7 months ago"
+        },
+        {
+          "author": "Zozo",
+          "rating": 5,
+          "text": "legit thai noodles from just $7.50 — with NO GST & NO service charge 😳\n\n7 signature noodles options from classic Thai favourites to Thai Teochew selections at only $7.50 nett — bowls are packed with generous ingredients including Signature Homemade Prawn Paste 💯\n\none thing that really stood out to me — their signature homemade prawn paste 👏\n\nyou can also choose your noodle type — such as mama mee, mee pok, or bee hoon, depending on what you feel like slurping that day 🍜\n\nwhat we had\n🍜 Tom Yum Kway Teow Soup $7.50  — Spicy, sour, aromatic Tom Yum broth.\n🍲 Fish Maw Bee Hoon Soup $9.00  — Rich claypot broth with silky fish maw.\n🍜 Thai Pink Noodle $7.50  — Slightly sweet tomato-based pink sauce.\n🍛 Curry Runny Omelette Grilled Chicken Rice $7.50 — Grilled chicken with runny omelette over rice, topped with rich curry sauce.\n🍲 Homemade Prawn Paste Soup $5  — Umami-rich & Super QQ!\n🟨 Thai Tofu Salad $4 - Crispy outside, soft and inside, served with sweet chili sauce.\n🟠 Century Egg Salad $4  — Tangy, savory, slightly spicy.\n• Iced Thai Green Milk Tea $3 - Sweet, creamy, and fragrant.\n• Iced Thai Red Milk Tea $3 - Rich, smooth, and aromatic. ，\n\naffordable, authentic & totally satisfying 💯",
+          "relativeTime": "8 months ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJDeLY65UE2jERLYIiZj1snS4",
+      "name": "KJM CURRY HOUSE & RESTAURANT",
+      "address": "3 Sakra Rd, Singapore 627878",
+      "location": {
+        "lat": 1.2673385,
+        "lng": 103.704543
+      },
+      "rating": 3.3,
+      "userRatingsTotal": 18,
+      "countryCode": "SG",
+      "types": [
+        "indian_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-16-02-01.jpg",
+        "photos/2026-12-16-02-02.jpg",
+        "photos/2026-12-16-02-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Darren Seah",
+          "rating": 1,
+          "text": "Barbaric place. Serves only their \"kind\" first even when there is a queue.\n\nMaybe you will get a better experience if you are \"same\" as them.\n\nAnyway their food comes raw. Ordered curry fishhead and only the outside was cooked. Internals were mucky and yucky. Sent back to the kitchen 2 times but still raw... Come on, you had morning until lunch time to defrost your fish.",
+          "relativeTime": "8 years ago"
+        },
+        {
+          "author": "Yousef K",
+          "rating": 3,
+          "text": "One of the  average Indian restaurant in jurong island",
+          "relativeTime": "7 years ago"
+        },
+        {
+          "author": "Terence Tan",
+          "rating": 1,
+          "text": "Discriminant pricing. 3 of us buy ice cream, each of us charged different for the same type and brand of ice creaming. Found out after we talked among ourselves!",
+          "relativeTime": "8 years ago"
+        },
+        {
+          "author": "Frank Castle",
+          "rating": 5,
+          "text": "Thosai very nice",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Eddie Yap",
+          "rating": 1,
+          "text": "Black chicken soup is very weak... Cost $6.50.. Not worth the price.",
+          "relativeTime": "3 years ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJbcdbw3YU2jERBhLL0gAteWA",
+      "name": "McDonald's Yishun",
+      "address": "369 Sembawang Rd, #01-01 Sembawang Cottage, Singapore 758382",
+      "location": {
+        "lat": 1.4267075,
+        "lng": 103.82606550000001
+      },
+      "rating": 4.1,
+      "userRatingsTotal": 1229,
+      "countryCode": "SG",
+      "types": [
+        "fast_food_restaurant",
+        "hamburger_restaurant",
+        "halal_restaurant",
+        "american_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-16-03-01.jpg",
+        "photos/2026-12-16-03-02.jpg",
+        "photos/2026-12-16-03-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "De_scrypt",
+          "rating": 2,
+          "text": "Note to all drivers. Please for the love of god use the mobile app. No one wants to wait 10mins for to choose your order and another extra 30mins to collect your order. Its hot waiting for my food. Its frustrating I had to wait 30mins just for 1 car to get their food. Cancelled my outing because your service took to long",
+          "relativeTime": "2 weeks ago"
+        },
+        {
+          "author": "andy rexter",
+          "rating": 1,
+          "text": "I used the drive-through service to pick up my order and was disappointed to find what looked like reused chilli packets with stains on them. This is highly unsanitary. The manager did call me back after a long period and offered to compensate me with a free meal, but I explained that it's not about the compensation. Rather, it's about the reputation and trust that McDonald's has built over the years. I sincerely hope that the senior management of McDonald's sees this feedback. This particular branch clearly needs to undergo thorough training. Very disappointing.",
+          "relativeTime": "a year ago"
+        },
+        {
+          "author": "Repair.‌sg Handyman",
+          "rating": 5,
+          "text": "really convenient and unique drive thru mcdonalds! served me the freshest and crispiest fries i have had in years. and their mcspicy with cheese never ever fails!",
+          "relativeTime": "6 months ago"
+        },
+        {
+          "author": "Norman Li",
+          "rating": 1,
+          "text": "Ordered a buttermilk chicken wrap through drive through at this outlet. Ended up was told to wait for over 10 minutes and was charged for parking $1.50 when I exited the drive through. Why do I have to pay for parking for using drive through?\n\nThe numerous bad reviews about this drive through speak for themselves. Avoid this drive through.",
+          "relativeTime": "5 months ago"
+        },
+        {
+          "author": "Gary Ng",
+          "rating": 5,
+          "text": "The McDonald’s staff are helpful with our orders and deliver to our cars. The part we didn’t like was exiting the gantry of this drive-through because it is always delayed because of faults with the machine and the exit hits the main road directly which is considerably dangerous for many drivers with poor judgement.",
+          "relativeTime": "5 years ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJ7Ym-4xYZ2jER4i7vqrVWrY0",
+      "name": "6 Letter Coffee",
+      "address": "259 Tanjong Katong Rd, Beng Tong Mansion, Singapore 437047",
+      "location": {
+        "lat": 1.3080163999999999,
+        "lng": 103.89540009999999
+      },
+      "rating": 4.3,
+      "userRatingsTotal": 710,
+      "countryCode": "SG",
+      "types": [
+        "cafe",
+        "brunch_restaurant",
+        "dessert_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-16-04-01.jpg",
+        "photos/2026-12-16-04-02.jpg",
+        "photos/2026-12-16-04-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Eugene Woo",
+          "rating": 5,
+          "text": "Dropped by for lunch on Sunday, 25 Oct, around 12:30pm, and wanted to give a special shoutout to the lady at the cashier who served us. Even with the lunchtime crowd, she was warm, patient and genuinely friendly. She took our order quickly, got everything right, and made us feel really welcome. Great service like hers makes a big difference. Thank you, and we'll definitely be back!",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Anis Fathima",
+          "rating": 5,
+          "text": "⭐⭐⭐⭐⭐ to 6 Letter Coffee!\n\nWhat an absolute gem of a café! From the moment we walked in, we felt so welcomed. The atmosphere was incredibly cosy, warm and relaxing. It was the perfect place to unwind and just enjoy the moment. The ambience alone makes you want to stay longer.\n\nI ordered an iced café mocha while my daughter had the chocolate milkshake, and both drinks were absolutely delicious. They were so good that if I had more time, I would have happily ordered another one!\n\nWhat truly made our visit special was the staff. Every single one of them was polite, cheerful and genuinely welcoming. Their warm smiles and gentle, friendly service made us feel right at home.\n\nThe café itself was spotless, including the toilets, which were very well maintained. I also loved that they had activities like word searches to keep children entertained, such a thoughtful touch for families.\n\nFrom the cosy atmosphere and amazing drinks to the exceptional customer service and clean environment, everything exceeded our expectations. This is definitely a place we'll be returning to, and I highly recommend it to anyone looking for a relaxing café with fantastic hospitality. A well-deserved 5 stars!",
+          "relativeTime": "4 months ago"
+        },
+        {
+          "author": "tung how run",
+          "rating": 4,
+          "text": "I think this is one of the cafes that has really stood out along Tanjong Katong. Located right at the corner of the street, opposite a row of eateries, it has a simple but welcoming presence.\n\nI can understand how this cafe has managed to stay around for so long. It is probably the result of consistent hard work, good food, and the ability to keep customers coming back.\n\nI tried the Pistachio Rose Black, and it was really special. For a coffee without milk, I was pleasantly surprised by how refreshing and unique the taste was.\n\nI will definitely return. The quality is worth it, even though the price is slightly higher than some of the other cafes nearby.",
+          "relativeTime": "3 months ago"
+        },
+        {
+          "author": "Sherry E.",
+          "rating": 5,
+          "text": "cozy atmosphere. came during lunchtime on a weekday and it wasn’t very crowded. the iced matcha latte & hazelnut gelato waffle was delicious. the staffs were pleasant and professional. the washroom is also very clean & well-maintained. would love to come again next time!",
+          "relativeTime": "4 months ago"
+        },
+        {
+          "author": "Diwakar Jhurani",
+          "rating": 5,
+          "text": "One of the best brunch places. The Pistachio coffee is probably the best in East Coast Area. And the Rosti is an amazing brunch idea. The 6 letter smoothie bowl is worth trying too.",
+          "relativeTime": "3 months ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJjzcVSgoZ2jER6kPcJSDDXS0",
+      "name": "Al Sheika Banana leaf Restaurant Pte Ltd.",
+      "address": "25 Benoi Rd, #01-01 - #01-07 Pioneer Lot, Singapore 629914",
+      "location": {
+        "lat": 1.3084234,
+        "lng": 103.67551619999999
+      },
+      "rating": 3.8,
+      "userRatingsTotal": 201,
+      "countryCode": "SG",
+      "types": [
+        "catering_service",
+        "food_delivery",
+        "indian_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "service",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-16-05-01.jpg",
+        "photos/2026-12-16-05-02.jpg",
+        "photos/2026-12-16-05-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Jason Eng",
+          "rating": 4,
+          "text": "[16.10.25]\nI missed their spices. So returning customer with stingray this time. Shiok 👍\n\n[Initial post]\nPresentation doesn’t look good.\nBut hey their spices is fantastically 👍",
+          "relativeTime": "11 months ago"
+        },
+        {
+          "author": "Gustavo Sanchez",
+          "rating": 4,
+          "text": "This place is very old, and famous, some Hollywood celebrities have had their lunch here. This place is you traditional indian/Malay food.  The main course is steam white rice, that is served on a banana leaf square ( hence the name), and the you choose as many small side dishes you want to mix along the rice. You can choose from fish, mutton, vegetarian, etc...hot curries, to fried vegetables. Then the idea is you serve some portions NEXT to your rice and by using your hand you make a small food ball and then eat it. This traditional way of eating using you hand allows you to measure food temperature and avoid burning yourself. I highly recommend  this place. The only reason I did gave them 5 stars it was due to the fact last time I ate there, my stomach got upset afterwards, which never happened to me. But this can happen anywhere to anyone. I will go back again!!! ..... do nor forget to eat it with a Garlic Nan (Indian bread).",
+          "relativeTime": "8 years ago"
+        },
+        {
+          "author": "Jeen Ng",
+          "rating": 4,
+          "text": "Selected a couple of dishes with biryani rice, had mutton curry (yum), fried onion with curry leaves, and spinach dhal. $7 for this ginormous plate of food plus two papadums. Overall a very delicious meal, wished the fried onion was crisper and the papadums were soggy but apart from that, was pretty good value and they had a huge selection of curries and dhal. This restaurant is always packed at lunch, no wonder why.",
+          "relativeTime": "7 years ago"
+        },
+        {
+          "author": "Muhammad Dzariif Mohammad Hakim",
+          "rating": 2,
+          "text": "Waited for 15 minutes to get my fried kway teow mutton. Taste wise pretty disappointing even when I'm really really really hungry. Maybe they're better at other dishes? I wouldn't know as this will be my last time buying food from this place.",
+          "relativeTime": "5 years ago"
+        },
+        {
+          "author": "Mark Yeo",
+          "rating": 4,
+          "text": "Ate here twice so far. The first time tried their regular egg and kosong prata. These were nicely fried with springy and fluffy dough. The second time we tried their chicken matabab plus a side of  mutton cubes and stir fried cauliflower and broccoli and carrots. The food was good. No msg effect as well. Had teh halia (ginger milk tea) less sweet. Can come back again to try other items. Looks good and popular.",
+          "relativeTime": "5 years ago"
+        }
+      ]
+    }
+  ]
+}
