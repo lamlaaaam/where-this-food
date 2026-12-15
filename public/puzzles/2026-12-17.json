@@ -1,0 +1,286 @@
+{
+  "source": "daily",
+  "date": "2026-12-17",
+  "seed": "2026-12-17",
+  "places": [
+    {
+      "placeId": "ChIJf86OX8gb2jERHRlRw73dzlw",
+      "name": "Freshkitchen Meals",
+      "address": "218 Pandan Lp, Singapore 128408",
+      "location": {
+        "lat": 1.3112473000000002,
+        "lng": 103.7485669
+      },
+      "rating": 4.8,
+      "userRatingsTotal": 44,
+      "countryCode": "SG",
+      "types": [
+        "meal_delivery",
+        "food_delivery",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-17-01-01.jpg",
+        "photos/2026-12-17-01-02.jpg",
+        "photos/2026-12-17-01-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Joy N Lim",
+          "rating": 5,
+          "text": "I’ve been trying out several of the Fresh Kitchen meals, and they are overall fantastic! They are well-balanced, fresh, and perfect for convenient, healthy eating.\n\nOut of all the dishes—including the Black Pepper Beef, Chicken Rendang, and Green Curry Fish—my absolute favorite is definitely the King Oyster Mushroom Stroganoff. The stroganoff sauce is rich, creamy, and flavorful, and the whole wheat fusilli pairs perfectly with it. It’s hard to find a vegetarian meal prep option that feels this satisfying and hearty. Highly recommend giving this one a try!",
+          "relativeTime": "5 months ago"
+        },
+        {
+          "author": "Serene Lee",
+          "rating": 5,
+          "text": "I tried the Fresh Kitchen meal plan for a week, and I was impressed. The food was delicious, and the portion sizes were just right for anyone on a diet or looking to maintain a healthy lifestyle.\n\nMy favourite dish was the **Salmon Piccata**—it was flavourful, satisfying, and perfectly cooked.\n\nWhat I love most about the meal plan is the convenience. It's perfect for busy professionals who don't have time to cook after work. Simply heat the meal in the microwave for a few minutes, and it's ready to enjoy.\n\nI would definitely recommend the Fresh Kitchen meal plan to my friends, especially those with busy work schedules or who work from home and are looking for a healthy, ready-to-eat meal option. It's a convenient and delicious way to enjoy nutritious meals without the hassle of meal preparation.",
+          "relativeTime": "5 months ago"
+        },
+        {
+          "author": "pattyhaha",
+          "rating": 3,
+          "text": "bought the 20 day low carb meals to lose some weight, have to say there were more misses than hits for me. although i must say the ingredients are fresh and it does save time to cook.\n\nBUT taste-wise...... the meats are always nicely marinated, but the vegetables are hardly seasoned (even though the menu wrote braised mushrooms or vegetable stew, idk braised in water or what) so it was hard to eat. literally zero effort to make things low carb through replacement, straight out removal, like lasagna (no pasta sheets in it so it is low carb, but thats just minced beef), or cottage pie (no pie crust so again just minced beef).\n\nsmts menu naming is misleading too. e.g. japanese cauliage curry don does not taste like japanese curry, taste like indian curry. or the summer berries pancakes that had the same naming for low carb, balanced, vegan option, turns out low carb version is oatmeal pancakes which was urghhhhh.\n\noverall if you want to try, try a 5 or 10 day subscription and look at the menu first before committing. i won't try again because i ended up snacking from late week 2 onwards cus it was too painful, so weight gain instead of loss.",
+          "relativeTime": "3 months ago"
+        },
+        {
+          "author": "Sunny Kay",
+          "rating": 5,
+          "text": "Freshkitchen was highly recommended by many friends, so I finally decided to give it a try and I have no regrets!\n\n1) Taste: The food really tastes good. Every meal is flavorful without being too strong. The rice is cooked just right, pasta has the right texture, and the chicken, fish, or beef are all cooked well, tender and juicy. You can tell the ingredients are of good quality.\n\n2) Variety: There’s plenty to choose from; pasta, rice, brown rice, low-carb or healthier options. It’s easy to find something that suits your taste or diet.\n\n3) Prepping: Very simple, most meals are ready in less than 4 minutes in the microwave.\n\n4) Packaging: Convenient, compact, and made from recyclable materials, which is a nice touch.\n\n5) Delivery: Always on time, with daily options that make planning meals really easy.\n\nOverall Freshkitchen meal makes eating easy, tasty, and convenient! The meals are consistent, flavorful, and satisfying. Definitely worth trying if you want good food without the hassle!\n\nThe meals in the photos are (i) Cajun Salmon, (ii) Indian Chicken Korma, (iii) Three Cup Chicken, (iv) Mexican Beef Chili, and (v) Spiced Tuna Fishcakes. Each one tastes as good as it looks!",
+          "relativeTime": "9 months ago"
+        },
+        {
+          "author": "Tan Jia Yi",
+          "rating": 5,
+          "text": "Food portion is significant compared to other providers! Value for money. It is very tasty too! I have thus since switched my regular meal orders to fresh kitchen!",
+          "relativeTime": "3 weeks ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJgUxbod4T2jER7OICXNgcMKU",
+      "name": "Crimson Restaurant",
+      "address": "20 Mandai Lake Rd, Bird Paradise at the Mandai Wildlife Reserve, Singapore 729825",
+      "location": {
+        "lat": 1.4044484,
+        "lng": 103.780802
+      },
+      "rating": 4.8,
+      "userRatingsTotal": 1031,
+      "countryCode": "SG",
+      "types": [
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-17-02-01.jpg",
+        "photos/2026-12-17-02-02.jpg",
+        "photos/2026-12-17-02-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Nick Guth",
+          "rating": 5,
+          "text": "Kumar was a wonderfully gracious host who paid close attention to everything during our experience. Meeting the birds up close was a real neat experience, too! The hosts at the encounter were detailed in their explanations and answered all our questions.\n\nThe food during Lunch was high quality with huge portions and in a classy but relaxed atmosphere.\n\nKumar paid close attention to our childs needs and offered to swap out the set menu items with something off the kids menu. My only opinion on the entire lunch in the wild experience would be to have a set kids menu as an option.\n\nI would highly recommend this experience to anyone wanting a unique and memorable experience.",
+          "relativeTime": "2 weeks ago"
+        },
+        {
+          "author": "TTW LSD",
+          "rating": 5,
+          "text": "Our Lunch in the Wild experience at Bird Paradise was nothing short of incredible from start to finish!\nA special shoutout to our host, Audrey, who made our dining experience extra memorable. She was amazingly warm, attentive, and engaging—her passion and hospitalities truly shone through and made us feel so welcomed throughout the meal. Food was great, environment was fantastic with the view of crimson wetland. Totally worth the time here.",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Chrisss Yeo",
+          "rating": 5,
+          "text": "We recently booked the Lunch in the Wild experience at Crimson Restaurant in Bird Paradise, and it was spectacular from start to finish!\n\nThe entire session was seamlessly curated, kicking off with an incredible, private up-close avian encounter at the Sky Amphitheatre before heading to the restaurant. Getting to see the beautiful, vibrant macaws up close was a highlight!\n\nThe 4-course set meal itself was thoroughly impressive and beautifully presented. Every single dish was incredibly flavourful:\n\n• The Burrata Salad was beautifully fresh and paired perfectly with crisp greens and tomatoes.\n\n• The Wild Mushroom Soup was rich, earthy, and comforting, served with perfectly toasted artisanal bread.\n\n• The Seafood Pasta was loaded with succulent shrimp & clams and tossed in a wonderfully balanced sauce.\n\n• The Duck Leg Confit was outstanding - perfectly crisp skin on the outside while remaining incredibly tender and juicy on the inside, complemented by smooth mash.\n\n• The Chocolate Egg Dessert was a showstopper - rich, decadent, and beautifully surrounded by fresh berries and brownie bites. But please go easy with the condensated milk. It would be good to just break the chocolate rather than pouring in.\n\nEven the hot latte came decorated with custom \"Lunch in the Wild\" latte art, which was such a thoughtful touch!\n\nWhat truly elevated this entire experience was the dedicated staff, especially Audrey. Her hospitality was second to none throughout the entire session.\n\nShe was incredibly attentive, warm, and highly knowledgeable during our bird encounters both at the amphitheatre and right inside the flamingo-themed restaurant.\n\nDining with panoramic views of the wetlands while receiving top-tier service made this worth every single cent. Highly recommended for families, couples, or anyone looking for a unique, premium dining experience in Singapore!",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "Zackery Goh",
+          "rating": 5,
+          "text": "Dining at Crimson Restaurant in Mandai Bird Paradise was such a wonderful experience. The setting already feels special—there’s a relaxed, nature-inspired atmosphere that makes the whole meal more enjoyable.\n\nThe food was excellent. Every dish tasted fresh and well-prepared, with great balance and satisfying flavor. Portions were generous, and the quality was consistent from start to finish. It felt like the menu was made to please a wide range of tastes—comforting, tasty, and not overly complicated.\n\nService was also top-notch. The staff were friendly, attentive, and made sure everything went smoothly, which added to the overall positive experience.\n\nIf you’re visiting Mandai Bird Paradise, Crimson Restaurant is definitely worth it a perfect place to refuel before or after exploring.",
+          "relativeTime": "3 months ago"
+        },
+        {
+          "author": "Chen Shuyu",
+          "rating": 5,
+          "text": "Did the Lunch in the Wild experience at Bird Paradise for my birthday. We were given a personal session with an owl and several macaws with the opportunity to ask the keepers questions, and personalized photo ops with the birds. We also had a 4 course lunch and they engineered special feeders so that the birds would be flying around or perched just next to us when we were eating! The food was also good - in particular the roasted duck breast salad and the soups. Thank you Chalini for being our patient, attentive and accommodating host throughout!",
+          "relativeTime": "a month ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJq6pazaAR2jERQhgTJgqMOZA",
+      "name": "Fusion Western (Bukit Panjang)",
+      "address": "257 Bangkit Rd, Singapore 670257",
+      "location": {
+        "lat": 1.3787671,
+        "lng": 103.7735091
+      },
+      "rating": 3.4,
+      "userRatingsTotal": 136,
+      "countryCode": "SG",
+      "types": [
+        "western_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-17-03-01.jpg",
+        "photos/2026-12-17-03-02.jpg",
+        "photos/2026-12-17-03-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Jas",
+          "rating": 2,
+          "text": "Very disappointing customer service at Fusion Express!\n\nWaited almost 5 minutes while the staff was sitting at the stall without acknowledging me. When I asked about the side dishes, she simply pointed at the menu without saying a word. When I asked to pay via PayWave, she again just pointed at the QR code.\n\nHer attitude was dismissive, unfriendly and downright rude. I wasn't expecting five-star service, but basic courtesy shouldn't be too much to ask!\n\nCustomers shouldn't have to feel like they're bothering the staff just by ordering food. Really disappointing experience!",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Tasmeem",
+          "rating": 5,
+          "text": "Food was delicious. Got the chicken chop (black pepper) & was in awe with the chicken marinade. Succulent & juicy too. Had a slight wait time & sides were of a smaller portion.",
+          "relativeTime": "4 months ago"
+        },
+        {
+          "author": "Yeow Regarding",
+          "rating": 3,
+          "text": "The food quality has been drop, even they don’t want to cut chicken wing…..  staff a bit not so good",
+          "relativeTime": "3 months ago"
+        },
+        {
+          "author": "PM Kwong",
+          "rating": 4,
+          "text": "Friendly neighbourhood western  joint. Budget meal = popcorn chicken rice. Can lahhhh ! Quick turnaround too.",
+          "relativeTime": "3 weeks ago"
+        },
+        {
+          "author": "j y",
+          "rating": 1,
+          "text": "ordered via grab pick up at about 3.30pm, was 4 mins late after order was shown ready, front counter didn’t have my food, i went to the kitchen and saw my order left on the desk, i called out to another kitchen helper the lady begrudgingly handed me my order like i owe her her salary :D service is getting sloppier each time i go, they proved they’re not worth returning",
+          "relativeTime": "6 months ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJRXG86rUW2jER9_HLCFXPO_4",
+      "name": "Hwa Seafood",
+      "address": "9 Tagore Ln, #01-02, Singapore 787472",
+      "location": {
+        "lat": 1.3837142,
+        "lng": 103.82576549999999
+      },
+      "rating": 4.2,
+      "userRatingsTotal": 653,
+      "countryCode": "SG",
+      "types": [
+        "seafood_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-17-04-01.jpg",
+        "photos/2026-12-17-04-02.jpg",
+        "photos/2026-12-17-04-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Food Hunter",
+          "rating": 3,
+          "text": "Not very convenient place as there is no public transport available except for a couple of public buses.\n\nThe food prices are pretty reasonable as they don't charge for service and there is no gst.\n\nLack of service staff as I have to waved for attention to call for order but fortunately the food arrived very quickly.\n\nThe taste of the food is not bad and the pork ribs especially are tender...\n\nThe smoke chicken lacks the smoky fragrance and the gravy over the chicken somehow dampens the smoke taste. I prefer if I can eat with the salt.\n\nOther dishes which are good include the curry fish head, the lotus steam glutinous rice and sweet and sour pork.\n\nThe yam orh nee is not too sweet.\n\nIf u drive, this tze char stall is not bad.",
+          "relativeTime": "3 weeks ago"
+        },
+        {
+          "author": "Steve Seow",
+          "rating": 5,
+          "text": "Hwa Seafood never disappoints. The seafood is very fresh and tastes great, with clear quality in every dish. Prices are reasonable for the freshness you get, and the service is excellent — friendly, attentive, and efficient. You can tell they take pride in both their food and customer experience. Definitely a reliable place for fresh and tasty seafood. Highly recommended!",
+          "relativeTime": "11 months ago"
+        },
+        {
+          "author": "Master GC",
+          "rating": 4,
+          "text": "Seems like a very popular zi char store, especially considering it is located in an industrial area.\n\nThe prawn salad is good, and the kampung chicken is really very tender, although towards the end it is slightly on the oily side. The chicken and pork in the yam dish are very tender and nice too, but it is on the saltier side. It pairs perfectly with rice.\n\nThe tofu with cai po is very nice and complements the other dishes well.",
+          "relativeTime": "10 months ago"
+        },
+        {
+          "author": "Ang guo xiong",
+          "rating": 5,
+          "text": "Quiet and cosy place to dine in\nFood is super good. Chicken is best\nPrawn and fish is fresh.\nRib is soft. Woosh. Foc derssert.",
+          "relativeTime": "7 months ago"
+        },
+        {
+          "author": "Gladys Ang",
+          "rating": 1,
+          "text": "Our table ordered 6 dishes + 1 seafood platter (pre-ordered beforehand). Only told us 2/6 dishes are sold out after 1.5hrs! When asked, they said ‘we only know there’s no more food when it’s your turn! how do we know beforehand. do you understand???’ VERY RUDE and IMPATIENT. Fish missing from the seafood platter also. Even worse, we chased them thrice on our beehoon and they served another table after us first. When asked, instead of admitting their mistake they said ‘it’s small size, yours is medium’??? Beehoon took 2hrs to come. As you can see, it was served when other dishes have been cleared and only left the seafood platter sauce w 2 mantous\n\nWe understand that it’s mother’s day and there’s a huge crowd but letting us know that our dishes are sold out after 1.5h is ridiculous. Having to wait 2hrs for a bowl of beehoon is crazy.\n\nNot asking for service bc we know it’s in a kopitiam. but if you’re in the wrong, admit it. Anyways, avoid this place on special occasions unless u can wait 1.5-2hrs for your food lol",
+          "relativeTime": "7 months ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJ56PinOgZ2jERd4saG0bIW1Y",
+      "name": "Popeyes Balmoral Plaza",
+      "address": "271 Bukit Timah Rd, #01-02 Balmoral Plaza, Singapore 259708",
+      "location": {
+        "lat": 1.3163882,
+        "lng": 103.8355957
+      },
+      "rating": 4.8,
+      "userRatingsTotal": 378,
+      "countryCode": "SG",
+      "types": [
+        "fast_food_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-17-05-01.jpg",
+        "photos/2026-12-17-05-02.jpg",
+        "photos/2026-12-17-05-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Victor Boo",
+          "rating": 5,
+          "text": "Very tasty food, exceptionally well service, friendly workers and top tier experience.",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "인어",
+          "rating": 5,
+          "text": "I love this Popeyes! Not too crowded and opens till late.. best thing that has ever happened to Balmoral plaza. Came at 1+pm and many seats!\nChicken was huge and crispy and kids say JUICY! Ordered the 6 piece chicken 2 mashed potato 2 breads and two drinks, in original and spicy.\nServed by a pleasant and humorous female staff called ALONA.\nThanks guys!",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Macoi Balbin",
+          "rating": 5,
+          "text": "Quick service and good food. Serving time is always reliable.",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "Dominic Yong",
+          "rating": 5,
+          "text": "Fast service as always. Easy and convenient.\nGreat location. 👍👍",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Zoey W",
+          "rating": 4,
+          "text": "Haven’t had Popeyes in a long time, so I finally gave it a try again when I saw the promotion for 5 pieces at $10.90! The chicken pieces were really huge and crispy, although the breast pieces were a little dry—which is pretty normal for chicken breast.\n\nWe also added a large iced lemon tea and cheese fries, and it turned out to be an enjoyable meal overall. The interior was nicely refreshed, with good air-conditioning, and the ordering process was fuss-free too. Definitely a pretty satisfying meal, especially at the promotional price!",
+          "relativeTime": "3 months ago"
+        }
+      ]
+    }
+  ]
+}
