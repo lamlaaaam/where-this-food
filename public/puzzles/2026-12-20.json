@@ -1,0 +1,283 @@
+{
+  "source": "daily",
+  "date": "2026-12-20",
+  "seed": "2026-12-20",
+  "places": [
+    {
+      "placeId": "ChIJt5N4kjsZ2jERS-uoBzFdHQI",
+      "name": "Binge",
+      "address": "195 Pearl's Hill Ter, #01-57, Singapore 168976",
+      "location": {
+        "lat": 1.2842027,
+        "lng": 103.84164299999999
+      },
+      "rating": 4.8,
+      "userRatingsTotal": 1410,
+      "countryCode": "SG",
+      "types": [
+        "cafe",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-20-01-01.jpg",
+        "photos/2026-12-20-01-02.jpg",
+        "photos/2026-12-20-01-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Yunnie Liyana",
+          "rating": 5,
+          "text": "Had such a lovely time here! The atmosphere is really nice, peaceful and cosy, a perfect place to chill, relax and enjoy a meal with the family.\n\nThe food was really good and, most importantly is halal. My kids absolutely loved the food and enjoyed the place too!\n\nThe staff were also very friendly and helpful. It was raining really heavily when we were leaving, and they were kind enough to lend us an umbrella when we asked. Such a thoughtful little gesture that we really appreciated.\n\nDefinitely a place I would recommend if you’re looking for good halal food, a relaxing atmosphere and friendly service. Will definitely come back again, insyaAllah!",
+          "relativeTime": "3 months ago"
+        },
+        {
+          "author": "Ranindya Putri",
+          "rating": 5,
+          "text": "First of all, to the boss and the lovely team who went the extra mile to surprise us with complimentary pastries for dessert because we were celebrating our anniversary — THANK YOU! ❤️ Such a thoughtful gesture and honestly the sweetest touch to our lunch. You guys are wonderful! Special shoutout to the three lovely girls who served us that day too! Everyone was so warm, friendly and genuinely welcoming. A little gestures and genuine hospitality never go unnoticed! Ok now for the food — the two meals we had were honestly beyond expectations. I genuinely didnt expect this small little cafe tucked away from the city to serve such big-deal burgers and sandwiches! Its kinda hard though to find a good Halal gourmet burgers or sandwiches\n\nBtw we had Benny’s cheesesteak and Pulled beef brisket, and I absolutely loved both. Everything was so satisfying that I honestly don’t know what else to say except… I just had to come back! ❤️‍🔥\n\nDefinitely one of those little hidden gems you’re glad you stumbled upon. Thank u guys!",
+          "relativeTime": "3 months ago"
+        },
+        {
+          "author": "Madeleine Tan",
+          "rating": 5,
+          "text": "We visited on a Saturday around 2pm and the place was still packed with customers. You might need to wait a little while to be seated and outdoor seats was quite hot.\n\nWe tried Benny’s cheesesteak sandwich and pulled beef brisket burger. I like the pulled beef but I liked the sandwich more than the burger. The Benny’s cheesesteak sandwich had a sweet savoury taste which lean more towards the sweeter side and the sandwich absorbed the sauce well. The pulled beef brisket burger was on the savoury side but the burger felt a little too thick. The meat portions in both of these was generous.\n\nWe also had a white (latte), it was on the creamier side with subtle coffee flavor.\n\nGood thing that they do not charge any GST or service charge",
+          "relativeTime": "3 months ago"
+        },
+        {
+          "author": "Chris",
+          "rating": 5,
+          "text": "I can’t wait to come back, that’s how good these sandwiches were. Service was great and they promptly brought us our drinks and cleared tables efficiently. The music was also good, I almost asked for the playlist 😅\n\nI had the grand poobah which was peppery and savory. The texture of the sandwich was so good. My friend got the double cheeseburger and it was super juicy and the slaw on it was a nice texture contrast too. We also got a pistachio pastry and matcha banana caramel to split and these were also delicious. I loved that they served tortilla chips with the sandwiches because they have a nice selection of hot sauces which you can put on them.\n\nI came for a brunch meeting on a weekday and it was not too busy but on the weekend and peak times it can definitely fill up. So I advise a reservation if you need a space.\n\nOverall this is a repeat place for sure. Quality was very good and a reasonable price for the excellence of the meal. I can’t wait to try all the other sandwiches.",
+          "relativeTime": "4 months ago"
+        },
+        {
+          "author": "Ming Shen Tham",
+          "rating": 5,
+          "text": "My colleague brought us here for lunch after seeing the excellent Google reviews, and I'm glad we decided to give it a try.\nI ordered the bacon burger, and honestly, it was really good. I would definitely rate it above average. The sauce complemented the beef patty really well, and the patty itself had a delicious smoky, grilled flavour that made every bite enjoyable. It's been quite a while since I've had a burger this satisfying.\nIf I had to nitpick, I think the burger could benefit from a little more acidity, such as pickles or a tangier sauce, to help cut through the richness. The last few bites felt a little heavy because of that.\nThat said, it's only a minor point. Overall, I really enjoyed the burger and would definitely come back again. If the rest of the menu is as good as the burger, I can see why this place has such high ratings.\n\nVisited Binge at their relocated outlet at Pearl's Hill, and while I'm glad to say that the food is still as good as I remembered, I personally felt that the relocation wasn't necessarily the best decision, at least from a customer's perspective.\n\nFirstly, the new location isn't as accessible or convenient to get to compared to their previous outlet. On top of that, there is no longer any air-conditioned seating, which was a little disappointing. Instead, there are large fans to keep diners cool, and while I appreciate the effort, the wind was so strong that it kept blowing loose pieces of paper off the table, which became rather annoying after a while.\n\nAnother issue I noticed was the ventilation. I'm not entirely sure why, but there was a persistent smell of cooking oil throughout the entire meal. It was quite noticeable, and by the time I left, even my clothes smelled of oil. I think this is definitely something that could be improved, especially given that the dining area is no longer air-conditioned.\n\nThat being said, the food quality remains good, and I have no complaints about that aspect. However, I do feel that the overall dining experience has taken a step backwards compared to their previous location. While the food is still worth trying, the less convenient location, lack of air-conditioning and ventilation issues made the experience considerably less enjoyable for me.",
+          "relativeTime": "3 weeks ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJJ-IEzKAR2jERGvoC7aURCA8",
+      "name": "Al-Madina",
+      "address": "Bangkit Rd, Singapore 679976",
+      "location": {
+        "lat": 1.3787819,
+        "lng": 103.7734145
+      },
+      "rating": 3,
+      "userRatingsTotal": 69,
+      "countryCode": "SG",
+      "types": [
+        "restaurant",
+        "point_of_interest",
+        "food",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-20-02-01.jpg",
+        "photos/2026-12-20-02-02.jpg",
+        "photos/2026-12-20-02-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "S L",
+          "rating": 3,
+          "text": "Masala Thosai has been one of my favorites. I passed by Blk 257 Bangkit, Food Hub coffee shop frequently but never tried theirs, so I decided to order one. It was a little pricey compared to the one I had at the Bukit Panjang hawker center. My conclusion is that it's value for money because their potatoes are bigger and more in quantity, and their dipping sauce is thicker - not the watery type.",
+          "relativeTime": "11 months ago"
+        },
+        {
+          "author": "Joanne Ong",
+          "rating": 1,
+          "text": "I ordered an egg cheese thosai because this is one of the few stalls in Bangkit that sells thosai.\n\nThe man taking the order nodded confidently and handed me an oily buzzer.\n\nBut when i went to collect my food, it turned into a $2.80 egg sausage prata?? How does \"egg cheese thosai\" even sound remotely like \"egg sausage prata\"??\n\nI confronted the man who took my order but he only said \" No thosai no thosai\" and I have no idea if he actually understood what I said at all.\n\nDon't come here if you really want to get something specific and don't speak Tamil. Prata wise, Samsudeen actually tastes much better as well, and is more value for money.",
+          "relativeTime": "2 years ago"
+        },
+        {
+          "author": "William Lim",
+          "rating": 1,
+          "text": "Your prata used to be the best I ever ate. I remembered having to queue 20min or more or my prata in a weekend morning. It was crispy with everything spread evenly spread out.\n\nToday, your prata is the worst I ever ate. Dough was thick (it should spread out), it’s not crispy too. This has been the experience for the past couple weeks such that I will give your shop a miss now.\n\nThe new king of prata is now at Senja hawker centre. Please go try them to find yourselves back. It’s a pity that you’ve lost the flavour that brings you success.\n\nI hope you will reflect deeply for FnB is cut throat industry. Whoever can’t survive will have to close, I do not see the next one to close is you for I’ve been supporting you for the last decade.\n\nNot sure if it’s a different owner but please go try the prata at Senja Hawker Centre. The queue has since shifted there.\n\nA prata is not a prata without the heart and effort from the chef. Anyone can sell prata but who can do it better?\n\n“If you are not meeting competition, then, you are creating one.”\n\nFrom: sincerely someone who wish you can do it better",
+          "relativeTime": "a year ago"
+        },
+        {
+          "author": "T Tan",
+          "rating": 5,
+          "text": "The ayam goreng is especially good. I eat here often so I am not sure what the bad reviews are about.\n\nBoss and his workers are always friendly and relaxed with a warm smile. Very hygienic no flies.\n\nFood is fresh and prices are very reasonable too.",
+          "relativeTime": "9 months ago"
+        },
+        {
+          "author": "Danny Loh",
+          "rating": 1,
+          "text": "Update as of 6.Sep\nSame old fashion, extreme bad..\n\nIn efficient, Waited long as seems forget my order. Seen Others were served, and does not see my order in progress of cook.\nI asked to cancel but shown me bad impressions , saying \"you just order ma\".\nBeing a long time customer here, sadly to experience this.",
+          "relativeTime": "3 months ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJ9Rf_hZ0b2jERzAGH6ZFNP_k",
+      "name": "Brass Lion Distillery",
+      "address": "40 Alexandra Ter, Singapore 119933",
+      "location": {
+        "lat": 1.2757736,
+        "lng": 103.7975679
+      },
+      "rating": 4.9,
+      "userRatingsTotal": 405,
+      "countryCode": "SG",
+      "types": [
+        "cocktail_bar",
+        "bar",
+        "point_of_interest",
+        "manufacturer",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-20-03-01.jpg",
+        "photos/2026-12-20-03-02.jpg",
+        "photos/2026-12-20-03-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Gloria Koh",
+          "rating": 5,
+          "text": "Really enjoyed the gin tour at Brass Lion Distillery! 🍸\nBig thanks to Aileen for the detailed and interesting tour! Loved hearing the story behind how the founder started the distillery and the effort put into creating a unique local gin that truly represents Singapore. 🇸🇬\nTheir gins really stand out, especially the Jasmine Pearl Gin and Hawthorn Gin, which were my favourites!\nA great experience and definitely worth a visit! Highly recommended!",
+          "relativeTime": "in the last week"
+        },
+        {
+          "author": "Armand Izzaq",
+          "rating": 5,
+          "text": "Had such an amazing experience at Brass Lion Distillery!\n\nEileen brought us through the distillery tour and made the whole experience incredibly insightful and engaging. It was super cool learning more about the distilling process, the different botanicals used, and the story behind Brass Lion.\n\nWe also had a cocktail-making experience with Henrick, where we got to make our own Singapore Sling. He guided us through the process and made the entire session really fun and enjoyable!\n\nWould definitely recommend this experience to anyone looking for something fun and unique to do in Singapore.\n\nThank you so much to Eileen, Henrick and Dems for the wonderful hospitality and experience. Really appreciate all of it, it was such an incredible experience!",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "Patricia Marie Jonnel Lazaro",
+          "rating": 5,
+          "text": "An absolute 10/10 experience! I booked the Distillery Tour & Singapore Sling Class and loved every second of it. The guides are incredibly well-informed, and I really appreciated learning about the rich history of the brand. The tasting at the end was easily the highlight, but drink at your own risk—they are definitely not holding back on the pours! 😉 Highly recommend if you want to learn a lot and buzz a little.",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "Michael Motet Hansen",
+          "rating": 5,
+          "text": "Did you know that Singapore has a Gin distillery?\n\nWe just experienced this and it was quite a delicious experience.\n\nWe came to the Brass Lion expecting to learn a bit about gin. Aileen introduced us to how we can make our own singapore sling - imagine this drink was made for the ladies in singapore back in the day😉\n\nThe amount of alcohol in this drink is quite a lot- please do experience this.\n\nAnd then we had the tour of the distillery, and learned how the process works.\n\nEnded tasting 8 different variations of gin tastes.\n\nTipsy and awesome 🙌",
+          "relativeTime": "5 months ago"
+        },
+        {
+          "author": "ain norman",
+          "rating": 5,
+          "text": "What an incredible experience at Brass Lion Distillery! My husband and I attended the Gin School and had a fantastic time. From learning about gin and tasting different expressions to creating our own bespoke blends, every part of the experience was fun and engaging.\n\nA special shoutout to our ginstructor, Marta, whose passion, knowledge, and energy made the session truly memorable.\n\nWe also had the pleasure of chatting with Satish, one of the co-founders, and loved hearing more about the story behind Brass Lion.\n\nHighly recommend the Gin School for anyone looking for a unique experience. Thank you to the entire Brass Lion team. We’ll definitely be back!",
+          "relativeTime": "5 months ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJdw9r2-wa2jERGnTgPE-UVEg",
+      "name": "Daisy's Dream Kitchen",
+      "address": "131 Rifle Range Rd, #01-01 Temasek Club, Singapore 588396",
+      "location": {
+        "lat": 1.3467717,
+        "lng": 103.78044930000002
+      },
+      "rating": 4.4,
+      "userRatingsTotal": 538,
+      "countryCode": "SG",
+      "types": [
+        "restaurant",
+        "point_of_interest",
+        "food",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-20-04-01.jpg",
+        "photos/2026-12-20-04-02.jpg",
+        "photos/2026-12-20-04-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "wan wong",
+          "rating": 5,
+          "text": "Another excellent Peranakan restaurant serving rich, flavorful, and well-balanced dishes. The food may not be particularly spicy, but it certainly delivers on flavor.\nKueh Pie Tee: Absolutely delicious! Almost too good to be an appetizer because once you start eating, it's hard to stop.\nBeef Rendang: One of my favorite dishes. The beef and spice blend complement each other beautifully, creating a rich, aromatic, and deeply flavorful dish. It pairs exceptionally well with coconut rice — a perfect combination.\nNgoh Hiang: Equally delicious, with generously sized pieces that make every bite satisfying.\nAll the other dishes we tried were delicious as well, especially when enjoyed with rice.\n\nThe restaurant has a warm, cozy, and homely atmosphere, making you feel as though you're enjoying a dinner in someone's home.\n\nThe only minor drawback is that the restaurant is a little difficult to find. A few more directional signs would be helpful, particularly for first-time visitors.\nOverall, a wonderful dining experience and definitely worth a visit for anyone looking to enjoy authentic Peranakan cuisine.",
+          "relativeTime": "in the last week"
+        },
+        {
+          "author": "Malcolm Tan",
+          "rating": 5,
+          "text": "I’m Baba myself, and have eaten at this restaurant at least once before. I came here with a friend today, as you can’t order much when you’re eating alone. The food is superb. The Babi Buah Keluak was melt in the mouth good, and the buah keluak tasted great. We also had the Nyonya Chap Chye (kudos for the cabbage still retaining a bit of crunch), Ngoh Hiang (really good as well, with large chunks of prawn), and one bowl of Bakwan Kepiting (warm and refreshing). I will definitely come again.",
+          "relativeTime": "a week ago"
+        },
+        {
+          "author": "zhao li",
+          "rating": 5,
+          "text": "very delicious and authentic Peranakan food. run by a genuine and passionate team, with all dishes made from scratch. the beef rendang was exceptional, and so was the buah keluak. I don’t usually like buah keluak, but this was very enjoyable for me – the taste was not too strong, but just right. the sambal belachan was also extremely fragrant. will definitely be back to try other dishes!",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Raymond Wu",
+          "rating": 5,
+          "text": "Ordered the curry fish head, otah otah and fish maw soup, along with chendol and Bo Bo Cha Cha. The food was spectacular. One of the few restaurants that uses “Ang ko Li”. Fish was fresh and the curry was very addictive. Definitely one of the best Peranakan restaurants locally.",
+          "relativeTime": "in the last week"
+        },
+        {
+          "author": "Melmeleats",
+          "rating": 3,
+          "text": "Got the set for 2 but was quite surprised by the small portions of food meant for sharing purpose. Curry chicken and Assam chicken sauce was little and they can be thicker also. The soups…. Was quite surprised to see it’s just a small bowl also. Sambal was really good tho. As well as their Ngoh hiang w crunchy chestnut & sweet onion…",
+          "relativeTime": "4 months ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJb2rqW_QT2jER7YXim6RgJN8",
+      "name": "Heli Rock Cafe",
+      "address": "311 Sembawang Rd, Singapore 757752",
+      "location": {
+        "lat": 1.4177876,
+        "lng": 103.81772629999999
+      },
+      "rating": 3.3,
+      "userRatingsTotal": 54,
+      "countryCode": "SG",
+      "types": [
+        "cafe",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-20-05-01.jpg",
+        "photos/2026-12-20-05-02.jpg",
+        "photos/2026-12-20-05-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Ben Aw",
+          "rating": 5,
+          "text": "Very spacious and airy place with well spaced seating and tables. Plus there’s lots of free parking space.\nFood wise, it is absolutely amazingly delicious. Headed by a new chef serving a good mix of western, asian fusion economical dishes. Sauces are also a highlight here, confirm guarantee plus chop can fight with those big restaurants.\nOpens only for breakfast and lunch from Mon-Fri.",
+          "relativeTime": "11 months ago"
+        },
+        {
+          "author": "Ng Yew Chong",
+          "rating": 5,
+          "text": "Open to public. Nice dining place with one stall selling nice Nasi lemak and dishes, another stall selling drinks, nice curry puffs and tea eggs! Very yummy with good service. Reasonably priced with one dining area with aircon.\n\nOpens on weekdays AM to lunch time.",
+          "relativeTime": "11 months ago"
+        },
+        {
+          "author": "C.K ONG",
+          "rating": 3,
+          "text": "Reserved for RSAF personnel. Nothing much inside except a small canteen stall selling drinks and buns/bread. There is a mixed rice and vegetables stall next door....seriously nothing here.....",
+          "relativeTime": "5 years ago"
+        },
+        {
+          "author": "Daniel Chua",
+          "rating": 3,
+          "text": "No idea, entry is for 3SG personnel and above, which means that it ain't accessible to everyone. I guess it's okie given that the canteen stall is decent and does serve to all other ranks...",
+          "relativeTime": "7 years ago"
+        },
+        {
+          "author": "Ed Tan",
+          "rating": 1,
+          "text": "Took a 4yr break from drinking coffee at this location and i decided to try it again. It is still the most awful coffee i have tasted. Try it so that you can set your marker for the worst coffee ever.",
+          "relativeTime": "7 years ago"
+        }
+      ]
+    }
+  ]
+}
