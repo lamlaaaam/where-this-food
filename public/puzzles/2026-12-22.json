@@ -1,0 +1,285 @@
+{
+  "source": "daily",
+  "date": "2026-12-22",
+  "seed": "2026-12-22",
+  "places": [
+    {
+      "placeId": "ChIJiQfFbqoT2jERlFGR8F1V0dE",
+      "name": "Amigo's",
+      "address": "131 Marsiling Rise, #01-206 Block 131, Singapore 730131",
+      "location": {
+        "lat": 1.4385093,
+        "lng": 103.7782237
+      },
+      "rating": 2.8,
+      "userRatingsTotal": 43,
+      "countryCode": "SG",
+      "types": [
+        "restaurant",
+        "point_of_interest",
+        "food",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-22-01-01.jpg",
+        "photos/2026-12-22-01-02.jpg",
+        "photos/2026-12-22-01-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "boon yang",
+          "rating": 5,
+          "text": "I've been visiting this stall for over two years now, and I always enjoy their delicious aglio olio. Their chili adds a wonderful touch that amplifies the flavors. I think their Aglio Olio tastes even better than some restaurants! If you're a fan of Western cuisine, I highly recommend stopping by this stall—you'll be glad you did.",
+          "relativeTime": "3 months ago"
+        },
+        {
+          "author": "Sahira Zeinoudine",
+          "rating": 1,
+          "text": "I ordered lasagne and while waiting to collect my order today, I witnessed an employee accidentally drop a piece of chicken on the floor. Instead of discarding it, the employee continued preparing and serving it to a customer. This was very disappointing to see and raises serious concerns about food hygiene and safety. I hope the management takes this feedback seriously and reinforces proper hygiene practices with staff.",
+          "relativeTime": "7 months ago"
+        },
+        {
+          "author": "Linda Begum",
+          "rating": 2,
+          "text": "Ordered a packet of fries to go. Not my 1st time ordering this but this time I was given cold hard fries even after making me wait for 10mins. Usually the fries will be piping hot as I wld usually ordered mine without salt. So disappointing! Changed mgmt to Kimly so no longer serve piping not fries is it Amigos! 😞",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Sabby Wabby",
+          "rating": 5,
+          "text": "I lived around the area for about 3 years and so far my experience had been good. Not really top notch service but pretty decent.\n\nMy usual orders are usually the chicken and fish dishes. The chicken dishes portion usually come with a big slab of chicken. Really worth your money. As for the fish and chips, it tastes okay but would love to have more fries with them.\n\nI wanted to get the thai chilli/lemon fish with rice but they don't have that anymore (hope they will edit the menu because the label is still on it). They were able to substitute to fish, fries and rice. I was really surprised, the fish is really huge! Totally worth my money.\n\nOverall my experiences had been good. Decent food with decent service.",
+          "relativeTime": "6 years ago"
+        },
+        {
+          "author": "Alvin Alvin",
+          "rating": 1,
+          "text": "Order chicken wings ask the worker metal fork He say you see there if no more metal fork then is no more. Use plastic fork. No more next time to come here to eat.",
+          "relativeTime": "a year ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJEVNVVdUW2jERXR4u8foaFYc",
+      "name": "The Lookout",
+      "address": "180 Island Club Rd, Lobby Level The Singapore Island Country Club, Singapore 578774",
+      "location": {
+        "lat": 1.3605821999999999,
+        "lng": 103.8194007
+      },
+      "rating": 4.4,
+      "userRatingsTotal": 84,
+      "countryCode": "SG",
+      "types": [
+        "bistro",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-22-02-01.jpg",
+        "photos/2026-12-22-02-02.jpg",
+        "photos/2026-12-22-02-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Elaine C",
+          "rating": 5,
+          "text": "Fabulous place to get local fare for a relaxing breakfast. The curry for the roti was excellent; the sambal balacan exceptional for the cheung fun and in the nasi lemak; and the kaya authentic. The panoramic view of the golf course and gentle breeze did not hurt.",
+          "relativeTime": "10 months ago"
+        },
+        {
+          "author": "YT Teo",
+          "rating": 5,
+          "text": "The food at The Lookout is always very nicely prepared and caters to the healthier palate. Not too oily or salty, just right for our family.\n\nOn weekends, service can get a little hectic due to the crowd, but during weekdays and off-peak hours the team is very friendly and cheery. Veteran staff will always make sure you are well-taken care of.\n\nAfter a recent overhaul, it is more airy and breezy. On lazy weekdays, it is a nice place to just let the mind slow down and enjoy a cuppa.",
+          "relativeTime": "3 years ago"
+        },
+        {
+          "author": "Shubham",
+          "rating": 1,
+          "text": "Terrible experience at the bistro. There were only 3 people in the whole bistro when I went on a tired evening and tried to order.\n\nI was rejected on the basis of membership after I sat down and was preparing to order.\nI don't see any reason why service was blatantly rejected even when I'm a paying customer just trying to have a small meal before heading back.\n\nI wish they charged non-member prices for visitors like some other clubs.\nI left hungry and annoyed.\n\nBeing a Singaporean and going to a \"Singapore Island\" club located in the heart of Singapore apparently do not mean anything.",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "Carol Yuen",
+          "rating": 4,
+          "text": "Nice ambiance with cool breeze on a hot afternoon. We ordered Braised Duck Rice, Ham, Cold noodles and Ice Kachang. The cold noodles is under Japanese menu but it is actually Chinese cold noodles with mala flavour. It is quite misleading and we have feed back to the restaurant.",
+          "relativeTime": "4 years ago"
+        },
+        {
+          "author": "Thomas Ng",
+          "rating": 3,
+          "text": "A great place to chill and relax, tried the local delight. Laksa, fried beef kway teow, beef hor fan and the chendol. Must try. If the Chendol ice can be more fine, it will be perfect.",
+          "relativeTime": "4 years ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJTZ42GE0a2jERrFSs65LBDv0",
+      "name": "Hong Yun Food Pte Ltd",
+      "address": "73 Science Park Dr, Singapore 118254",
+      "location": {
+        "lat": 1.2905906999999999,
+        "lng": 103.789214
+      },
+      "rating": 3.7,
+      "userRatingsTotal": 48,
+      "countryCode": "SG",
+      "types": [
+        "restaurant",
+        "point_of_interest",
+        "food",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-22-03-01.jpg",
+        "photos/2026-12-22-03-02.jpg",
+        "photos/2026-12-22-03-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Chee Kin Fong",
+          "rating": 4,
+          "text": "There are about 11 stores selling in the place. Each selling different varieties with no overlapping. The taste is reasonably good and price is reasonable. Thought the place is packed during lunch time.",
+          "relativeTime": "9 years ago"
+        },
+        {
+          "author": "魚見Uomi",
+          "rating": 5,
+          "text": "Great place to get your lunch. Amazing cai png, ban mian, western food. Come before 1.30pm else most of the food selection are gone as they mainly cater to office lunch.",
+          "relativeTime": "8 years ago"
+        },
+        {
+          "author": "Aye Khine",
+          "rating": 3,
+          "text": "Get there for the first time today. The price range and food quality is good.",
+          "relativeTime": "7 years ago"
+        },
+        {
+          "author": "Datson Teo",
+          "rating": 4,
+          "text": "Westen food and chicken rice is good , i also like the coffee here",
+          "relativeTime": "6 years ago"
+        },
+        {
+          "author": "EleFan1528",
+          "rating": 5,
+          "text": "Food are nice, ample sitting places, lighting are bright and cozy.",
+          "relativeTime": "8 years ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJm46QTUUP2jERsjX_EL41IFA",
+      "name": "Hotpot Master Delivery",
+      "address": "30B Quality Rd, Singapore 618826",
+      "location": {
+        "lat": 1.3291387,
+        "lng": 103.7090975
+      },
+      "rating": 4.9,
+      "userRatingsTotal": 73,
+      "countryCode": "SG",
+      "types": [
+        "hot_pot_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-22-04-01.jpg",
+        "photos/2026-12-22-04-02.jpg",
+        "photos/2026-12-22-04-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "DT Sg",
+          "rating": 5,
+          "text": "We had the Laksa set delivered to our place. Specially curated for 4–5 persons (but the portions are so generous that it can easily feed 7–8 people). No need to worry about what to serve when hosting a gathering. Everything arrives ready for a satisfying hotpot feast at home. Rich broth, premium quality ingredients. Totally recommend this.",
+          "relativeTime": "5 months ago"
+        },
+        {
+          "author": "Amy Chong",
+          "rating": 5,
+          "text": "The hot pot food was fresh and delicious, and the soup base was exceptionally flavorful and of superior quality. The overall setup was thoughtfully arranged and presented an elegant fine-dining experience.\nSpecial commendation to the delivery personnel, Vijay, who was punctual, professional, and highly service-oriented. He did an excellent job with the setup, ensuring everything was arranged perfectly and ready for the event. Overall, it was a very pleasant experience, and I would highly recommend their service.",
+          "relativeTime": "6 months ago"
+        },
+        {
+          "author": "Jiajia Song",
+          "rating": 5,
+          "text": "We ordered a hotpot catering service for our office and it was such a special experience! Everything was brought directly to us, including the full table setting and service staff, so we could enjoy individual hotpots comfortably in the office.\n\nThe presentation was beautiful and the whole setup was very convenient. The hotpot ingredients were fresh and the soup broth was rich and flavourful.\n\nWhat impressed us most was that the service included almost everything you would normally get at a hotpot restaurant — drinks, dessert, dipping sauces, and all the hotpot essentials.\n\nIt really felt like having a hotpot restaurant brought right into our office! Great experience for an office gathering and everyone enjoyed it. Highly recommended! ⭐⭐⭐⭐⭐",
+          "relativeTime": "4 months ago"
+        },
+        {
+          "author": "Ellis Eng",
+          "rating": 5,
+          "text": "Good morning!\n\nI would like to take this opportunity to sincerely thank your staff member, VJ, for his outstanding work during the setup. My guests were particularly impressed by how he managed everything on his own. He even shared photos of some options from past events and went the extra mile to explain where I should place the tables to ensure the best dining experience for my guests. Hotpot Master clearly has an excellent employee in VJ!",
+          "relativeTime": "10 months ago"
+        },
+        {
+          "author": "Ahlong Long",
+          "rating": 5,
+          "text": "We recently ordered Gourmet Pot for our event from master hot pot and were very happy with the experience. The hot pot was delicious, with a good variety of ingredients, and everything was fresh and nicely prepared. The presentation was also very attractive, and the individual hot pots made it convenient for everyone to enjoy. The buffet setup was neat, beautiful and well organised, which made our event look even better. The service was excellent by vijay and helpful and professional. We ordered for a smaller number of pax this time but our guests enjoyed it so much that we will definitely order for more pax for our next event. Highly recommended master hot pot",
+          "relativeTime": "3 months ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJR4mBArAb2jERMQtZDkYdvhE",
+      "name": "99 Buona Vista Kitchen",
+      "address": "22 South Buona Vista Rd, Singapore 118156",
+      "location": {
+        "lat": 1.2804626,
+        "lng": 103.7867971
+      },
+      "rating": 4.2,
+      "userRatingsTotal": 518,
+      "countryCode": "SG",
+      "types": [
+        "chinese_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-22-05-01.jpg",
+        "photos/2026-12-22-05-02.jpg",
+        "photos/2026-12-22-05-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "J Y",
+          "rating": 5,
+          "text": "Had been going to this local quaint food stall for the past 13-14 years and food and service never fails. Its like my good to comfort food. They accept shopback and they still have my favourite Marmite chicken with egg rice. Highly recommended. Its comfortable for large gathering too without hurting the pockets. Menu was extensive too and easy to do take away. Car can just park at no charge there and walk over to eat. Open everyday too. Best!",
+          "relativeTime": "4 months ago"
+        },
+        {
+          "author": "Yiling Lai",
+          "rating": 4,
+          "text": "Today, Thursday 8 Jan 2026, I visited 99 Buona Vista Kitchen.\n\nGreat prices overall. I tried the fish slice soup with milk — very tasty, generous portion, and only $8.80 per bowl, which is really reasonable 😋\n\nThere are plenty of food choices here. The fried noodles were a bit too salty for my liking, but the sweet and sour pork and frog legs were just nice.\n\nDo come here for the food. Just note that the ambiance is like a typical coffee shop (no air-conditioning). If you’re looking for good food at affordable prices, this place is worth a visit.",
+          "relativeTime": "11 months ago"
+        },
+        {
+          "author": "lontongstroong",
+          "rating": 4,
+          "text": "Pretty popular zi char near its namesake, which is the infamous 99 hairpin bends of Buona Vista.\n\nHad a dinner with some of my friends here - by the time of our arrival there are several groups having their meals already. The eatery was an old school zi char place which is almost entirely semi-outdoor with strong fans everywhere. We had the flavorful free range chicken dish with ginseng, hor fun with more chicken, stir fried spicy beef, kailan with oyster sauce, and their signature dish hotplate tofu and veggies. All of them were very solid and the price was quite fair for the portions and quality. The dishes came rather quickly upon the order. All in all, it's a satisfying meal.\n\nJust an interesting random fact I found, it seems the place is also frequented by Japanese expats who crave local foods and often live around the West Coast and the stretch up to Haw Par Villa. So much so that they added the dishes name in not only Mandarin and English, but also Japanese.",
+          "relativeTime": "9 months ago"
+        },
+        {
+          "author": "Angelia Chen",
+          "rating": 5,
+          "text": "Delicious Food at Great Prices\nTried the fish slice soup with milk and it was very tasty, generous portion and only $5.50 per bowl, which is really reasonable! 😋\nThere are lots of food choices here, and the Hor fan sambal was a standout, so yummy with a unique flavor I’ve never had before. Really special!\nHighly recommend this place for the food. Just note that the ambiance is like a typical coffee shop (no aircon) but if you're here for good food at affordable prices, it’s definitely worth it!",
+          "relativeTime": "a year ago"
+        },
+        {
+          "author": "DP",
+          "rating": 5,
+          "text": "Pretty good Tze Char dish in South Buona Vista area. A lot of varieties on the menu that you can choose. What we have ordered were Salted Egg Pork Ribs, Hotplate Tofu with Seafood, Stir Fried Chicken with Black Bean Sauce, Fried Chicken Sliced with Salt and Pepper, Steamed Egg with Minced Meat, Sambal Sweet Potato Leaves.\nService was efficient, food came quickly not long after we ordered. Price were reasonable, decent portion, presentation quite good, and the taste was nice too. Recommended.",
+          "relativeTime": "2 years ago"
+        }
+      ]
+    }
+  ]
+}
