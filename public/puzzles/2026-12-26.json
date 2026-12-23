@@ -1,0 +1,304 @@
+{
+  "source": "daily",
+  "date": "2026-12-26",
+  "seed": "2026-12-26",
+  "places": [
+    {
+      "placeId": "ChIJt1LDjicZ2jERRV4OWTnu0ns",
+      "name": "freshpod sg - NCS Hub",
+      "address": "5 Ang Mo Kio Street 62, NCS Hub, Singapore 569141",
+      "location": {
+        "lat": 1.3877083,
+        "lng": 103.8442717
+      },
+      "rating": 4.8,
+      "userRatingsTotal": 67,
+      "countryCode": "SG",
+      "types": [
+        "supplier",
+        "manufacturer",
+        "restaurant",
+        "food",
+        "store",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-26-01-01.jpg",
+        "photos/2026-12-26-01-02.jpg",
+        "photos/2026-12-26-01-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Sana Lakshmi",
+          "rating": 5,
+          "text": "I like meeting the sales team and collecting ALL the vegetable plushies from the lucky draw 😂\n\nAlso the food is great and perfectly fresh daily, you can portion out 2 or 3 meals to fortify your normal cafeteria takeouts with fresh and tasty ingredients, making it value for money.\n\nAs a cold dish, you do not have to eat the huge salad bowl in one sitting! It can be easily stored and reheated.\n\nPs. I'm the one making RoboCop jokes at the machine 😂",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Lim Yu Xin",
+          "rating": 5,
+          "text": "Encountered some problems while ordering the food but the service was quick and good. The team was able to help me resolve the issue. Food is good too, love that there is nutritional information shown when we order. Will order it again!",
+          "relativeTime": "3 weeks ago"
+        },
+        {
+          "author": "wuuyeahh",
+          "rating": 5,
+          "text": "lovely meal! I enjoyed the protein bowl very much and the portion is just nice for me :)))",
+          "relativeTime": "8 months ago"
+        },
+        {
+          "author": "Li Ping Lee",
+          "rating": 5,
+          "text": "Super fresh, wholesome and satisfying! Best part - the price point. It’s hard to find healthy bowls under $10 anywhere in Singapore now, and this one was only $8 with a substantial portion.\nLove the ordering experience- it was fun and seamless",
+          "relativeTime": "a year ago"
+        },
+        {
+          "author": "Vivien",
+          "rating": 5,
+          "text": "Great experience and sharing by Tuan.\nThe bowls looks amazing and delicious!\nIt does taste good too!\nLove that they are in theme for CNY on their screen.",
+          "relativeTime": "10 months ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJG7G_SbQe2jER-JTj3hW4Q80",
+      "name": "Mykonos On The Bay",
+      "address": "31 Ocean Way, #01-10 Quayside Isle, Sentosa Cove, Singapore 098375",
+      "location": {
+        "lat": 1.247028,
+        "lng": 103.84222059999999
+      },
+      "rating": 4.5,
+      "userRatingsTotal": 771,
+      "countryCode": "SG",
+      "types": [
+        "greek_restaurant",
+        "steak_house",
+        "seafood_restaurant",
+        "meal_delivery",
+        "food_delivery",
+        "mediterranean_restaurant",
+        "meal_takeaway",
+        "european_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-26-02-01.jpg",
+        "photos/2026-12-26-02-02.jpg",
+        "photos/2026-12-26-02-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Stefano Perlusz",
+          "rating": 5,
+          "text": "Had a really good dinner at Mykonos On The Bay. The seafood was very fresh and the quality was good. We had the grilled octopus, prawns saganaki and some grilled seafood, and everything was nicely cooked with good, simple flavours. I particularly liked the octopus and the prawns.\nThe food is definitely better than what I had at Estiatorio Milos at MBS. Milos felt too pretentious for what it delivered, whereas here the food is more relaxed and, honestly, more enjoyable.\nThe location by the bay is also pleasant, especially in the evening. Service was friendly and the whole place has a nice, relaxed atmosphere. Nothing overly fancy or complicated, just good Greek food with fresh ingredients. I would happily come back, especially for the seafood.",
+          "relativeTime": "3 months ago"
+        },
+        {
+          "author": "Escilpe",
+          "rating": 4,
+          "text": "Greek was not my common cuisine but it went surprisingly well. The chicken skewers are very tender and juicy , highly recommended. Was told the egg plant is a traditional dish which didn’t disappoint .",
+          "relativeTime": "3 weeks ago"
+        },
+        {
+          "author": "Thiri Myo Htet",
+          "rating": 5,
+          "text": "Amazing Greek food with authentic flavours. Main portions are generous. Watermelon salad is unique and very refreshing. Meats are grilled to perfection. Staffs are very friendly, attentive and made us feel very welcome. 100% recommended.",
+          "relativeTime": "6 months ago"
+        },
+        {
+          "author": "Y",
+          "rating": 5,
+          "text": "We had a wonderful dining experience at Mykonos on the Bay! The food was delicious, and the beautiful waterfront setting made it a perfect place to enjoy a relaxing meal with friends and family.\n\nA special thank you to Saini and Monica for their warm hospitality and attentive service. They made us feel very welcome and well looked after throughout our meal.\n\nGreat food, lovely ambience and excellent service. We thoroughly enjoyed our time here and would definitely come back. Highly recommended!",
+          "relativeTime": "2 weeks ago"
+        },
+        {
+          "author": "Stephanie Lim",
+          "rating": 5,
+          "text": "Excellent service and delicious food. Highly recommend the dip platter, pita bread, grilled octopus and grilled cheese. Attended by Monica and Sainim on 14 June 2026. Saini was very attentive and helpful during our visit. We'll definitely be back again for authentic Greek food. $120+ for 2 adults 1 child.",
+          "relativeTime": "6 months ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJw3lZ6ccb2jERiNboEqNCFic",
+      "name": "Vineyard at HortPark",
+      "address": "33 Hyderabad Rd, #02-02 Hortpark, Singapore 119578",
+      "location": {
+        "lat": 1.2788036,
+        "lng": 103.8011657
+      },
+      "rating": 4.5,
+      "userRatingsTotal": 2240,
+      "countryCode": "SG",
+      "types": [
+        "french_restaurant",
+        "wine_bar",
+        "bistro",
+        "european_restaurant",
+        "bar",
+        "restaurant",
+        "point_of_interest",
+        "food",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-26-03-01.jpg",
+        "photos/2026-12-26-03-02.jpg",
+        "photos/2026-12-26-03-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Ivy Goh",
+          "rating": 5,
+          "text": "amazing french food and lovely ambience! we especially loved the escargot and beef bourguignon which was sooo tender and flavourful. the service crew was very welcoming and friendly. definitely a good place for date nights or occasions. thank you for the little gifts and complimentary birthday tart :)",
+          "relativeTime": "a week ago"
+        },
+        {
+          "author": "Jazz Goh",
+          "rating": 5,
+          "text": "Had a wonderful dining experience at Vineyard at HortPark! The food was delicious, beautifully presented, and enjoyable. The ambience was lovely, making it a great place to relax and enjoy a nice meal.\n\nA special shout-out to Clarence and Joelle for their excellent service. Both were warm, friendly, attentive and genuinely welcoming throughout our visit.\n\nThank you for making our dining experience so pleasant and memorable. Will definitely be back again! Highly recommended! 😊",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Ngan Le Nguyen",
+          "rating": 5,
+          "text": "We dined here using the Amex Dinner for 2 offer and had a great experience!\n\nA special shoutout to Danial, who was incredibly friendly and helpful. My husband had an issue with his card, and Danial really went above and beyond to help us resolve it. We truly appreciated his patience and support.\n\nThe food was delicious, and the portions were very generous as well. Overall, a lovely dining experience. Highly recommended! 😊",
+          "relativeTime": "3 months ago"
+        },
+        {
+          "author": "Vina Vina",
+          "rating": 5,
+          "text": "Went to Vineyard HortPark for their French buffet to celebrate my husband’s birthday, and we had a wonderful experience! 🎂\nThe food was great, and everything was so yummy! Our favourites were the kelong mussels, vegetable soup, garlic bread, and chicken leg. The portions are very generous, so I would recommend requesting smaller portions when ordering first, so you can try a variety of dishes before deciding what to have more of.\nThe staff were very friendly, helpful, and attentive, which made the experience even more enjoyable. The restaurant is also surrounded by beautiful, lush greenery, making it a lovely and relaxing place to dine. You can even take a leisurely walk around HortPark after your meal.\nOverall, a great dining experience with delicious food, generous portions, friendly service, and a relaxing atmosphere. Highly recommended for a special occasion or a nice meal with family and friends! 🌿❤️",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "Yunn Jia Ng",
+          "rating": 5,
+          "text": "We got married at Vineyard last year and returned today, 1 year later, to celebrate our 1st wedding anniversary. The food was as good as we remembered it, and the atmosphere still as cozy. The team (Danial and Raj) was also very hospitable, constantly checking in to ensure that we had everything we needed. Would highly recommend Vineyard for family meals, or better still, weddings! Greatest perk is that you can return here to relive the special day every year 🥰",
+          "relativeTime": "3 weeks ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJSwSme6Ub2jEREIGwgbTt1Rs",
+      "name": "KitchenBASE @ Clementi",
+      "address": "25 Pandan Crescent, Basement, Singapore 128477, Singapore 128477",
+      "location": {
+        "lat": 1.3072727,
+        "lng": 103.7573384
+      },
+      "rating": 3.3,
+      "userRatingsTotal": 21,
+      "countryCode": "SG",
+      "types": [
+        "meal_delivery",
+        "meal_takeaway",
+        "food_delivery",
+        "shipping_service",
+        "restaurant",
+        "point_of_interest",
+        "food",
+        "service",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-26-04-01.jpg",
+        "photos/2026-12-26-04-02.jpg",
+        "photos/2026-12-26-04-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Low Bao Heng",
+          "rating": 3,
+          "text": "Amazing. Came to collect my self-pick up order. Like what others had commented, there’s no/poor network. Overall an interesting experience.",
+          "relativeTime": "3 years ago"
+        },
+        {
+          "author": "TT YL",
+          "rating": 1,
+          "text": "Ordered through Jollibee app and went to this ulu location at 25 Pandan Crescent to collect. Patiently waited for order number to be displayed. Many grab/food panda riders have collected and left. After 30minutes or so, decided to check with the only visible staff behind the closed window counter. Her immediate reply was that we were supposed to approach her. (How would we know that? We assumed ours were in line since we ordered through app. App status showed processing)\n\nNetwork was terrible at basement, only Singtel works unstably. Starhub/Giga nothing at all.\n\nAlthough staff could see us from her seat, she made NO initiative/attempt to assist 1st time visitors. She was in her own world.\n\nAfter approaching the staff, we waited again... a few more collections took place but ours still no news.\n\nWe wasted 1 hour plus there.\n\nConcept is good but location at B1 isn't ideal, staff's service level need improvement as well.",
+          "relativeTime": "3 years ago"
+        },
+        {
+          "author": "Mohamad Huzaifahh",
+          "rating": 5,
+          "text": "Cool places with wifi.. easy to pick up  great service by the lady at the counter. She was so helpful to track my order number and went to the kitchen and check immediately 👍🏻.",
+          "relativeTime": "2 years ago"
+        },
+        {
+          "author": "Muhammad Hafiz",
+          "rating": 1,
+          "text": "No wifi no line in there , no auto give rider wifi",
+          "relativeTime": "3 years ago"
+        },
+        {
+          "author": "Tan fujing",
+          "rating": 1,
+          "text": "Horrible wait time for jollibee, counter staff is non existent . Supposed to be fast food rather be slow food waited 1hr for just 2 meals reasonable ?  Think teice before ordering from this rubbish establishment",
+          "relativeTime": "a year ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJPQO7oP4X2jERK-PtxHl3UyE",
+      "name": "Burger King Hougang RiverCourt",
+      "address": "377 Hougang Street 32, #01-01/18, Hougang RiverCourt, Singapore 530377",
+      "location": {
+        "lat": 1.3632121,
+        "lng": 103.89523009999999
+      },
+      "rating": 4.8,
+      "userRatingsTotal": 1541,
+      "countryCode": "SG",
+      "types": [
+        "fast_food_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2026-12-26-05-01.jpg",
+        "photos/2026-12-26-05-02.jpg",
+        "photos/2026-12-26-05-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Jam Jam",
+          "rating": 5,
+          "text": "Nice warm food and great atmosphere. Friendly and helpful staff too!",
+          "relativeTime": "in the last week"
+        },
+        {
+          "author": "Faizal Abdullah",
+          "rating": 5,
+          "text": "Ambience was excellent, food was delicious. One of the staffs, Flor, gave us BK coupons for further savings. Very thoughtful & helpful staff. Has been our weekly visits.",
+          "relativeTime": "4 months ago"
+        },
+        {
+          "author": "thingaway",
+          "rating": 5,
+          "text": "was amazing. had a really really great time here. service was friendly",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Nutrition Disease",
+          "rating": 5,
+          "text": "Cool. Any way here's a pic of my plant based burger!... Just take note for plant based eaters BK is a flexitarian restaurant.",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "R Neo",
+          "rating": 1,
+          "text": "Ordered from kiosk, no one seems to prep my order. After awhile a staff start to prep delivery order slowly while the rest just act busy. Manager constantly on the phone. One staff finally realise my whopper was forgotten in the microwave. When I received it was soggy. All the bins are overflowing no one bother to clear. Never coming back.",
+          "relativeTime": "4 months ago"
+        }
+      ]
+    }
+  ]
+}
