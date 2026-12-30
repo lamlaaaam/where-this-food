@@ -1,0 +1,289 @@
+{
+  "source": "daily",
+  "date": "2027-01-02",
+  "seed": "2027-01-02",
+  "places": [
+    {
+      "placeId": "ChIJlx8sfAAb2jERx1qPvLb5Xjk",
+      "name": "Ah Ma Chi Mian 阿嬷吃麵",
+      "address": "293 Holland Rd, Singapore 278628",
+      "location": {
+        "lat": 1.3175778999999999,
+        "lng": 103.78585659999999
+      },
+      "rating": 2.8,
+      "userRatingsTotal": 15,
+      "countryCode": "SG",
+      "types": [
+        "noodle_shop",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2027-01-02-01-01.jpg",
+        "photos/2027-01-02-01-02.jpg",
+        "photos/2027-01-02-01-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Cookie Monster",
+          "rating": 4,
+          "text": "It's a pretty decent bowl of noodles and soup at $8. The liver was actually perfectly cooked, the meat and fish balls seem hand made (probably machine or factory made) but were pretty good. I asked the \"chef\" not to overcook the noodles and it turned out fine as well. Lunch on 11 Nov here so got to give some credit to the lady who cooked this.",
+          "relativeTime": "a year ago"
+        },
+        {
+          "author": "Claire K",
+          "rating": 2,
+          "text": "idk whose ah ma this chain belongs to or was named after, but if i’m the ah ma, i will be sad that i live so long only for my legacy to be the way it is now - with this outlet lol\n\nordered 7 bowls of noodles for dinner — of which 2 were non-spicy prawn noodles for the old folks. but we got both noodles spicy.\n\nwe had to end up swapping our dinner around and basically half the table didn’t get to eat what they wanted.\n\nour fault for not checking, but i’m not surprised they get our order wrong, since  the dude working is always not meticulous with his job.\n\n(we live across the road so it’s not our first time ordering from here)\n\nnoodles barely seasoned, but soup stock is alright. noodles definitely not QQ at all. pork ribs are solid cold. at least rinse it in the soup stock or something. fishball noodle soup tasted more MSG than anything else.\n\npackaging for the regular fishball noodles are good. hopefully the dry prawn noodles can follow the same packaging.\n\nunfortunately we’ll probably keep this place as a last resort option moving forward, despite it literally being across the road from us.",
+          "relativeTime": "7 months ago"
+        },
+        {
+          "author": "Gargleblaster",
+          "rating": 4,
+          "text": "The set I ordered was so huge I thought they wrongly gave me a double serving. Ordered the dried scallop mee sua and the liver soup. It’s expensive but they are very generous. I couldn’t finish it in the end. But a decent meal. Not bad.",
+          "relativeTime": "a year ago"
+        },
+        {
+          "author": "SChan",
+          "rating": 3,
+          "text": "I thought felt the meatball noodle was soso, ordered the meatball noodle without chili\n- Noodle was just noodle and black sauce (no vinegar), taste was abit one dimensionsional I felt but maybe this was the intention\n- Soup was salty, but the meatballs were okay",
+          "relativeTime": "a year ago"
+        },
+        {
+          "author": "Floyd Lee",
+          "rating": 3,
+          "text": "I feel that the standard of the meepok at [Ah Ma Chi Mian] has been declining, that said, it's still a competent bowl. Unfortunately, the fairly new food court at Jelita has already seen a few closures and stall changes.",
+          "relativeTime": "a year ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJAwFUL6QQ2jERRnZAgGX_g1k",
+      "name": "Greenwood Fish Market | Seafood Restaurant & Market in Bukit Timah",
+      "address": "34 & 38 Greenwood Ave, Singapore 289236",
+      "location": {
+        "lat": 1.3317747,
+        "lng": 103.806434
+      },
+      "rating": 4.4,
+      "userRatingsTotal": 2726,
+      "countryCode": "SG",
+      "types": [
+        "seafood_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2027-01-02-02-01.jpg",
+        "photos/2027-01-02-02-02.jpg",
+        "photos/2027-01-02-02-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Bryan B Leong",
+          "rating": 4,
+          "text": "Nice quiet dinner. We pre-booked so almost no waiting time as we arrrived a few minutes early.\n\nManaged to find parking along the road probably because it is a week night. Not sure about parking on weekends.\n\nQuaint and quiet neighbourbood. Several other reataurants along the row of shophouses. There is even a small ColdStorage and an NTUC Fairprice Finest",
+          "relativeTime": "2 weeks ago"
+        },
+        {
+          "author": "Vchong cl",
+          "rating": 5,
+          "text": "First time visit and enjoyed the experience. Staff were patient, attentive and helpful. No issues trying to get someone at anytime. The seafood pasta was amazing portion size was good. The warm moist cake paired with the ice cream was to die for and would go back just for this dessert!!",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "L S",
+          "rating": 3,
+          "text": "All food items were excellent. We were given a table 2 doors from Main restaurant although booked 2 weeks ahead. Customer should be advised as we were celebrating a special occasion. I called to confirm (after getting no reply on whatsapp). Waited one hour for food and difficult to flag the staff as they were busy. The staff did NOT explain the delay but gave complimentary desserts afterwards. I felt that communication and our experience was poor. Waitress disappeared after telling us she had to check on availability of cocktail. We are unlikely to come back (even though the food was excellent).",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Hsien Yung Tay",
+          "rating": 5,
+          "text": "The real star of our visit to Greenwood Fish Market was the 14th World Oyster Festival, celebrating an impressive 25 varieties of oysters from 9 different countries. It was a fantastic opportunity to sample such a diverse selection, with each oyster on the tasting platter offering its own unique flavour, texture and character. Their freshness was simply exceptional, with every oyster tasting wonderfully clean, briny and vibrant.\n\nThe oysters were served with a classic mignonette of red wine vinegar and eschallots, adding a bright, tangy acidity that beautifully complemented the oysters’ natural brininess without overpowering their delicate flavours.\n\nThe chargrilled yellowtail was another highlight (fresh, beautifully charred on the outside, and wonderfully moist and tender inside). The smoky flavours from the grill brought out the fish’s natural sweetness perfectly.\n\nOverall, a fantastic seafood experience, with the World Oyster Festival making our visit particularly memorable. For oyster lovers, the sheer variety and freshness made this a standout experience.",
+          "relativeTime": "4 months ago"
+        },
+        {
+          "author": "T. Y.",
+          "rating": 2,
+          "text": "Lobster bisque was too salty and the Hot Seafood Platter was served lukewarm with the fried items turned soggy, probably due to the food sitting in the kitchen for too long with staff shortage or whatever. The squid in the platter tasted like rubber band that baffled me (we left most of it untouched as it was no point having to chew so hard). Mussels were not fresh and we also did not finish them. The clam vongole rated 1/5, mainly salt taste without any hint of seafood/clam sweetness, worst that I have tasted. Only the oysters were nice. Not worth the mid $200 dinner bill. A disappointing dining experience.",
+          "relativeTime": "4 months ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJI6xItYA92jERT8tFBTQojFo",
+      "name": "McDonald's Temasek Poly",
+      "address": "21 Tampines Ave 1, #30B-01-02 Temasek Polytechnic, Singapore 529757",
+      "location": {
+        "lat": 1.3445916999999998,
+        "lng": 103.9323374
+      },
+      "rating": 3.7,
+      "userRatingsTotal": 240,
+      "countryCode": "SG",
+      "types": [
+        "fast_food_restaurant",
+        "halal_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2027-01-02-03-01.jpg",
+        "photos/2027-01-02-03-02.jpg",
+        "photos/2027-01-02-03-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Prawnsalad1991",
+          "rating": 4,
+          "text": "This Macdonalds has no air conditioned seating, but plenty of outdoor seats in the shade. Nice to have breakfast / lunch here on a hot day. The food is served hot and crispy.\n\nThey have shorter opening hours than other outlets due to the obscure location (only convenient to come in from Bedok Reservoir or Temasek Polytechnic). However it is the best MacDonalds near Bedok / Tampines area with a garden view, sprawling green fields and fountains with tall trees in the background. More scenic than the new East Coast Park outlet.\n\nWaiting time can be slower than other outlets as the staff are not as efficient. For instance, opening time is 7:30am on a weekday, but they are still closed at 7:37am. Workers shouldn't take their own sweet time, as customers are already outside waiting.",
+          "relativeTime": "8 months ago"
+        },
+        {
+          "author": "Leia",
+          "rating": 3,
+          "text": "We waited 15 minutes for our food and then asked about it, only to find out it was packaged as a takeaway.\n\nThe new sausage McGrindle stack was delicious, and I preferred the slightly spicy potato pops to the original hashbrowns.",
+          "relativeTime": "a year ago"
+        },
+        {
+          "author": "John Martin",
+          "rating": 3,
+          "text": "❎ this is probably across all franchise outlets, the shrinking size, the increased price. particularly for the samurai burger -notice- the sauce is everywhere but on the burgers. patty is dry. ✅ tasty sauce would be more shiok if both patty and buns were adequately soaked lol 🆗 the shaker fries is consistent to say the least, though i would prefer crinkled cuts even at a smaller portion. the (jasmine?) green tea could be less sweet and tad bolder flavour.",
+          "relativeTime": "a year ago"
+        },
+        {
+          "author": "Awesome Ness",
+          "rating": 3,
+          "text": "⭐️⭐️⭐️ | A Rollercoaster of “Why Though?”\n\nOrdered the classic trio: Beef Quarter Pounder, fries, and a coffee with milk for about $9.50—basically the same price as any McDonald’s, just without the emotional comfort of knowing it’ll taste good.\n\nThe coffee was lukewarm, like it had been brewed during last week’s staff meeting and forgotten until I walked in. The fries were so salty, I’m convinced they were trying to prepare me for life’s disappointments. The Quarter Pounder? It was fine—just fine—like the food equivalent of someone saying “I’m okay” when they are clearly not.\n\nOverall, it wasn’t a disaster… but I definitely won’t be writing home about it. Unless it’s to ask why the fries tasted like they were seasoned by Poseidon himself.",
+          "relativeTime": "a year ago"
+        },
+        {
+          "author": "jonathan “Drfeelgood”",
+          "rating": 5,
+          "text": "Helpful staff even though they were very busy.\n\nThe payment kiosk had problems printing but the staff did what was necessary to get the order delivered.\n\nPlace was a little hot due to non air-conditioned sitting.",
+          "relativeTime": "3 years ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJJeuhJ_IX2jEREymYHSGqAVc",
+      "name": "Coriander Leaf @ Singapore Polo Club",
+      "address": "80 Mount Pleasant Rd, Singapore 298334",
+      "location": {
+        "lat": 1.3322629,
+        "lng": 103.8363351
+      },
+      "rating": 4.5,
+      "userRatingsTotal": 195,
+      "countryCode": "SG",
+      "types": [
+        "restaurant",
+        "food",
+        "bar",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2027-01-02-04-01.jpg",
+        "photos/2027-01-02-04-02.jpg",
+        "photos/2027-01-02-04-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Gavin T",
+          "rating": 5,
+          "text": "Not the first time to this restaurant but got to this branch in polo club. Came all the way as I was told that the Chijmes branch closed for. 2 years ago. (I used to go each time I travel to Singapore)\n\nThe menu has changed a bit but fortunately the Ray Fin was still there (came 100% for this. Still delicious a bit tender but also chewy, the sauce is a perfect match with southeast Asian touch with Sambal etc)\n\nWhat was a truly delightful surprise (in spite of the inconvenience due to the location), was the service.\n\nZai was the first touch point with a great smile and his energetic voice. Very friendly abd engaging. He took really good care of me.\n\nWinnie in the other hand, made really good cocktail even though I learned that she’s just a student working part time. She literally looked after the bar by herself but she did not disappoint including making a good tequila based surprise cocktail knowing that that is my favourite\n\nThe Ray Fin was as stunning as usual, the other food items were above average. But nothing cs. Beat the amazing service from Zai and Winnie.\n\nThank you both for the night and I am sure I will return again when next visiting Singapore\n\nUntil next time!",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "Ashley",
+          "rating": 1,
+          "text": "Disappointing Decline in Standards Over the Years\n\nHaving patronised the restaurant at the Polo Club on several occasions over the years, I must say that the overall experience has become increasingly disappointing.\n\nWhile the food is still relatively good, the standards have certainly declined compared to what they used to be. There was once a level of consistency and quality that made dining here something to look forward to, but unfortunately, that no longer seems to be the case. The food and overall dining experience simply aren’t quite what they once were.\n\nWhat I found particularly disappointing during my recent visit was witnessing someone vaping inside the restaurant itself. What made the situation even more surprising was learning that the individual was apparently the owner. If that is indeed the case, it raises serious questions about the level of professionalism and standards being upheld within the establishment. One would expect the management to set an example, particularly in an indoor dining environment where customers should be able to enjoy their meals comfortably.\n\nIt is a shame because this was once a place I genuinely enjoyed visiting. Good food alone does not define a good restaurant. Consistency, professionalism, attention to detail and respect for diners are equally important.\n\nI sincerely hope the management takes these concerns seriously and makes an effort to restore the standards that once made this restaurant worth returning to.",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "M T",
+          "rating": 5,
+          "text": "Really amazing food and service. Garlic naan shiok as hell. Coriander rice is mindblowing. The cumin lamb was A++++. Our server (1 Feb, 7pm), Chinese girl with brown hair and spectacles, was really attentive and helpful with lots of initiative. Great work!",
+          "relativeTime": "11 months ago"
+        },
+        {
+          "author": "M P",
+          "rating": 4,
+          "text": "It’s a nice place that oversees grass field\n\nService is quite slow even when I’m only customer. Strange when it’s sat afternoon\n\nFood is quite nice but portion very small. Mains are like appetiser sizing\n\nThe lamb chops are very nice. Tender and nicely marinated though quite spicy\n\nThe chicken momo I find it so so only. Skin too thick and flavor so so\n\nNice place to come but quite inaccessible",
+          "relativeTime": "9 months ago"
+        },
+        {
+          "author": "Kevin Ang",
+          "rating": 4,
+          "text": "A wonderful first experience at this much touted establishment with a large group of friends. Food was exquisite, full of flavours and spices that spoke of the chef’s imagination and thought put into them. Atmosphere was excellent set in the Polo Club. The only slight downside was being charged $100 (incl taxes) for 7 bottles of water, which a member of the party thought was complimentary when asked by the server “still or sparkling water?” As always, communication on both sides could have brought about more clarity that would result in a total positive experience rather than a “this place was great but…” taste in the mouth.",
+          "relativeTime": "2 years ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJwRt5Z9UR2jERlx4tm6NgfUQ",
+      "name": "Lazy Lizard - Upper Thomson",
+      "address": "906M Upper Thomson Rd, Singapore 787110",
+      "location": {
+        "lat": 1.3979554,
+        "lng": 103.8184663
+      },
+      "rating": 4.8,
+      "userRatingsTotal": 2048,
+      "countryCode": "SG",
+      "types": [
+        "western_restaurant",
+        "bar",
+        "restaurant",
+        "point_of_interest",
+        "food",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2027-01-02-05-01.jpg",
+        "photos/2027-01-02-05-02.jpg",
+        "photos/2027-01-02-05-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Sue T",
+          "rating": 5,
+          "text": "Had Ribeye, Spaghetti Arrabiatta, mushroom soup and onion rosti. My medium rare steak was PERFECTLY done and the peppercorn coating gave it a nice crunch without it being spicy. Highly recommended. Spaghetti was very good too, the way we like it, but just a tad sweet. Overall food quality was excellent. Just surprised by Chinese-speaking service staff who waved us to the table. But nice to have changed my fries to mash. Appreciate that water was sold at just $1 and she gave us 2 glasses of ice without us asking too. Will be back.",
+          "relativeTime": "a week ago"
+        },
+        {
+          "author": "Jaylene Hong",
+          "rating": 4,
+          "text": "A great bistro to enjoy ur meal and chill here. Kids friendly too! Recommend the crab pesto and oyster grilled cheese. A good 4.5/5 for both.\n\nTried bulgogi pork pizza i’ll give it a 3.5/5 sadly as the bulgogi flavours not prominent.\n\nTruffle rissoto 3/5\nKids pasta is on a smaller portion and not enough meat. 3.5/5 for kids.",
+          "relativeTime": "a week ago"
+        },
+        {
+          "author": "doxie",
+          "rating": 5,
+          "text": "The oysters were incredibly fresh and affordable. I would have preferred the sauces to be served on the side, with more sauce options available. The fries were served hot and crispy, and the salad was nicely coated with dressing. Overall, a satisfying meal and the environment is kid-friendly too :)",
+          "relativeTime": "2 weeks ago"
+        },
+        {
+          "author": "yixuan",
+          "rating": 4,
+          "text": "truffle mushroom soup was creamy n mushroomy and was my fave part of the meal. rack of pork was very nicely done. and it came with a whole head of garlic! mentaiko salmon don was ok only. salmon was on the drier side and I couldn’t really taste the mentaiko sauce",
+          "relativeTime": "3 weeks ago"
+        },
+        {
+          "author": "hai minh bui",
+          "rating": 5,
+          "text": "We love the food and the atmosphere of this place. Rack of pork is super tender and tasty, pasta is very well seasoned. The music is soft and chill enough to amplify the experience. Will definitely come back regularly!",
+          "relativeTime": "a month ago"
+        }
+      ]
+    }
+  ]
+}
