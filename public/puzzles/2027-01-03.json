@@ -1,0 +1,285 @@
+{
+  "source": "daily",
+  "date": "2027-01-03",
+  "seed": "2027-01-03",
+  "places": [
+    {
+      "placeId": "ChIJ248ngA0P2jERlUlQ1L9uBcM",
+      "name": "The Noob Coffee",
+      "address": "Blk 259 Boon Lay Dr, #02-519, Singapore 640259",
+      "location": {
+        "lat": 1.3456059999999999,
+        "lng": 103.70866319999999
+      },
+      "rating": 4.9,
+      "userRatingsTotal": 151,
+      "countryCode": "SG",
+      "types": [
+        "cafe",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2027-01-03-01-01.jpg",
+        "photos/2027-01-03-01-02.jpg",
+        "photos/2027-01-03-01-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Florian Parzhuber",
+          "rating": 5,
+          "text": "Such an interesting concept to have a cafe inside an HDB! The garlic tomato focaccia and Ceylon Latte are super tasty, especially liked how cinnamony the Ceylon Latte was. The staff is super friendly and helpful in explaining the different menu items and the overall experience is very cozy.",
+          "relativeTime": "5 months ago"
+        },
+        {
+          "author": "Morinosuke",
+          "rating": 5,
+          "text": "As my kids and I had a meal at Bok's Kitchen earlier, we headed to The Noob Coffee right after, just one bus stop away and on my list after checking it out on Google beforehand. Turns out it's a home-based matcha cafe, and the drinks were a pleasant surprise.\n\nI had my go-to order, matcha latte with strawberry yoghurt, which was flavourful and nice. My daughter had the pandan latte with a strong pandan flavour she loves, and my other daughter had the earl grey matcha with that soothing earl grey taste she was after.\n\nThey're only open on weekends, so glad I caught them. Happy to support another local business!",
+          "relativeTime": "4 months ago"
+        },
+        {
+          "author": "Divyanshu Mahajan",
+          "rating": 5,
+          "text": "Had read the CNA story when it came out and mentally noted about the home-cafe. Finally Visited on 08-02-2026\nLuckily we got seats and everyone else took it to go. We tried hot and cold matcha latte, strawberry X yogurt matcha, white coffee, Earl Gray shaken and slice of banana cake. Unfortunately the banana pudding and focaccia were sold out!\nThe drinks were made fresh to order and it showed in the flavour profile. I like that each drink was about enhancing the flavour with no additional funk. The hosts were descriptive with information and I thank them for the hospitality. Banana cake and matcha latte was a perfect pairing.",
+          "relativeTime": "10 months ago"
+        },
+        {
+          "author": "rachelll",
+          "rating": 5,
+          "text": "(invite; but only raw and honest opinions oki)\nvisiting the noob coffee marks my first HBB visit in the west! 😆😆\n\nhere’s what we got!\n🍵earl grey matcha (w oat milk)\nthe matcha’s intensity is impressive, very gao! interestingly, I found out that they actually make their own earl grey syrup. while it leans on the sweeter side so it might be a bit much for some, I found it to be the perfect counter-balance to the matcha’s earthiness. it rounds out the flavors so beautifully that you get all the richness without any harsh bitterness.\n\n☕️dirty earl (w oat milk)\nsince it was our first visit, the owner recommended their Earl Grey Coffee, which is one of the Noob’s favourites! think of it as a sophisticated, 'Ang Moh' Yuan Yang!! the blend of earl grey and coffee is spot on. my sister, who is a coffee addict, is absolutely obsessed with it ",
+          "relativeTime": "10 months ago"
+        },
+        {
+          "author": "Britney Go",
+          "rating": 5,
+          "text": "After eating this focaccia, I knew I had to drop the owners a message and a google review to rave about how amazing this was. I don’t eat focaccia a lot but I love garlic so much and this hit 10/10 no notes 💯 Sadly, we don’t live in the west if not best believeee we’ll be getting this often and bringing this to our friend gatherings to let them get a taste!! Will be back if we’re in the area again :)",
+          "relativeTime": "3 months ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJa1qEsWcV2jER5_9c61siV4Y",
+      "name": "De Sinn Chicken Rice at Yishun",
+      "address": "461 Yishun Ave 6, #01-16 Prime Court, Singapore 760461",
+      "location": {
+        "lat": 1.4288341,
+        "lng": 103.84999839999999
+      },
+      "rating": 3.2,
+      "userRatingsTotal": 136,
+      "countryCode": "SG",
+      "types": [
+        "restaurant",
+        "point_of_interest",
+        "food",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2027-01-03-02-01.jpg",
+        "photos/2027-01-03-02-02.jpg",
+        "photos/2027-01-03-02-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Master GC",
+          "rating": 1,
+          "text": "I personally enjoy the rice more than the chicken, so I usually order additional portions of rice as part of my meal.\n\nHowever, the shop seems overly money-minded and unreasonable, especially with its restrictions on ordering additional rice. I was told that I must order other items before I am allowed to add more rice, seemingly intended to push customers into purchasing full meals instead.\n\nIf the shop does not want customers to order additional portions of rice on their own, then why offer it as an add-on option in the first place? Or is the shop simply afraid of losing potential business from customers?\n\nThe shop unreasonably amended my order without my consent and refused to cancel it. Instead, they proceeded with the delivery, leaving me to pay delivery fees for an order that no longer meets my needs.\n\nThere should be clear and consistent guidelines on what customers are allowed to order, rather than imposing arbitrary restrictions.\n\nIt is honestly ridiculous that I was told I could only add plain rice instead of chicken rice 😂\n\nP.S.: You can set your own unreasonable rules when selling at your shop, but do note that when you are selling on the Grab platform, you are expected to abide by the platform’s rules and policies.\n\nI have reported this issue to Grab accordingly and received a full refund for the order. 😊",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "zel",
+          "rating": 3,
+          "text": "Ordered via Grab. 2 packets white chicken rice $12.60 incl delivery.\n\nRice was quite tasteless but chicken breast was still ok. Chilli a bit too spicy for me. It's ok for $5+ but it's not impressive.",
+          "relativeTime": "2 weeks ago"
+        },
+        {
+          "author": "Kenneth",
+          "rating": 1,
+          "text": "Owner is incredibly rude. Talks with brass and fake bravado. Thinks he’s all that good but he’s the only chicken rice stall there and therefore profited from the lack of competition. Now, seems like people are realising his food is bad, rice is oily but tasteless (strangest taste ever), chicken is small and extremely badly cut when you order a whole chicken. Order and eat at your own risk.",
+          "relativeTime": "5 months ago"
+        },
+        {
+          "author": "Haleemah Bee",
+          "rating": 5,
+          "text": "One of the best hainanese chicken will definitely come here again .service was superb\nPrice was so affordable",
+          "relativeTime": "4 months ago"
+        },
+        {
+          "author": "Lenry",
+          "rating": 1,
+          "text": "My experience is the same as other people who came here. The guy with long hair was more interested in attending to his delivery orders than me. I was standing there waiting to order to 15 minutes and he treated me like I was invisible. There was no one else in front of me and there was another customer queuing behind me. No courtesy to acknowledge and say that I had to wait a while (which I already knew and was just waiting patiently). When he finally decided to attend to me and take my order, he did so in a very aggressive and impatient tone. Eventually the chicken rice was below average. The rice had no fragrance and the chicken meat was dry.  Service lousy, food also lousy.",
+          "relativeTime": "a year ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJ8zToos4W2jERxon2YtEMhAM",
+      "name": "Casuarina Curry (Thomson)",
+      "address": "136-138 Casuarina Rd, Singapore 579526",
+      "location": {
+        "lat": 1.377113,
+        "lng": 103.828058
+      },
+      "rating": 3.9,
+      "userRatingsTotal": 4124,
+      "countryCode": "SG",
+      "types": [
+        "indian_restaurant",
+        "breakfast_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2027-01-03-03-01.jpg",
+        "photos/2027-01-03-03-02.jpg",
+        "photos/2027-01-03-03-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Elsie Lum",
+          "rating": 5,
+          "text": "Super hot and crispy prata, one of the best teh tarik, incredibly fresh fried fish and rich, flavourful mutton curry – absolutely delicious! Every bite was a winner. Not forgetting the warm and excellent service too. Great food, great service! Definitely coming back! 😋",
+          "relativeTime": "a week ago"
+        },
+        {
+          "author": "Jiawen Chik",
+          "rating": 5,
+          "text": "**Overall Attendance:** 84 pax\n**Food Ordered:** 130 pax portions\n\nOverall, the buffet was a success! Although we had 84 attendees and ordered 130 pax portions, the food portions were sufficient, with some leftovers after the event. This ensured that everyone had enough food.\n\n### Food Review & Feedback\n\n- Briyani Rice – Good taste, Indian-style flavour.\n- Chicken Sambal – Well liked by Indian employees.\n- Mysore Mutton – Well liked by Indian employees.\n- Sweet & Sour Fish – Well liked by Indian employees.\n- Fried Cabbage with Carrots – Well liked by Indian employees.\n- Sago (Coconut) – Slightly sweet, but very popular. Finished completely!\n- Veg Dalicha – My personal favourite! Nice taste with potatoes and vegetables.\n- Lime Juice – Changed to packaged drinks due to self-collection arrangement. Seller communicated the change well.\n\n**Overall**\n\n- Food quantity was sufficient, with some balance remaining.\n- Most dishes were well received, especially by our Indian employees.\n- The coconut sago was particularly popular and finished completely.\n- The seller communicated well and handled the drink arrangement professionally.\n\nWe are satisfied with the food quality, portion quantity and service provided by Casuarina Curry. The buffet was well received by our employees and contributed to a successful Deepavali celebration.\n\n{Ordered from FoodLine.sg for 06 Nov 2026} foodline",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Erin Little Potato",
+          "rating": 3,
+          "text": "Overall I only love their prata, it's crispy and nice.\n\nFor the butter chicken is not there, palak paneer has some coloring in it, the is kinda diluted, mango lassi is using cordial so don't bother ordering it.\n\nStaff is ok.",
+          "relativeTime": "a week ago"
+        },
+        {
+          "author": "nishant tyagi",
+          "rating": 5,
+          "text": "Worth the hype..hands down one of the best prata in Singapore. We had plain, egg, egg garlic chilli prata with mutton curry (which was spectacular) . The kind of the place which is definitely worth the long cab/mrt ride. Definitely coming back again",
+          "relativeTime": "2 months ago"
+        },
+        {
+          "author": "Stanley",
+          "rating": 5,
+          "text": "One of the best place you can grab Indian prata, murtabak, fried mee goreng, etc. Place was clean and cosy too.",
+          "relativeTime": "4 weeks ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJT15zrvk92jER4tpPBaUVzDA",
+      "name": "Punggol East Container Park",
+      "address": "50 Punggol E, Singapore 828824",
+      "location": {
+        "lat": 1.3935628,
+        "lng": 103.917773
+      },
+      "rating": 4.2,
+      "userRatingsTotal": 901,
+      "countryCode": "SG",
+      "types": [
+        "restaurant",
+        "point_of_interest",
+        "food",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2027-01-03-04-01.jpg",
+        "photos/2027-01-03-04-02.jpg",
+        "photos/2027-01-03-04-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "KKT",
+          "rating": 4,
+          "text": "Tried the smoke hous sampler platter which includes the wagyu and burnt end 200g each, a sausage, corn, coleslaw and buns. Seems a better choice to go alacarte if you mainly Wana go for the meats. They are delicious and tender, burnt end comes with more fatty juicy bites. Short rib is also nice with fat and tender mix. Overall is good, slightly pricey though.",
+          "relativeTime": "5 months ago"
+        },
+        {
+          "author": "YY",
+          "rating": 2,
+          "text": "The place smells bad everywhere. If you sit at tables where the fan is not blasting at you, be prepared for a sauna. Tables were dirty and after we sat down, nobody came to serve us even after 15min and we had to call for a waiter to give us the menu to order our beer.",
+          "relativeTime": "3 months ago"
+        },
+        {
+          "author": "Kingronrobin",
+          "rating": 5,
+          "text": "It was my first time coming here. The ambience is amazing with some live band. There’s also a wide variety of food choices!\n\nHighly recommended specially those who want to unwind from a stress corporate week.",
+          "relativeTime": "7 months ago"
+        },
+        {
+          "author": "Ray Bond",
+          "rating": 4,
+          "text": "Great place for a decent choice of food. Easy parking although not free. Both the Thai and Smoke house restaurant are great.",
+          "relativeTime": "3 weeks ago"
+        },
+        {
+          "author": "SD D.",
+          "rating": 5,
+          "text": "So very disappointing. Took years for them to create something rustic and unique and taken away just for more residential project.",
+          "relativeTime": "3 months ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJXe47XNk92jERTrrJyhKgs_g",
+      "name": "Solai's Curry Pre Ltd",
+      "address": "681 Tampines Rd, Singapore 518462",
+      "location": {
+        "lat": 1.3773369,
+        "lng": 103.9200532
+      },
+      "rating": 4.3,
+      "userRatingsTotal": 71,
+      "countryCode": "SG",
+      "types": [
+        "indian_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2027-01-03-05-01.jpg",
+        "photos/2027-01-03-05-02.jpg",
+        "photos/2027-01-03-05-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Logeswara Raj",
+          "rating": 5,
+          "text": "Best Idli and teh tarik!",
+          "relativeTime": "3 weeks ago"
+        },
+        {
+          "author": "RR V",
+          "rating": 3,
+          "text": "Here Methuvadai is very soft and compare to other food centre but one egg sundal meals $4.50 charge its worthless can less the price increase sale more quantities now singapore everywhere price is uncontrollable due to they said shop rental but its not right reason customer is more important to the seller",
+          "relativeTime": "5 months ago"
+        },
+        {
+          "author": "Jason Lin",
+          "rating": 5,
+          "text": "Great food , authentic Indian cuisine. Only downside they don't sell iced ice/coffee.",
+          "relativeTime": "a year ago"
+        },
+        {
+          "author": "Jus Sasi",
+          "rating": 2,
+          "text": "We are ordering monthly food, but what they are give menu and give us is totally different. Never follow the menu. And quality and quantity are very bad. any how to pack all the leaking in the cover. Give pongal no chutney, no sambar i never ever seen this kind of restaurant service. and too much oil",
+          "relativeTime": "9 months ago"
+        },
+        {
+          "author": "Princess Mania",
+          "rating": 4,
+          "text": "Had egg & onion prata (taste like murtabak without the meat), a plain (kosong) prata and a cup of coffee at 9pm+. Prata not bad. You can see this place when u pass by the main road. There is a side gate for u to enter. Can park on the side of the road.",
+          "relativeTime": "3 years ago"
+        }
+      ]
+    }
+  ]
+}
