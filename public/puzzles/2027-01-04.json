@@ -1,0 +1,288 @@
+{
+  "source": "daily",
+  "date": "2027-01-04",
+  "seed": "2027-01-04",
+  "places": [
+    {
+      "placeId": "ChIJ0yXcBB8b2jER-Y18AL00yaM",
+      "name": "MyX at Holland Village",
+      "address": "44 Jln Merah Saga, #01-46, Singapore 278116",
+      "location": {
+        "lat": 1.3119782,
+        "lng": 103.7969883
+      },
+      "rating": 4.9,
+      "userRatingsTotal": 1300,
+      "countryCode": "SG",
+      "types": [
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2027-01-04-01-01.jpg",
+        "photos/2027-01-04-01-02.jpg",
+        "photos/2027-01-04-01-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Daniel Bok",
+          "rating": 5,
+          "text": "The food and drinks here are absolutely wonderful. Drinks wise, the one for one cocktail during happy hour (before 7pm) is a super good deal. Loved how it’s paired with the dishes, all very amazing, and a wonderful service staff! Great experience.",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Sam S.",
+          "rating": 5,
+          "text": "Everything we ordered was delicious and drinks were refreshing. The place has a cozy, relaxing ambiance that’s perfect for a nice catch-up or date night. Special thanks to Emmanuel for being so friendly, attentive, and accommodating. Great food, great service, and great atmosphere.",
+          "relativeTime": "5 months ago"
+        },
+        {
+          "author": "Rachel Tan",
+          "rating": 5,
+          "text": "Food and service was really good. Shoutout to our server Elise who was so helpful and warm. The rest of the staff were also v friendly\n\nWill definitely be back",
+          "relativeTime": "3 months ago"
+        },
+        {
+          "author": "Evelyn Kusmanto",
+          "rating": 5,
+          "text": "Food is very good! Service is amazing. Will def be back again soooooon 🥰\n\nTheir happy hour is very worth it too! The cauli flower blew my mind away",
+          "relativeTime": "3 months ago"
+        },
+        {
+          "author": "Cathy Tou",
+          "rating": 5,
+          "text": "The food is flavourful and special. The service is excellent. Will definitely cone back again :)",
+          "relativeTime": "a month ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJG3M9RgoZ2jERVPQVOYqCvgQ",
+      "name": "Meat And Green",
+      "address": "47 Meyer Rd, Singapore 438662",
+      "location": {
+        "lat": 1.2965737,
+        "lng": 103.88614129999999
+      },
+      "rating": 4.4,
+      "userRatingsTotal": 153,
+      "countryCode": "SG",
+      "types": [
+        "restaurant",
+        "bar",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2027-01-04-02-01.jpg",
+        "photos/2027-01-04-02-02.jpg",
+        "photos/2027-01-04-02-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Ziqi Li",
+          "rating": 5,
+          "text": "Have been dining at Meat And Green for 5 years when I stayed at Telok kurau when they located there. I keep coming back even when I relocate to the west 3 years ago.\nNow with a new location, Great food and excellent service remain unchanged. Sincerely hope every success to the chef and the team.",
+          "relativeTime": "2 weeks ago"
+        },
+        {
+          "author": "Eugenia",
+          "rating": 5,
+          "text": "Great location, just a short walk from Katong Park MRT station and right inside Katong Park, surrounded by greenery.\nIt's a relatively new, so the premises feel clean and well-maintained.\n\nThe outdoor terrace is dog-friendly, while the spacious indoor seating is fully air-conditioned with TVs showing live sports.\n\nI enjoyed the food. The pulled pork quesadilla was generously filled with meat, the pizzas were crispy, and the house wine was fresh and good value during happy hour.\nFriendly staff and good service too.\n\nI’ve been here 4 times already, as it’s right next to a dog run. My dog now drags me here every time we walk past 😅\n\nOutdoor tables get busy on weekends, so come early if you want a terrace seat.\n\nWith not too many dining options around the area, this is a good spot for families and dog owners to unwind after a walk or some playtime at the park surrounded by greenery",
+          "relativeTime": "3 weeks ago"
+        },
+        {
+          "author": "Stuart Myers",
+          "rating": 5,
+          "text": "Fantastic little place in Katong Park. Staff very friendly and I was very pleasantly surprised to find A SELECTION of non alcoholic beers. The quesadilla is great and plenty of assorted finger food as well to tide you over. Lots of families.",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "HIN HOE CHEW",
+          "rating": 3,
+          "text": "Cycled passing by have not try the food. Staff mentioned business started 2 weeks ago.Pet friendly cafe.\nStaff allow browsing the menu .\nGood ambience.\nHope to visit future.",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Arjunan Kumaran",
+          "rating": 5,
+          "text": "Simple dishes done well at a reasonable price point and ice cold beer on tap. What more could you ask for. Don’t know what any of the negative reviews are on about. Highly recommended and will definitely return for seconds. HB lager was fresh and crisp. Only wish they also had the dunkel too 🍻",
+          "relativeTime": "a week ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJczAuKC0Z2jERMAWPfsxLbNo",
+      "name": "House of Fish Head",
+      "address": "158 Kallang Wy, Singapore 349245",
+      "location": {
+        "lat": 1.3225015,
+        "lng": 103.8765708
+      },
+      "rating": 3.5,
+      "userRatingsTotal": 15,
+      "countryCode": "SG",
+      "types": [
+        "chinese_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2027-01-04-03-01.jpg",
+        "photos/2027-01-04-03-02.jpg",
+        "photos/2027-01-04-03-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Britney Khu",
+          "rating": 4,
+          "text": "The food here is cheap and affordable, with an authentic spicy kick that makes for an enjoyable meal. The service was friendly, which added to the overall pleasant experience. Definitely worth a visit!",
+          "relativeTime": "2 years ago"
+        },
+        {
+          "author": "Lina C",
+          "rating": 3,
+          "text": "Not sure if this is right management to review but the drink stall aunties are one of the worst i have ever came across in SG. Rude and attitude problem. It's not abt the affordability but charging extra 20cents for plastic cup to takeaway is unreasonable which had been complimentary to every drink stalls in SG i have ever came across. I kept quiet in person as i still want to maintain my minimum respect for the aunties as elderly. :(\nI am giving 3 stars because i am not sure if the drink stall belongs to the zhi char. If not i will be giving 1 star to the drink stall.",
+          "relativeTime": "3 years ago"
+        },
+        {
+          "author": "Matthew Lee",
+          "rating": 3,
+          "text": "Average zhi cha. Nothing to complain about. Plenty of seating as quiet in the evening.",
+          "relativeTime": "4 years ago"
+        },
+        {
+          "author": "J",
+          "rating": 2,
+          "text": "I enjoy the chicken rice here and zi char was good, but wow the drink stall auntie is interesting. She loses her temper if you want to use cashless. I tried to laugh politely thinking she was joking when she called me \"lazy young people\", but she got even angrier and looked like she was gonna refuse to accept my payment! In the end she was still shouting after me as I walked off with my drinks.",
+          "relativeTime": "3 years ago"
+        },
+        {
+          "author": "IVY MU",
+          "rating": 3,
+          "text": "1st visited dated on Nov 2021\nFish head steam boat - fish meat fresh but soup not savory enough so given 3*\n\nAnother dish was disappointed - fry beef slices with ginger and spring onions..\nSorry to say no star for this dish that meat might be overcooked as rubbery texture.",
+          "relativeTime": "5 years ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJz8Iz1qwi2jER4uI2iSaPVOc",
+      "name": "New Rezeki Restaurant",
+      "address": "21 Chai Chee Rd, Block 21, Singapore 462021",
+      "location": {
+        "lat": 1.3257348,
+        "lng": 103.9227964
+      },
+      "rating": 3.7,
+      "userRatingsTotal": 111,
+      "countryCode": "SG",
+      "types": [
+        "indian_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2027-01-04-04-01.jpg",
+        "photos/2027-01-04-04-02.jpg",
+        "photos/2027-01-04-04-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Chris Liu",
+          "rating": 4,
+          "text": "Service may be a little slow during peak hours, but the food is worth the wait. Great service, and I especially love their curries!",
+          "relativeTime": "5 months ago"
+        },
+        {
+          "author": "Ivy Y.",
+          "rating": 5,
+          "text": "This Prata shop has been around for a long time but recent years the standard keeps improving. I have recommended so many friends here and the fact that they keep coming back speaks volume. I love their Prata with fish curry and you can customise paper Tosai to your likely . They also have special Dum Mutton Briyani on Friday. The mutton was a tad stronger than we’d have like it but the rice was flavourful.",
+          "relativeTime": "6 months ago"
+        },
+        {
+          "author": "Taufeeq Wahab",
+          "rating": 1,
+          "text": "Had a horrible experience recently when i was given the wrong drink order. When i received the drink thereafter, he had added way too much ginger/spice to my drink that its no longer drinkable. Horrible experience.",
+          "relativeTime": "a month ago"
+        },
+        {
+          "author": "Hamid",
+          "rating": 5,
+          "text": "Great Indian food. Their prata is pretty nice, with their fish curry.\nTheir other dishes, briyani, is a must try. Reasonably priced, no msg used as I do not get thirsty after eating there.",
+          "relativeTime": "9 years ago"
+        },
+        {
+          "author": "Low Joe",
+          "rating": 3,
+          "text": "The nasi goreng and Maggie goreng is nice. But lately I went there thrice, each time was inform they are not cooking, only can order prata.\n\nIf you don't like passive smoking have to watch out. Alot of smoker congregate here.. smoking aways even though it's non smoking area.",
+          "relativeTime": "8 years ago"
+        }
+      ]
+    },
+    {
+      "placeId": "ChIJUVukECoX2jERljPE4j6MVYA",
+      "name": "Good Bites",
+      "address": "5 Bishan St 14, #03-01, Singapore 579783",
+      "location": {
+        "lat": 1.3555789,
+        "lng": 103.8513296
+      },
+      "rating": 4.9,
+      "userRatingsTotal": 22241,
+      "countryCode": "SG",
+      "types": [
+        "cafe",
+        "dessert_restaurant",
+        "western_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "photos": [
+        "photos/2027-01-04-05-01.jpg",
+        "photos/2027-01-04-05-02.jpg",
+        "photos/2027-01-04-05-03.jpg"
+      ],
+      "reviews": [
+        {
+          "author": "Khalya Khalik",
+          "rating": 5,
+          "text": "Had Supper here for the very first time. Loved everything about this place. The atmosphere, the music, the food, Chef Badrul and I assume there is another Chef as well, nailed it on the food we ordered, especially since we asked for the pasta to be spicy. And the portions are really generous. Thank you Chef Badrul and Chef.\n\nShahe was very welcoming from the start, made sure we had all we needed, and giving us chili flakes without any request, was a really nice touch. Also, he saw us taking selfies and offered to help us take photos. Really great service here. Also, as a bartender, the drink, PassionFruit Mango Earl Grey Tea, was off the roof! Thank you Shahe.\n\nJoyce took over, and we ordered a little too much and she was really nice to help pack our food, even suggested separating certain things. Checking on all our food and overall dining experience. Thank you Joyce.\n\nI love the attentiveness of the team. Overall really satisfied. I would definitely come back.",
+          "relativeTime": "7 months ago"
+        },
+        {
+          "author": "Florence Tay",
+          "rating": 5,
+          "text": "Dropped by here for a quick lunch on a weekdays. Still have seats but I still highly recommend to reserve the seats via Google. The food portion is great and we literally can share one course! The weekday lunch is affordable. The roasted garlic is chef kiss. Thank you for this amazing place!",
+          "relativeTime": "6 months ago"
+        },
+        {
+          "author": "Raff",
+          "rating": 5,
+          "text": "The food and desert were really good & staff were friendly. One biggest plus points is that they're open until 5am, which makes it great spot for late night supper.",
+          "relativeTime": "4 months ago"
+        },
+        {
+          "author": "Zanne Goh",
+          "rating": 4,
+          "text": "This is a very pretty cafe near the Bishan Sports Complex. The exterior is decorated with a mini camping feel and the interior is resort-like. You can sit on the camping chairs while waiting for that cup of coffee or food.\n\nFood wise, portions are good for the price paid. We ordered the\n. Lamb Chops $24.90\n. King Prawns with Tom Yum Pasta $20.90\n. Fried Chicken & Waffle $16.90\n. Prime Cheese Burger$16.90\n. House Salad $9.90\n.\nThe Fried Chicken & Waffle and Tom Yum Pasta were our favourites, especially the pasta. It was a little spicy but the prawns were huge and fresh. The cheeseburger and lamb chops were ok.\n\nThe kids ordered the Rainbow Paradise and Salted Caramel milkshake at $9.90 each. They came with a huge scoop of ice cream on top. It is fillling and sweet. I think it is a better idea to share.\n\nThis place exudes relaxing vibes so its a good place to chill out over a casual meal.\n\nWeekday Lunch Sets are available too.",
+          "relativeTime": "9 months ago"
+        },
+        {
+          "author": "Rosy",
+          "rating": 5,
+          "text": "Nice ambience and service. The food portion are really massive and we have to pack home because it’s too much for us.\n\nThe bolognese is tasty but the vegetable tomato pasta is slightly watery for me.\n\nThe fish and chips are huge portion and very tasty.\n\nRecommended for a family gathering!",
+          "relativeTime": "10 months ago"
+        }
+      ]
+    }
+  ]
+}

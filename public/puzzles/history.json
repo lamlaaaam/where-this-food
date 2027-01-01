@@ -1,16 +1,6 @@
 {
   "entries": [
     {
-      "date": "2026-12-02",
-      "placeIds": [
-        "ChIJ0SXpjcIX2jERN8bo9AazXcI",
-        "ChIJg698wWMT2jERhPmjLkt8AYs",
-        "ChIJbesWllsb2jEReOXvjJuR8h8",
-        "ChIJIfs9rQgZ2jERvzFiUKxURZY",
-        "ChIJH172UbQT2jERVcvS76HlAmU"
-      ]
-    },
-    {
       "date": "2026-12-03",
       "placeIds": [
         "ChIJu41DoBYb2jERIASOAAK8NYQ",
@@ -328,6 +318,16 @@
         "ChIJ8zToos4W2jERxon2YtEMhAM",
         "ChIJT15zrvk92jER4tpPBaUVzDA",
         "ChIJXe47XNk92jERTrrJyhKgs_g"
+      ]
+    },
+    {
+      "date": "2027-01-04",
+      "placeIds": [
+        "ChIJ0yXcBB8b2jER-Y18AL00yaM",
+        "ChIJG3M9RgoZ2jERVPQVOYqCvgQ",
+        "ChIJczAuKC0Z2jERMAWPfsxLbNo",
+        "ChIJz8Iz1qwi2jER4uI2iSaPVOc",
+        "ChIJUVukECoX2jERljPE4j6MVYA"
       ]
     }
   ]
